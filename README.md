@@ -29,11 +29,17 @@ flowchart LR
 
 Phòng IT làm trước, các phòng khác dùng lại cùng cách làm với nội dung khác. Hai phần chỉ gặp nhau ở gói bài học nên làm song song được. Câu hỏi còn mở nằm ở [PLANNING mục 4](docs/planning/PLANNING.md#4-câu-hỏi-chờ-chốt).
 
+## Mind map
+
+Toàn cảnh phần xưởng tạo bài học, 8 nhánh. File gốc để sửa: [xuong-tao-bai-hoc.xmind](docs/mindmap/xuong-tao-bai-hoc.xmind). Sửa xong thì xuất lại ảnh PNG cùng tên.
+
+![Mind map xưởng tạo bài học](docs/mindmap/xuong-tao-bai-hoc.png)
+
 ## Bộ tài liệu
 
 ### Requirement Engineering (`docs/requirement-engineering/`)
 
-Chia theo đúng bốn nhánh của mind map. INVEST nằm trong USER_STORIES.
+Chia theo đúng bốn nhánh của mind map Requirement Engineering. INVEST nằm trong USER_STORIES.
 
 #### Usecase diagram (`docs/requirement-engineering/1-usecase/`)
 

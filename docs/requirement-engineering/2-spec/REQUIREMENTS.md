@@ -15,7 +15,7 @@ Các vấn đề trên là **giả định**, phải phỏng vấn người dùn
 ## 2. Yêu cầu chức năng
 
 Ưu tiên: **Must** (bản đầu phải có), **Should** (làm ngay sau), **Could** (nếu dư thời gian).
-F1–F6 ứng với các nhánh 2–7 của mind map.
+F1–F6 ứng với các nhánh 2–7 của [mind map](../../mindmap/xuong-tao-bai-hoc.png).
 
 ### F1. Nguồn bài học
 
