@@ -31,22 +31,38 @@ Phòng IT làm trước, các phòng khác dùng lại cùng cách làm với n�
 
 ## Bộ tài liệu
 
-### Yêu cầu: làm gì, cho ai (`docs/requirements/`)
+### Requirement Engineering (`docs/requirement-engineering/`)
+
+Chia theo đúng bốn nhánh của mind map. INVEST nằm trong USER_STORIES.
+
+#### Usecase diagram (`docs/requirement-engineering/1-usecase/`)
 
 | Tài liệu | Trả lời câu hỏi | Ai nên đọc |
 |---|---|---|
-| [REQUIREMENTS](docs/requirements/REQUIREMENTS.md) | Phải làm chức năng nào, tới mức nào? | Mentor, cả nhóm |
-| [USE_CASES](docs/requirements/USE_CASES.md) | Ai dùng, dùng theo các bước nào? | Mentor, cả nhóm |
-| [USER_STORIES](docs/requirements/USER_STORIES.md) | Chia việc ra sao, khi nào là xong? | Người làm |
-| [FEATURE_MATRIX](docs/requirements/FEATURE_MATRIX.md) | Chức năng nào nằm ở màn hình, API, bảng, test nào? | Người làm |
+| [USE_CASES](docs/requirement-engineering/1-usecase/USE_CASES.md) | Ai dùng, dùng theo các bước nào? | Mentor, cả nhóm |
 
-### Trải nghiệm và giao diện (`docs/ux/`)
+#### Spec → User story → INVEST (`docs/requirement-engineering/2-spec/`)
 
 | Tài liệu | Trả lời câu hỏi | Ai nên đọc |
 |---|---|---|
-| [INFORMATION_ARCHITECTURE](docs/ux/INFORMATION_ARCHITECTURE.md) | Ứng dụng có khu vực nào, đi lại thế nào? | Người làm giao diện |
-| [UI_UX_SPEC](docs/ux/UI_UX_SPEC.md) | Từng màn hình có gì, phản ứng thế nào? | Người làm giao diện |
-| [DESIGN_SYSTEM](docs/ux/DESIGN_SYSTEM.md) | Màu, chữ, mẫu cảnh của video mới | Người làm giao diện và video |
+| [REQUIREMENTS](docs/requirement-engineering/2-spec/REQUIREMENTS.md) | Phải làm chức năng nào, tới mức nào? | Mentor, cả nhóm |
+| [USER_STORIES](docs/requirement-engineering/2-spec/USER_STORIES.md) | Chia việc ra sao, khi nào là xong? | Người làm |
+| [FEATURE_MATRIX](docs/requirement-engineering/2-spec/FEATURE_MATRIX.md) | Chức năng nào nằm ở màn hình, API, bảng, test nào? | Người làm |
+
+#### Information Architecture (UX) (`docs/requirement-engineering/3-information-architecture/`)
+
+| Tài liệu | Trả lời câu hỏi | Ai nên đọc |
+|---|---|---|
+| [INFORMATION_ARCHITECTURE](docs/requirement-engineering/3-information-architecture/INFORMATION_ARCHITECTURE.md) | Ứng dụng có khu vực nào, đi lại thế nào? | Người làm giao diện |
+
+#### UIUX → API, Database Diagram (`docs/requirement-engineering/4-uiux/`)
+
+| Tài liệu | Trả lời câu hỏi | Ai nên đọc |
+|---|---|---|
+| [UI_UX_SPEC](docs/requirement-engineering/4-uiux/UI_UX_SPEC.md) | Từng màn hình có gì, phản ứng thế nào? | Người làm giao diện |
+| [DESIGN_SYSTEM](docs/requirement-engineering/4-uiux/DESIGN_SYSTEM.md) | Màu, chữ, mẫu cảnh của video mới | Người làm giao diện và video |
+| [API_CONTRACTS](docs/requirement-engineering/4-uiux/API_CONTRACTS.md) | Gọi API thế nào? | Người làm, bạn cùng nhóm |
+| [DATABASE_DESIGN](docs/requirement-engineering/4-uiux/DATABASE_DESIGN.md) | Lưu dữ liệu gì, ràng buộc gì? | Người làm |
 
 ### Kỹ thuật (`docs/technical/`)
 
@@ -54,8 +70,6 @@ Phòng IT làm trước, các phòng khác dùng lại cùng cách làm với n�
 |---|---|---|
 | [ARCHITECTURE](docs/technical/ARCHITECTURE.md) | Hệ thống gồm phần nào, chạy ra sao? | Người làm |
 | [AI_PIPELINE_DESIGN](docs/technical/AI_PIPELINE_DESIGN.md) | Mỗi bước AI nhận gì, trả gì, kiểm thế nào? | Người làm |
-| [API_CONTRACTS](docs/technical/API_CONTRACTS.md) | Gọi API thế nào? | Người làm, bạn cùng nhóm |
-| [DATABASE_DESIGN](docs/technical/DATABASE_DESIGN.md) | Lưu dữ liệu gì, ràng buộc gì? | Người làm |
 
 ### Ghép với công ty ảo (`docs/integration/`)
 

@@ -8,7 +8,7 @@
 | Senior | Phải giảng lại những điều đã có trong video | Chỉ cần duyệt, không phải soạn | Phút người soạn và người duyệt bỏ ra cho một bài |
 | Quản lý | Không biết bài đào tạo có đúng và có ích không | Nội dung có nguồn, có người duyệt | Tỉ lệ nội dung có nguồn |
 
-Các vấn đề trên là **giả định**, phải phỏng vấn người dùng để xác nhận (xem [PLANNING](../planning/PLANNING.md)).
+Các vấn đề trên là **giả định**, phải phỏng vấn người dùng để xác nhận (xem [PLANNING](../../planning/PLANNING.md)).
 
 **Không làm:** cắt ghép lại hình của video gốc; quản lý người học; phát bài; dịch nguyên văn cả video.
 
@@ -81,7 +81,7 @@ F1–F6 ứng với các nhánh 2–7 của mind map.
 | NFR-01 | Xử lý video gốc 30 phút trong ≤ `TBD` phút | Đo trên 5 video mẫu, ghi rõ máy |
 | NFR-02 | Chi phí mô hình cho mỗi bài ≤ `TBD` | Ghi chi phí từng bước |
 | NFR-03 | 100% cảnh nội dung, câu hỏi, mục tài liệu trong gói có nguồn | Kiểm tự động lúc đóng gói |
-| NFR-04 | Tỉ lệ ý quan trọng được giữ ≥ `TBD` và hơn cách dùng một prompt | [TEST_PLAN mục 4](../planning/TEST_PLAN.md#4-đánh-giá-chất-lượng-nội-dung) |
+| NFR-04 | Tỉ lệ ý quan trọng được giữ ≥ `TBD` và hơn cách dùng một prompt | [TEST_PLAN mục 4](../../planning/TEST_PLAN.md#4-đánh-giá-chất-lượng-nội-dung) |
 | NFR-05 | Lỗi ở một bước không làm mất kết quả các bước trước | Test ngắt giữa chừng |
 | NFR-06 | Khóa API chỉ nằm trong biến môi trường, không ghi vào log | Review, quét secret |
 | NFR-07 | Lời thoại và phụ đề là dữ liệu, không phải lệnh cho mô hình | Test với lời thoại chứa câu lệnh giả |
