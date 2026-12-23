@@ -5,6 +5,30 @@ Từ một video dài, tạo ra **gói bài học tiếng Việt**: video mới 
 > **Trạng thái: bản nháp 0.2, chưa có code.** Đây là phần của tôi trong dự án nhóm mới.
 > **[chờ chốt]** nghĩa là đề xuất chưa được mentor hoặc bạn cùng nhóm xác nhận. `TBD` chỉ được thay bằng số đo thật.
 
+## Bức tranh chung
+
+Sản phẩm của cả nhóm là một **công ty ảo 3D để đào tạo nhân viên**. Người học vào từng phòng ban, gặp agent đóng vai PO, PM, Senior..., học bài rồi làm thử việc thật, thay vì chỉ chat qua lại. Repo này chỉ là **một phần**: xưởng làm ra bài học cho công ty ảo dùng.
+
+```mermaid
+flowchart LR
+  subgraph X["Xưởng tạo bài học (repo này)"]
+    V["Video dài"] --> L["Video mới, tài liệu,<br/>câu hỏi, đáp án"] --> D["Người duyệt"]
+  end
+  D -->|"gói lesson.json"| P
+  subgraph C["Công ty ảo 3D (bạn cùng nhóm)"]
+    P["Vào phòng ban,<br/>nhận việc từ agent"] --> H["Học bài,<br/>trả lời câu hỏi"] --> T["Xử lý<br/>tình huống"] --> N["Nhận xét,<br/>xem lại chỗ sai"]
+  end
+```
+
+| Người học làm gì | Công ty ảo lo | Xưởng cung cấp |
+|---|---|---|
+| Vào phòng ban, nhận việc | Phòng 3D, agent | Phòng ban, vai trò, mục tiêu bài học |
+| Học bài, trả lời câu hỏi | Phát video, dừng để hỏi, chấm **[chờ chốt]** | Video mới, tài liệu, câu hỏi, đáp án |
+| Xử lý tình huống **[chờ chốt]** | Agent diễn tình huống | Chưa chốt ai soạn, ai chấm (Q3) |
+| Xem lại chỗ sai | Agent nhận xét, mở lại video | Mốc giây cần xem lại, câu gốc trong nguồn |
+
+Phòng IT làm trước, các phòng khác dùng lại cùng cách làm với nội dung khác. Hai phần chỉ gặp nhau ở gói bài học nên làm song song được. Câu hỏi còn mở nằm ở [PLANNING mục 4](docs/PLANNING.md#4-câu-hỏi-chờ-chốt).
+
 ## Bộ tài liệu
 
 | Tài liệu | Trả lời câu hỏi | Ai nên đọc |
