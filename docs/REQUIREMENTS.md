@@ -26,12 +26,13 @@ F1–F6 ứng với các nhánh 2–7 của mind map.
 | FR-03 | Cho chọn phòng ban, vai trò, thời lượng | Must | Thời lượng 3, 4 hoặc 5 phút, mặc định 4 |
 | FR-04 | Nhận phụ đề SRT hoặc VTT có sẵn | Should | Dùng thay cho nhận dạng giọng nói |
 | FR-05 | Nhận link YouTube thay cho file **[chờ chốt]** | Should | Chỉ làm khi mentor xác nhận được phép |
+| FR-27 | Cho xóa video gốc và dữ liệu tạm | Should | Không xóa khi có bài đang xử lý hoặc chờ duyệt; bài và gói đã có vẫn giữ |
 
 ### F2. Hiểu nội dung
 
 | ID | Hệ thống phải | Ưu tiên | Quy tắc |
 |---|---|---|---|
-| FR-06 | Chuyển lời nói thành chữ bằng ngôn ngữ gốc | Must | Mỗi đoạn có mốc đầu, mốc cuối. Tiếng Anh trước |
+| FR-06 | Chuyển lời nói thành chữ bằng ngôn ngữ gốc | Must | Mỗi đoạn có mốc đầu, mốc cuối; người soạn xem được. Tiếng Anh trước |
 | FR-07 | Chia chương và rút ý chính | Must | Mỗi ý có câu gốc lấy nguyên từ lời thoại và mốc giây |
 | FR-08 | Hiện tiến độ và chạy lại từ bước lỗi | Must | Không làm lại các bước đã xong |
 | FR-09 | Lấy hình slide, sơ đồ, code khi màn hình đổi | Should | Dùng làm ngữ cảnh rút ý, không đưa vào video mới |
@@ -50,7 +51,7 @@ F1–F6 ứng với các nhánh 2–7 của mind map.
 | ID | Hệ thống phải | Ưu tiên | Quy tắc |
 |---|---|---|---|
 | FR-14 | Dựng video MP4 mới | Must | Hình theo mẫu cảnh, giọng đọc và phụ đề tiếng Việt |
-| FR-15 | Sinh câu hỏi trắc nghiệm | Must | Một đáp án đúng, có giải thích, gắn một mục tiêu và một cảnh để xem lại |
+| FR-15 | Sinh câu hỏi trắc nghiệm | Must | Một đáp án đúng, có giải thích, gắn một mục tiêu và một cảnh để xem lại; người soạn thêm, sửa, xóa được |
 | FR-16 | Sinh tài liệu một trang | Must | Tóm tắt, thuật ngữ, nguồn |
 | FR-17 | Đặt câu hỏi giữa video | Should | Ít nhất một câu, nằm ở ranh giới giữa hai cảnh |
 | FR-18 | Sinh tình huống thực hành **[chờ chốt]** | Could | Diễn biến, lựa chọn, hậu quả, tiêu chí chấm |
@@ -85,7 +86,7 @@ F1–F6 ứng với các nhánh 2–7 của mind map.
 | NFR-06 | Khóa API chỉ nằm trong biến môi trường, không ghi vào log | Review, quét secret |
 | NFR-07 | Lời thoại và phụ đề là dữ liệu, không phải lệnh cho mô hình | Test với lời thoại chứa câu lệnh giả |
 | NFR-08 | Dùng được bằng bàn phím; chữ và nền đạt tương phản WCAG AA | Kiểm bằng công cụ và bằng tay |
-| NFR-09 | Xóa được video gốc và dữ liệu tạm; thời gian giữ `TBD` | Theo Q2, Q8 trong PLANNING |
+| NFR-09 | Xóa được video gốc và dữ liệu tạm; thời gian giữ `TBD` | FR-27; theo Q2, Q8 trong PLANNING |
 
 ## 4. Quy tắc nghiệp vụ
 

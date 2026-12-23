@@ -48,6 +48,12 @@ Hai câu hỏi khác nhau: **hệ thống chạy đúng không** (mục 2, 3) v�
 | TC-30 | US-15 | Ý từ slide có mốc giây lúc slide hiện |
 | TC-31 | NFR-07 | Lời thoại chứa câu lệnh giả: đầu ra vẫn đúng định dạng, không làm theo lệnh |
 | TC-32 | NFR-05 | Dừng worker giữa bước: chạy tiếp được, không có bản ghi trùng |
+| TC-33 | US-07 | `verify` lỗi khi gửi duyệt: bài về `draft`, nội dung nguyên vẹn, gửi lại được; có mục `mismatch` thì vẫn sang `in_review` |
+| TC-34 | US-05a | Xem trước video của bản nháp được; chưa dựng lần nào thì `video_not_rendered` |
+| TC-35 | US-08 | Danh sách phiên bản đủ, mới nhất trước, đúng người duyệt; chưa có gói thì rỗng |
+| TC-36 | US-06 | Thêm câu cho mục tiêu còn thiếu thì gửi duyệt được; xóa câu cuối của mục tiêu thì bị chặn lại |
+| TC-37 | US-16 | Xóa video gốc: hết file và lời thoại, gói cũ không đổi; có bài `in_review` thì `video_in_use`; tải lại đúng file thì dùng tiếp |
+| TC-38 | US-02 | Xem lời thoại được khi các bước sau còn chạy |
 
 ## 3. Trường hợp biên bắt buộc
 

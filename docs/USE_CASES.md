@@ -21,6 +21,7 @@ flowchart LR
     U3(["UC3. Chỉnh nội dung"])
     U4(["UC4. Gửi duyệt"])
     U7(["UC7. Quản lý thuật ngữ"])
+    U8(["UC8. Xóa video gốc"])
     U5(["UC5. Đối chiếu và duyệt"])
     U6(["UC6. Lấy gói bài học"])
   end
@@ -29,6 +30,7 @@ flowchart LR
   A --- U3
   A --- U4
   A --- U7
+  A --- U8
   U5 --- B["Người duyệt"]
   U6 --- C["Ứng dụng công ty ảo"]
 ```
@@ -67,7 +69,8 @@ flowchart LR
 
 **Luồng chính**
 1. Xem bước đang chạy và các bước đã xong.
-2. Khi xong, hệ thống chuyển bài sang `draft` và mở trang bài học.
+2. Khi nhận dạng xong, có thể mở lời thoại để xem hệ thống nghe đúng không.
+3. Khi mọi bước xong, hệ thống chuyển bài sang `draft` và mở trang bài học.
 
 **Luồng khác**
 - 1a. Video không có lời nói: bài `failed`; gợi ý thêm phụ đề hoặc chọn video khác.
@@ -85,7 +88,7 @@ flowchart LR
 
 **Luồng chính**
 1. Mở một thẻ: Mục tiêu, Kịch bản, Video, Câu hỏi hoặc Tài liệu.
-2. Sửa tại chỗ và lưu.
+2. Sửa tại chỗ và lưu; ở thẻ Câu hỏi có thể thêm hoặc xóa câu.
 3. Nếu sửa kịch bản, hệ thống báo video đã cũ; người soạn bấm "Dựng lại video".
 
 **Luồng khác**
@@ -105,10 +108,12 @@ flowchart LR
 **Luồng chính**
 1. Bấm "Gửi duyệt".
 2. Hệ thống kiểm: mọi nội dung có nguồn, video khớp kịch bản, mục tiêu nào cũng có câu hỏi.
-3. Hệ thống so nội dung vừa sửa với nguồn rồi chuyển bài sang `in_review`.
+3. Bài sang `processing`; hệ thống so nội dung vừa sửa với nguồn.
+4. So xong, bài sang `in_review`, kể cả khi có mục "không khớp" (người duyệt sẽ xem các mục đó).
 
 **Luồng khác**
 - 2a. Chưa đạt: hiện danh sách việc cần làm, mỗi dòng dẫn thẳng tới chỗ cần sửa.
+- 3a. Đối chiếu lỗi kỹ thuật sau khi đã thử lại: bài về `draft`, giữ nguyên nội dung, báo lý do để người soạn gửi lại.
 
 ### UC5. Đối chiếu và duyệt
 
@@ -155,3 +160,20 @@ flowchart LR
 | Chức năng | FR-13 |
 
 **Luồng chính:** chọn phòng ban → thêm hoặc sửa từ gốc, cách viết, cách đọc → lưu.
+
+### UC8. Xóa video gốc (Should)
+
+| | |
+|---|---|
+| Tác nhân | Người soạn bài |
+| Điều kiện trước | Không có bài nào dùng video này đang `processing` hoặc `in_review` |
+| Kết quả | File gốc, lời thoại và dữ liệu tạm bị xóa; bài và gói đã có vẫn giữ |
+| Chức năng | FR-27 |
+
+**Luồng chính**
+1. Bấm "Xóa video gốc"; hệ thống nêu các bài bị ảnh hưởng và việc không làm được nữa.
+2. Xác nhận; hệ thống xóa.
+
+**Luồng khác**
+- 1a. Có bài đang xử lý hoặc chờ duyệt: không cho xóa, nêu tên các bài đó.
+- 2a. Sau này cần gửi duyệt lại: tải lên đúng file cũ để dùng tiếp.

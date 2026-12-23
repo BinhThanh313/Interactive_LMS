@@ -87,7 +87,8 @@ Bảng nào cũng có `id uuid` làm khóa chính, trừ các bảng nối. Cộ
 | title, source_ref | text | |
 | license | text | `internal`, `permitted`, `cc_by` |
 | language | text | |
-| storage_uri | text | |
+| storage_uri | text? | Rỗng sau khi xóa video gốc |
+| deleted_at | timestamptz? | Lúc xóa video gốc; tải lại đúng file thì về rỗng |
 | duration_s | float | > 0 |
 | created_at | timestamptz | |
 
@@ -109,6 +110,7 @@ Bảng nào cũng có `id uuid` làm khóa chính, trừ các bảng nối. Cộ
 | revision | int | Tăng mỗi lần sửa, chống ghi đè lẫn nhau |
 | video_uri, subtitles_uri | text? | |
 | is_video_stale | bool | Kịch bản đổi sau lần dựng cuối |
+| is_submitting | bool | `processing` do gửi duyệt: `verify` xong thì sang `in_review`, lỗi thì về `draft` |
 | created_at, updated_at | timestamptz | |
 
 ### lesson_steps
@@ -190,7 +192,7 @@ Khóa chính là cặp (mã mục, `key_point_id`).
 | Cột | Kiểu | Ghi chú |
 |---|---|---|
 | lesson_id, version | uuid, int | Cặp duy nhất |
-| review_id | uuid | Lần duyệt tạo ra gói |
+| review_id | uuid | Lần duyệt tạo ra gói; cho biết người duyệt ở M6 |
 | content | json | Nguyên văn `lesson.json`, không sửa |
 | storage_uri | text | Thư mục file của gói |
 | published_at | timestamptz | |
@@ -201,6 +203,7 @@ Bảng `glossary_terms` (US-10) và `slides` (US-15) thêm khi làm story tươn
 
 - Cảnh, câu hỏi, mục tài liệu chỉ được nối với ý chính **của cùng bài**; kiểm ở lõi và có test.
 - Xóa bài thì xóa nội dung theo; **không** xóa được bài đã có gói.
+- Xóa video gốc: xóa file, `transcript_segments` và đặt `deleted_at`; **không** xóa dòng `videos` vì bài và phần ghi nguồn còn dùng.
 - Chỉ mục: `lessons(status, updated_at)`, `lessons(department, role)`, `transcript_segments(video_id, position)`.
 - Đóng gói và đổi trạng thái nằm trong một giao dịch.
 - File lớn nằm ở kho file; database chỉ giữ đường dẫn.

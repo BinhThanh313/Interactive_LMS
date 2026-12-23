@@ -107,6 +107,7 @@ Ghi file trước, lưu database sau. Nếu lưu database lỗi thì chỉ dư f
 |---|---|
 | Dịch vụ AI quá tải hoặc đứt mạng | Thử lại tối đa 3 lần, giãn cách tăng dần |
 | LLM trả sai định dạng | Gửi lại kèm lỗi cụ thể, tối đa 2 lần, rồi `failed` |
+| `verify` lỗi khi đang gửi duyệt | Hết lần thử thì bài về `draft`, không thành `failed`; người soạn gửi lại |
 | Worker chết giữa chừng | Bước còn `running` quá hạn thì chạy lại; mỗi bước chạy lại cho cùng kết quả đích, không sinh bản ghi trùng |
 | Hai lần bấm "Chạy lại" | Lần hai nhận 409 |
 | Hết dung lượng đĩa | `failed` kèm lý do, dọn file tạm |
