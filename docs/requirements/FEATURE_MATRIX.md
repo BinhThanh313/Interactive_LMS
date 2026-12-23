@@ -1,6 +1,6 @@
 # Ma trận chức năng
 
-Nhìn một dòng là biết chức năng nằm ở đâu và đã làm tới đâu. Mốc theo [PLANNING](PLANNING.md). Trạng thái: chưa làm, đang làm, xong, cắt.
+Nhìn một dòng là biết chức năng nằm ở đâu và đã làm tới đâu. Mốc theo [PLANNING](../planning/PLANNING.md). Trạng thái: chưa làm, đang làm, xong, cắt.
 
 | Chức năng | Ưu tiên | Story | Use case | Màn hình | API | Bảng chính | Test | Mốc | Trạng thái |
 |---|---|---|---|---|---|---|---|---|---|

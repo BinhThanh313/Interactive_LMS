@@ -110,7 +110,7 @@ FR-05 và FR-18 **chưa có story**: còn chờ chốt nên chưa đạt chữ E
 6. **Cho** bước đối chiếu bị lỗi kỹ thuật lúc gửi duyệt, **thì** bài về `draft`, không mất nội dung, và người soạn gửi lại được.
 
 ### US-08
-1. **Cho** bài đã duyệt, **khi** lấy gói, **thì** `lesson.json` hợp lệ theo [schema](contracts/lesson.schema.json) và mọi file mở được.
+1. **Cho** bài đã duyệt, **khi** lấy gói, **thì** `lesson.json` hợp lệ theo [schema](../integration/contracts/lesson.schema.json) và mọi file mở được.
 2. **Cho** bài chưa từng duyệt, **khi** lấy gói, **thì** nhận 409.
 3. **Cho** bài được sửa và duyệt lại, **thì** có phiên bản 2, phiên bản 1 vẫn lấy được và không đổi.
 4. **Cho** bài có nhiều phiên bản, **khi** mở màn hình Gói bài học, **thì** thấy mọi phiên bản kèm người duyệt và thời điểm.

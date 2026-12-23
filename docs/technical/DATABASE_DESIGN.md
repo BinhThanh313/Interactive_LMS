@@ -146,7 +146,7 @@ Bảng nào cũng có `id uuid` làm khóa chính, trừ các bảng nối. Cộ
 |---|---|---|
 | lesson_id, position | uuid, int | Cặp duy nhất |
 | kind | text | `content`, `transition` |
-| template | text | Mã ở [DESIGN_SYSTEM mục 4](DESIGN_SYSTEM.md#4-mẫu-cảnh) |
+| template | text | Mã ở [DESIGN_SYSTEM mục 4](../ux/DESIGN_SYSTEM.md#4-mẫu-cảnh) |
 | visual | json | |
 | narration | text | |
 | start_s, end_s | float? | Mốc trong video mới, có sau khi dựng |

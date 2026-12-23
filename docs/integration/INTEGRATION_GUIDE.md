@@ -61,7 +61,7 @@ flowchart TD
 
 ## 6. Khi có API
 
-`GET /v1/published-lessons?department=it` → `GET /v1/lessons/{id}/package` → tải file qua `GET /v1/lessons/{id}/packages/{version}/files/{name}`. Chi tiết: [API_CONTRACTS](API_CONTRACTS.md). Trước đó, tôi gửi gói dưới dạng thư mục.
+`GET /v1/published-lessons?department=it` → `GET /v1/lessons/{id}/package` → tải file qua `GET /v1/lessons/{id}/packages/{version}/files/{name}`. Chi tiết: [API_CONTRACTS](../technical/API_CONTRACTS.md). Trước đó, tôi gửi gói dưới dạng thư mục.
 
 ## 7. Ai làm gì
 

@@ -27,28 +27,50 @@ flowchart LR
 | Xử lý tình huống **[chờ chốt]** | Agent diễn tình huống | Chưa chốt ai soạn, ai chấm (Q3) |
 | Xem lại chỗ sai | Agent nhận xét, mở lại video | Mốc giây cần xem lại, câu gốc trong nguồn |
 
-Phòng IT làm trước, các phòng khác dùng lại cùng cách làm với nội dung khác. Hai phần chỉ gặp nhau ở gói bài học nên làm song song được. Câu hỏi còn mở nằm ở [PLANNING mục 4](docs/PLANNING.md#4-câu-hỏi-chờ-chốt).
+Phòng IT làm trước, các phòng khác dùng lại cùng cách làm với nội dung khác. Hai phần chỉ gặp nhau ở gói bài học nên làm song song được. Câu hỏi còn mở nằm ở [PLANNING mục 4](docs/planning/PLANNING.md#4-câu-hỏi-chờ-chốt).
 
 ## Bộ tài liệu
 
+### Yêu cầu: làm gì, cho ai (`docs/requirements/`)
+
 | Tài liệu | Trả lời câu hỏi | Ai nên đọc |
 |---|---|---|
-| [REQUIREMENTS](docs/REQUIREMENTS.md) | Phải làm chức năng nào, tới mức nào? | Mentor, cả nhóm |
-| [USE_CASES](docs/USE_CASES.md) | Ai dùng, dùng theo các bước nào? | Mentor, cả nhóm |
-| [USER_STORIES](docs/USER_STORIES.md) | Chia việc ra sao, khi nào là xong? | Người làm |
-| [INFORMATION_ARCHITECTURE](docs/INFORMATION_ARCHITECTURE.md) | Ứng dụng có khu vực nào, đi lại thế nào? | Người làm giao diện |
-| [UI_UX_SPEC](docs/UI_UX_SPEC.md) | Từng màn hình có gì, phản ứng thế nào? | Người làm giao diện |
-| [DESIGN_SYSTEM](docs/DESIGN_SYSTEM.md) | Màu, chữ, mẫu cảnh của video mới | Người làm giao diện và video |
-| [ARCHITECTURE](docs/ARCHITECTURE.md) | Hệ thống gồm phần nào, chạy ra sao? | Người làm |
-| [AI_PIPELINE_DESIGN](docs/AI_PIPELINE_DESIGN.md) | Mỗi bước AI nhận gì, trả gì, kiểm thế nào? | Người làm |
-| [API_CONTRACTS](docs/API_CONTRACTS.md) | Gọi API thế nào? | Người làm, bạn cùng nhóm |
-| [DATABASE_DESIGN](docs/DATABASE_DESIGN.md) | Lưu dữ liệu gì, ràng buộc gì? | Người làm |
-| [INTEGRATION_GUIDE](docs/INTEGRATION_GUIDE.md) | Dùng gói bài học thế nào? | **Bạn cùng nhóm** |
-| [TEST_PLAN](docs/TEST_PLAN.md) | Kiểm đúng và kiểm có ích thế nào? | Người làm |
-| [FEATURE_MATRIX](docs/FEATURE_MATRIX.md) | Chức năng nào nằm ở màn hình, API, bảng, test nào? | Người làm |
-| [PLANNING](docs/PLANNING.md) | Làm gì trước, rủi ro gì, còn gì chưa chốt? | Mentor, cả nhóm |
+| [REQUIREMENTS](docs/requirements/REQUIREMENTS.md) | Phải làm chức năng nào, tới mức nào? | Mentor, cả nhóm |
+| [USE_CASES](docs/requirements/USE_CASES.md) | Ai dùng, dùng theo các bước nào? | Mentor, cả nhóm |
+| [USER_STORIES](docs/requirements/USER_STORIES.md) | Chia việc ra sao, khi nào là xong? | Người làm |
+| [FEATURE_MATRIX](docs/requirements/FEATURE_MATRIX.md) | Chức năng nào nằm ở màn hình, API, bảng, test nào? | Người làm |
 
-Hợp đồng máy đọc được: [lesson.schema.json](docs/contracts/lesson.schema.json) và [lesson.example.json](docs/contracts/lesson.example.json).
+### Trải nghiệm và giao diện (`docs/ux/`)
+
+| Tài liệu | Trả lời câu hỏi | Ai nên đọc |
+|---|---|---|
+| [INFORMATION_ARCHITECTURE](docs/ux/INFORMATION_ARCHITECTURE.md) | Ứng dụng có khu vực nào, đi lại thế nào? | Người làm giao diện |
+| [UI_UX_SPEC](docs/ux/UI_UX_SPEC.md) | Từng màn hình có gì, phản ứng thế nào? | Người làm giao diện |
+| [DESIGN_SYSTEM](docs/ux/DESIGN_SYSTEM.md) | Màu, chữ, mẫu cảnh của video mới | Người làm giao diện và video |
+
+### Kỹ thuật (`docs/technical/`)
+
+| Tài liệu | Trả lời câu hỏi | Ai nên đọc |
+|---|---|---|
+| [ARCHITECTURE](docs/technical/ARCHITECTURE.md) | Hệ thống gồm phần nào, chạy ra sao? | Người làm |
+| [AI_PIPELINE_DESIGN](docs/technical/AI_PIPELINE_DESIGN.md) | Mỗi bước AI nhận gì, trả gì, kiểm thế nào? | Người làm |
+| [API_CONTRACTS](docs/technical/API_CONTRACTS.md) | Gọi API thế nào? | Người làm, bạn cùng nhóm |
+| [DATABASE_DESIGN](docs/technical/DATABASE_DESIGN.md) | Lưu dữ liệu gì, ràng buộc gì? | Người làm |
+
+### Ghép với công ty ảo (`docs/integration/`)
+
+| Tài liệu | Trả lời câu hỏi | Ai nên đọc |
+|---|---|---|
+| [INTEGRATION_GUIDE](docs/integration/INTEGRATION_GUIDE.md) | Dùng gói bài học thế nào? | **Bạn cùng nhóm** |
+
+### Kế hoạch và kiểm thử (`docs/planning/`)
+
+| Tài liệu | Trả lời câu hỏi | Ai nên đọc |
+|---|---|---|
+| [PLANNING](docs/planning/PLANNING.md) | Làm gì trước, rủi ro gì, còn gì chưa chốt? | Mentor, cả nhóm |
+| [TEST_PLAN](docs/planning/TEST_PLAN.md) | Kiểm đúng và kiểm có ích thế nào? | Người làm |
+
+Hợp đồng máy đọc được: [lesson.schema.json](docs/integration/contracts/lesson.schema.json) và [lesson.example.json](docs/integration/contracts/lesson.example.json).
 
 **Đọc nhanh:** mentor đọc REQUIREMENTS rồi PLANNING. Bạn cùng nhóm đọc INTEGRATION_GUIDE.
 
