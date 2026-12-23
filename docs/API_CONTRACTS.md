@@ -25,6 +25,11 @@ Dùng ở giai đoạn 2. Tiền tố `/v1`, dữ liệu JSON, thời gian ISO 8
 | E17 | `GET /v1/lessons/{id}/packages/{version}/files/{name}` | Tải file trong gói | 200, 206 |
 | E18 | `GET /v1/published-lessons` | Tìm bài đã duyệt (Should) | 200 |
 | E19 | `GET`, `PUT /v1/glossaries/{department}` | Thuật ngữ (Should) | 200 |
+| E20 | `GET /v1/lessons/{id}/preview/{name}` | Phát video mới và phụ đề của bản nháp | 200, 206 |
+| E21 | `GET /v1/lessons/{id}/packages` | Danh sách phiên bản gói | 200 |
+| E22 | `POST /v1/lessons/{id}/questions` | Thêm câu hỏi | 201 |
+| E23 | `DELETE /v1/lessons/{id}/questions/{item_id}` | Xóa câu hỏi | 200 |
+| E24 | `DELETE /v1/videos/{id}` | Xóa video gốc và dữ liệu tạm (Should) | 204 |
 
 E16, E17, E18 dành cho ứng dụng công ty ảo; các endpoint còn lại dành cho giao diện xưởng.
 
@@ -45,6 +50,9 @@ E16, E17, E18 dành cho ứng dụng công ty ảo; các endpoint còn lại dà
 | 409 | `objective_without_question` | Gửi duyệt khi có mục tiêu chưa có câu hỏi |
 | 409 | `unacknowledged_mismatch` | Duyệt khi còn mục "không khớp" chưa xác nhận |
 | 409 | `not_published` | Lấy gói của bài chưa từng duyệt |
+| 409 | `video_not_rendered` | Xem trước khi video mới chưa dựng lần nào |
+| 409 | `video_in_use` | Xóa video gốc khi có bài đang `processing` hoặc `in_review`; `details` nêu các bài |
+| 409 | `source_deleted` | Thao tác cần video gốc đã bị xóa |
 | 413 | `video_too_large` | Vượt dung lượng |
 | 415 | `unsupported_video` | Không phải MP4 |
 | 422 | `validation_error` | Thiếu hoặc sai trường; `details` nêu từng trường |
@@ -79,17 +87,29 @@ Tham số: `status`, `department`, `q`, `limit` (mặc định 20, tối đa 100
 
 ```json
 {
-  "lesson_id": "…", "title": "…", "status": "draft", "revision": 7, "is_video_stale": false, "latest_version": null,
+  "lesson_id": "…", "video_id": "…", "title": "…", "status": "draft", "revision": 7, "latest_version": null,
+  "is_source_deleted": false, "has_video": true, "is_video_stale": false,
   "steps": [{ "name": "transcribe", "status": "done", "runtime_ms": 81234, "error": null }],
   "objectives": [{ "id": "…", "position": 1, "content": "…", "is_edited": false }],
   "key_points": [{ "id": "…", "objective_id": "…", "chapter": "…", "content": "…", "quote": "…", "start_s": 754.2, "end_s": 761.8, "is_selected": true }],
-  "scenes": [{ "id": "…", "position": 1, "kind": "content", "template": "warning", "visual": {}, "narration": "…", "key_point_ids": ["…"], "source_status": "ok", "source_note": null }],
+  "scenes": [{ "id": "…", "position": 1, "kind": "content", "template": "warning", "visual": {}, "narration": "…", "start_s": 0, "end_s": 14.2, "key_point_ids": ["…"], "source_status": "ok", "source_note": null }],
   "questions": [], "document_sections": [],
   "last_review": null
 }
 ```
 
 `source_status`: `unchecked`, `ok`, `missing`, `mismatch`.
+
+- `video_id` dùng để mở video gốc qua E02.
+- `has_video` là `true` thì xem được video mới qua E20. `start_s`, `end_s` của cảnh là mốc trong video mới, `null` khi chưa dựng.
+
+### E06. Lời thoại
+
+```json
+{ "segments": [{ "position": 118, "start_s": 754.2, "end_s": 761.8, "content": "Restarting wipes the state you need to debug." }] }
+```
+
+Có ngay khi bước `transcribe` xong; trước đó `segments` rỗng.
 
 ### E07. Chạy lại
 
@@ -121,7 +141,10 @@ Gửi `revision` đang có và các trường cần đổi:
 
 ### E14. Gửi duyệt
 
-`{ "revision": 9 }`. Kiểm ngay các điều kiện 409 ở mục 2; đạt thì bài vào `processing`, chạy `verify` cho các mục `unchecked`, rồi sang `in_review`.
+`{ "revision": 9 }`. Kiểm ngay các điều kiện 409 ở mục 2. Đạt thì bài vào `processing` và chạy `verify` cho các mục `unchecked`:
+
+- Chạy xong: bài sang `in_review`, kể cả khi có mục `mismatch`.
+- Lỗi kỹ thuật sau khi hết lần thử: bài về `draft`, bước `verify` trong `steps` là `failed` kèm `error`. Gọi lại E14 để gửi lại.
 
 ### E15. Duyệt hoặc trả lại
 
@@ -150,6 +173,34 @@ Tham số `department`, `role`. Trả `lesson_id`, `title`, `department`, `role`
 ```
 
 `PUT` thay toàn bộ danh sách của phòng ban.
+
+### E20. Xem trước video mới
+
+`name` là `video.mp4` hoặc `video.vi.vtt`. Luôn trả lần dựng gần nhất; nếu `is_video_stale` là `true` thì video chưa khớp kịch bản. Chỉ dành cho giao diện xưởng; ứng dụng công ty ảo lấy file qua E17.
+
+### E21. Danh sách phiên bản
+
+```json
+{ "items": [{ "version": 2, "reviewer": "Tên người duyệt", "published_at": "2026-01-05T08:00:00Z", "files": ["lesson.json", "video.mp4", "video.vi.vtt", "tai-lieu.md"] }] }
+```
+
+Mới nhất trước. Chưa có gói thì `items` rỗng, không phải lỗi. `lesson.json` lấy qua E16, các file khác qua E17.
+
+### E22, E23. Thêm, xóa câu hỏi
+
+```json
+{ "revision": 7, "objective_id": "…", "prompt": "…", "options": [{ "id": "a", "text": "…" }, { "id": "b", "text": "…" }], "answer_id": "b", "explanation": "…", "review_scene_id": "…", "ask_after_scene_id": null, "key_point_ids": ["…"] }
+```
+
+- Câu mới nằm cuối danh sách và được tính là người đã sửa, nên chạy lại `assess` không âm thầm xóa nó.
+- E23 nhận `revision` trên đường dẫn: `?revision=7`.
+- Cả hai trả `revision` mới và theo cùng quy tắc trạng thái, xung đột như E08–E12.
+
+### E24. Xóa video gốc
+
+- Xóa file gốc, lời thoại, âm thanh và dữ liệu tạm. Giữ lại tên, nguồn, quyền sử dụng để ghi nguồn; giữ bài, câu gốc đã trích trong ý chính và mọi gói.
+- Sau khi xóa, E02, E03, E06, E14 và E07 từ `transcribe` hoặc `extract` trả 409 `source_deleted`.
+- Tải lại đúng file đó qua E01 thì dùng tiếp với `video_id` cũ. Lời thoại đã xóa nên lần chạy `extract` sau đó phải chạy lại `transcribe`.
 
 ## 4. Quyền truy cập
 

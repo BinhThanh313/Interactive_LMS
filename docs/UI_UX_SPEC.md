@@ -50,6 +50,10 @@ Nguyên tắc: mỗi màn hình có **một** nút chính; lỗi hiện cạnh c
 - Bước xong có dấu và thời gian chạy; bước đang chạy có chữ "Đang làm". Không hiện phần trăm giả.
 - Lỗi: tên bước, lý do dễ hiểu, nút "Chạy lại từ bước này".
 - Ghi rõ: "Bạn có thể rời trang, bài vẫn được xử lý."
+- `transcribe` xong thì hiện nút "Xem lời thoại".
+- Khi đang gửi duyệt, chỉ hiện bước "Đối chiếu với nguồn". Lỗi thì quay về M4.
+
+**Bảng lời thoại** (mở từ M3 và M4, chỉ đọc): từng đoạn gồm mốc giây và câu gốc; có ô tìm chữ; bấm mốc giây để nghe video gốc từ chỗ đó. Đóng bảng thì về đúng chỗ đang làm.
 
 ## M4. Trang bài học
 
@@ -69,11 +73,15 @@ Nguyên tắc: mỗi màn hình có **một** nút chính; lỗi hiện cạnh c
 |---|---|---|
 | Mục tiêu | Từng mục tiêu và các ý thuộc nó; ý không chọn nằm nhóm riêng | Chữ của mục tiêu, chọn hay bỏ ý |
 | Kịch bản | Từng cảnh theo thứ tự, thời lượng ước tính, nguồn | Lời giảng, mẫu cảnh, chữ trên hình, nguồn |
-| Video | Trình phát, danh sách cảnh để nhảy tới | Dựng lại |
-| Câu hỏi | Câu, lựa chọn, đáp án, giải thích, mục tiêu | Tất cả; cảnh xem lại |
+| Video | Trình phát bản nháp, phụ đề, danh sách cảnh để nhảy tới | Dựng lại |
+| Câu hỏi | Câu, lựa chọn, đáp án, giải thích, mục tiêu | Tất cả; cảnh xem lại; thêm hoặc xóa câu |
 | Tài liệu | Từng mục và nguồn | Tiêu đề, nội dung, nguồn |
 
 - Chỗ bị trả lại hiện ghi chú của người duyệt ngay tại mục đó.
+- Đầu trang có nút phụ "Xem lời thoại".
+- Mục tiêu chưa có câu hỏi: thẻ Câu hỏi hiện cảnh báo và nút "Thêm câu hỏi" đã chọn sẵn mục tiêu đó. Xóa câu thì hỏi trước.
+- Đối chiếu lỗi khi gửi duyệt: "Chưa gửi được vì bước đối chiếu bị lỗi. Nội dung vẫn còn nguyên." + nút Gửi lại.
+- "Xóa video gốc" (Should) nằm trong menu phụ của M4 và M6. Hộp xác nhận nêu tên các bài dùng video này và ghi: "Bạn sẽ không xem được lời thoại, không chạy lại từ đầu và không gửi duyệt được cho tới khi tải lại đúng file này. Các gói đã phát hành không bị ảnh hưởng."
 - Gửi duyệt chưa đạt: danh sách việc cần làm, mỗi dòng bấm được để tới đúng chỗ.
 - Có thay đổi chưa lưu mà rời trang: hỏi trước.
 - Xung đột: "Bài vừa được sửa ở nơi khác. Chép phần bạn đang gõ rồi tải lại." Không tự xóa phần đang gõ.

@@ -33,6 +33,7 @@
 | US-13 | Là người soạn bài, tôi thấy số đo chất lượng, để biết bài nào cần xem kỹ | M | Should | FR-22 |
 | US-14 | Là ứng dụng công ty ảo, tôi tìm bài theo phòng ban và vai trò, để hiện đúng bài | S | Should | FR-25 |
 | US-15 | Là người soạn bài, tôi có nội dung trên màn hình làm ngữ cảnh, để bài không sót phần giảng viên chỉ vào hình | M | Should | FR-09 |
+| US-16 | Là người soạn bài, tôi xóa video gốc khi không cần nữa, để không giữ dữ liệu nội bộ lâu hơn cần thiết | S | Should | FR-27 |
 
 FR-05 và FR-18 **chưa có story**: còn chờ chốt nên chưa đạt chữ E.
 
@@ -58,6 +59,7 @@ FR-05 và FR-18 **chưa có story**: còn chờ chốt nên chưa đạt chữ E
 | US-13 | ✓ | ✓ | ✓ | ? | ✓ | ✓ | E: cách tính "ý quan trọng được giữ" khi không có người liệt kê chưa rõ |
 | US-14 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | I: cần US-08 |
 | US-15 | ✓ | ✓ | ✓ | ? | ✓ | ✓ | E: thử phát hiện đổi slide trên 2 video trước |
+| US-16 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Thời gian giữ còn chờ Q8, không chặn việc xóa bằng tay |
 
 ## 4. Tiêu chí chấp nhận: Must
 
@@ -71,6 +73,7 @@ FR-05 và FR-18 **chưa có story**: còn chờ chốt nên chưa đạt chữ E
 1. **Cho** video tiếng Anh, **khi** nhận dạng xong, **thì** mỗi đoạn có `start_s < end_s`, chữ tiếng Anh, theo thứ tự thời gian.
 2. **Cho** video không có tiếng, **khi** xử lý, **thì** bài `failed` với mã `no_speech`.
 3. **Cho** một bước sau bị lỗi, **khi** chạy lại, **thì** không nhận dạng lời thoại lần nữa.
+4. **Cho** bước nhận dạng đã xong, **khi** mở "Xem lời thoại", **thì** thấy từng đoạn kèm mốc giây, kể cả khi các bước sau còn chạy.
 
 ### US-03
 1. **Cho** lời thoại, **khi** thiết kế xong, **thì** có 3–5 mục tiêu, mỗi mục tiêu có ít nhất một ý được chọn.
@@ -86,6 +89,7 @@ FR-05 và FR-18 **chưa có story**: còn chờ chốt nên chưa đạt chữ E
 1. **Cho** kịch bản, **khi** dựng, **thì** có MP4 chạy được, đủ mọi cảnh, đúng thứ tự.
 2. **Cho** chữ dài bằng giới hạn của mẫu, **khi** dựng, **thì** chữ không tràn và không đè hình khác.
 3. **Cho** phụ đề, **thì** đúng dấu tiếng Việt và khớp cảnh đang chiếu.
+4. **Cho** bài chưa duyệt đã dựng xong video, **khi** mở thẻ Video, **thì** xem được video và nhảy tới từng cảnh.
 
 ### US-05b
 1. **Cho** cảnh có lời, **khi** phát, **thì** cảnh không chuyển trước khi đọc hết lời.
@@ -95,6 +99,7 @@ FR-05 và FR-18 **chưa có story**: còn chờ chốt nên chưa đạt chữ E
 1. **Cho** bài có 3–5 mục tiêu, **khi** sinh câu hỏi, **thì** mục tiêu nào cũng có ít nhất một câu.
 2. **Cho** mỗi câu, **thì** có 2–4 lựa chọn, đúng một đáp án, có giải thích, có nguồn và cảnh để xem lại.
 3. **Cho** tài liệu, **thì** có tóm tắt, thuật ngữ, ghi nguồn video gốc.
+4. **Cho** một mục tiêu chưa có câu hỏi, **khi** tôi tự thêm một câu đủ thông tin và có nguồn, **thì** không còn bị chặn gửi duyệt vì mục tiêu đó.
 
 ### US-07
 1. **Cho** nội dung thiếu nguồn, **khi** gửi duyệt, **thì** bị chặn và thấy danh sách mục cần sửa.
@@ -102,11 +107,13 @@ FR-05 và FR-18 **chưa có story**: còn chờ chốt nên chưa đạt chữ E
 3. **Cho** còn mục "không khớp" chưa xác nhận, **khi** duyệt, **thì** bị chặn.
 4. **Cho** trả lại mà không có ghi chú, **thì** không gửi được; có ghi chú thì bài về `draft` và người soạn thấy ghi chú.
 5. **Cho** bài ở `in_review`, **khi** người soạn sửa, **thì** bị từ chối.
+6. **Cho** bước đối chiếu bị lỗi kỹ thuật lúc gửi duyệt, **thì** bài về `draft`, không mất nội dung, và người soạn gửi lại được.
 
 ### US-08
 1. **Cho** bài đã duyệt, **khi** lấy gói, **thì** `lesson.json` hợp lệ theo [schema](contracts/lesson.schema.json) và mọi file mở được.
 2. **Cho** bài chưa từng duyệt, **khi** lấy gói, **thì** nhận 409.
 3. **Cho** bài được sửa và duyệt lại, **thì** có phiên bản 2, phiên bản 1 vẫn lấy được và không đổi.
+4. **Cho** bài có nhiều phiên bản, **khi** mở màn hình Gói bài học, **thì** thấy mọi phiên bản kèm người duyệt và thời điểm.
 
 ## 5. Tiêu chí chấp nhận: Should (rút gọn)
 
@@ -121,3 +128,4 @@ Bổ sung trường hợp biên ngay trước khi làm.
 | US-13 | Số mục thiếu nguồn hiển thị bằng đúng số mục bị đánh dấu |
 | US-14 | Chỉ trả bài đã duyệt, đúng phòng ban và vai trò, phiên bản mới nhất |
 | US-15 | Ý rút từ slide có mốc giây lúc slide hiện ra |
+| US-16 | Xóa xong thì không còn file gốc, lời thoại; gói đã phát hành vẫn dùng được. Có bài đang chờ duyệt thì bị chặn |
