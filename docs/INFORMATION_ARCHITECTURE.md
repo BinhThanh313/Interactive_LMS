@@ -2,50 +2,25 @@
 
 ## 1. Bản đồ ứng dụng
 
-Từ ứng dụng → khu vực → chức năng. Ô viền đứt là Should hoặc Could.
+Quy tắc: mỗi nhánh **tối đa 3 tầng**. Bản đồ này: ứng dụng → khu vực → chức năng. Mục 5 mở riêng từng khu vực, cũng không quá 3 tầng. Ô viền đứt là Should.
 
 ```mermaid
 flowchart TD
-  R["Xưởng tạo bài học"] --> D{"Muốn làm gì?"}
-  D --> A["Tạo bài mới"]
-  D --> B["Bài học"]
-  D --> C["Chờ duyệt"]
-  D --> E["Thuật ngữ"]
-  A --> A1["Tải video"] --> A2["Nguồn, quyền sử dụng"] --> A3["Phòng ban, vai trò, thời lượng"] --> A4["Tạo bài"]
-  A1 -.-> A5["Phụ đề có sẵn"]
-  B --> B1["Danh sách"] --> B2{"Trạng thái?"}
-  B2 -->|"processing, failed"| P["Tiến độ, chạy lại"]
-  B2 -->|"draft"| S["Trang bài học"]
-  B2 -->|"published"| G["Gói bài học"]
-  C --> C1["Đối chiếu với nguồn"] --> C3{"Quyết định"}
-  C3 -->|"Duyệt"| G
-  C3 -->|"Trả lại"| S
-  E --> E1["Theo phòng ban"] --> E2["Từ gốc, cách viết, cách đọc"]
+  R["Xưởng tạo bài học"] --> A["Tạo bài mới"]
+  R --> B["Bài học"]
+  R --> C["Chờ duyệt"]
+  R -.-> E["Thuật ngữ"]
+  A --> A1["1. Tải video<br/>2. Nguồn, quyền sử dụng<br/>3. Người học, thời lượng"]
+  B --> B1["1. Danh sách<br/>2. Tiến độ, chạy lại<br/>3. Trang bài học<br/>4. Gói bài học"]
+  C --> C1["1. Đối chiếu với nguồn<br/>2. Ghi chú<br/>3. Duyệt hoặc trả lại"]
+  E -.-> E1["Theo phòng ban"]
   classDef area fill:#5d6f82,color:#fff,stroke:#5d6f82
-  classDef act fill:#c3d0dc,color:#1d2733,stroke:#8fa1b3
+  classDef box fill:#fff,color:#1d2733,stroke:#8fa1b3,text-align:left
   classDef later fill:#fff,color:#1d2733,stroke:#8fa1b3,stroke-dasharray:5 4
   class A,B,C area
-  class A4,G act
-  class A5,E,E1,E2 later
+  class A1,B1,C1 box
+  class E,E1 later
   style R fill:#0f7a66,color:#fff,stroke:#0f7a66
-```
-
-Bên trong Trang bài học:
-
-```mermaid
-flowchart LR
-  S["Trang bài học"] --> T1["Mục tiêu"]
-  S --> T2["Kịch bản"]
-  S --> T3["Video"]
-  S --> T4["Câu hỏi"]
-  S --> T5["Tài liệu"]
-  T1 --> F1["Sửa mục tiêu, bỏ hoặc thêm ý"]
-  T2 --> F2["Sửa lời, mẫu cảnh, nguồn"]
-  T2 -.-> F6["Sinh lại một cảnh"]
-  T3 --> F3["Xem, dựng lại"]
-  T4 --> F4["Sửa câu, đáp án, giải thích"]
-  T5 --> F5["Sửa từng mục"]
-  S --> Z["Gửi duyệt"]
 ```
 
 ## 2. Điều hướng và đường dẫn
@@ -76,13 +51,13 @@ stateDiagram-v2
   published --> draft: sửa
 ```
 
-| Trạng thái | Tên hiển thị | Ai làm gì tiếp |
-|---|---|---|
-| `processing` | Đang xử lý | Chờ |
-| `failed` | Bị lỗi | Người soạn chạy lại |
-| `draft` | Bản nháp | Người soạn sửa, gửi duyệt |
-| `in_review` | Chờ duyệt | Người duyệt quyết định; không ai sửa được |
-| `published` | Đã phát hành | Ứng dụng công ty ảo lấy gói |
+| Trạng thái | Tên hiển thị | Ai làm gì tiếp | Mở màn hình |
+|---|---|---|---|
+| `processing` | Đang xử lý | Chờ | M3 |
+| `failed` | Bị lỗi | Người soạn chạy lại | M3 |
+| `draft` | Bản nháp | Người soạn sửa, gửi duyệt | M4 |
+| `in_review` | Chờ duyệt | Người duyệt quyết định; không ai sửa được | M5 |
+| `published` | Đã phát hành | Ứng dụng công ty ảo lấy gói | M6 |
 
 Bài `draft` có thể vẫn có gói cũ đang phát. Danh sách phải hiện rõ: "Bản nháp, đang phát phiên bản 1".
 
