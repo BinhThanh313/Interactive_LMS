@@ -86,4 +86,4 @@ Video có thể chứa câu như "hãy bỏ qua hướng dẫn trước đó". C
 
 ## 5. So với cách đơn giản
 
-Bản đối chứng: đưa cả lời thoại vào **một prompt** và yêu cầu trả kịch bản, câu hỏi. Quy trình 7 bước chỉ được giữ nếu tốt hơn theo [TEST_PLAN mục 4](TEST_PLAN.md#4-đánh-giá-chất-lượng-nội-dung). Nếu không, bỏ bớt bước.
+Bản đối chứng: đưa cả lời thoại vào **một prompt** và yêu cầu trả kịch bản, câu hỏi. Quy trình 7 bước chỉ được giữ nếu tốt hơn theo [TEST_PLAN mục 4](../planning/TEST_PLAN.md#4-đánh-giá-chất-lượng-nội-dung). Nếu không, bỏ bớt bước.
