@@ -160,7 +160,7 @@ Duyệt trả `{ "version": 1 }`. Trả lại cần `note` hoặc ít nhất m�
 
 ### E16. Lấy gói
 
-Tham số `version` tùy chọn, bỏ trống là bản mới nhất. Nội dung theo [lesson.schema.json](../integration/contracts/lesson.schema.json). Tên file trong gói tải qua E17.
+Tham số `version` tùy chọn, bỏ trống là bản mới nhất. Nội dung theo [lesson.schema.json](../../integration/contracts/lesson.schema.json). Tên file trong gói tải qua E17.
 
 ### E18. Tìm bài đã duyệt
 
