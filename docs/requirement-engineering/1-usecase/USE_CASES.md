@@ -198,7 +198,7 @@ flowchart LR
 1. Người học hỏi, ví dụ "em chưa hiểu vì sao phải thử đúng ngay tại ngưỡng".
 2. Xưởng tìm trong kho. Có bài trả lời đủ: Đức mở bài, nhảy tới đúng đoạn. Hết.
 3. Chưa có: Đức báo sẽ soạn bài mới và người học làm việc khác được trong lúc chờ.
-4. Xưởng tìm YouTube, tự chọn 1–3 video, sinh bài và tự kiểm.
+4. Agent tìm nguồn tự tìm YouTube, đọc và chọn 1–3 video; xưởng sinh bài và tự kiểm.
 5. Bài vào kho với nhãn "AI tạo, chưa duyệt"; WorkSim báo cho người học.
 
 **Luồng khác**

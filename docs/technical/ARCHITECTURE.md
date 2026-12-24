@@ -23,7 +23,7 @@ flowchart LR
 | Thành phần | Nhiệm vụ | Không được làm |
 |---|---|---|
 | API | Kiểm đầu vào, đọc và ghi trạng thái, xếp việc | Xử lý video, gọi LLM |
-| Worker | Chạy các bước, ghi kết quả từng bước | Tự phát hành bài |
+| Worker | Chạy graph: agent tìm nguồn và 7 bước; ghi kết quả từng bước | Tự phát hành bài |
 | Lõi (core) | Quy tắc nghiệp vụ, kiểm nguồn, đóng gói | Biết về web, database hay nhà cung cấp AI |
 | Kho file | Video, âm thanh, phụ đề, gói | Lưu trạng thái |
 
@@ -41,6 +41,7 @@ flowchart LR
 ```
 xuong run video.mp4 --license internal --department it --role backend --skill root_cause --minutes 4 --out bai/su-co
 xuong run "https://www.youtube.com/watch?v=..." --license public_link --department it --role backend --skill root_cause --out bai/su-co
+xuong ask "Vì sao phải thử đúng ngay tại ngưỡng?" --skill boundary_testing --out bai/bien
 xuong run --resume bai/su-co --from script
 xuong validate bai/su-co/goi
 ```
@@ -122,7 +123,9 @@ sequenceDiagram
     V->>API: E26 yêu cầu sinh bài
     API-->>V: 202, mã yêu cầu
     V-->>H: Đang soạn, cứ làm việc khác
-    W->>YT: Tìm, chọn 1–3 video
+    loop Agent, trong giới hạn
+      W->>YT: Tìm, đọc, xét đã đủ ý chưa
+    end
     W->>W: Bảy bước, tự kiểm, đóng gói unreviewed
     loop Tới khi xong
       V->>API: E27 xem tiến độ
@@ -167,7 +170,7 @@ Sinh bài lâu hơn nhiều so với hạn 30 giây mỗi lượt AI của WorkS
 | Giọng đọc | So ít nhất 2 giọng tiếng Việt | Quyết định cảm nhận về video | Đọc từ tiếng Anh, giấy phép |
 | Dựng video | Remotion, hoặc HTML + trình duyệt + FFmpeg | Remotion dùng React, cùng công nghệ giao diện với WorkSim | Giấy phép Remotion, tốc độ dựng |
 | Database, hàng đợi | PostgreSQL, Redis | Chỉ dùng ở giai đoạn 2. WorkSim cũng dùng PostgreSQL và Python 3.12, nhưng không cần hàng đợi riêng | Có cần Redis không, hay dùng bảng việc trong PostgreSQL |
-| Điều phối các bước | Bảy bước: hàm Python gọi lần lượt. Luồng tự hỏi (mốc 6): cân nhắc LangGraph | Bảy bước luôn cùng thứ tự nên chưa cần thư viện. Luồng tự hỏi có rẽ nhánh, thử lại và chạy lâu, là chỗ LangGraph có ích. WorkSim cũng để LangGraph là lựa chọn mở | Viết mỗi bước thành một hàm nhận và trả dữ liệu, để sau này đưa vào LangGraph không phải viết lại |
+| Điều phối agent và workflow | LangGraph; mỗi nút là một hàm Python thường | Cần vòng lặp, rẽ nhánh và chạy tiếp khi bị ngắt; [so sánh được mất](AI_PIPELINE_DESIGN.md#1-tổng-quan). WorkSim cũng để LangGraph là lựa chọn mở | Dựng thử graph với hàm giả, ngắt giữa chừng rồi chạy tiếp |
 | Đọc video YouTube | Dịch vụ AI nhận thẳng link, ví dụ Gemini API | Không phải tải file | Câu trích, mốc giây có đúng không; giới hạn và giá (tính năng còn thử nghiệm) |
 
 Mỗi dịch vụ bên ngoài nằm sau một interface (`SourceFinder`, `Transcriber`, `LessonWriter`, `Narrator`, `Renderer`) để đổi nhà cung cấp mà không sửa lõi.

@@ -35,7 +35,7 @@
 | US-15 | Là người soạn bài, tôi có nội dung trên màn hình làm ngữ cảnh, để bài không sót phần giảng viên chỉ vào hình | M | Should | FR-09 |
 | US-16 | Là người soạn bài, tôi xóa video gốc khi không cần nữa, để không giữ dữ liệu nội bộ lâu hơn cần thiết | S | Should | FR-27 |
 | US-17 | Là người học, tôi hỏi một điều chưa hiểu và được mở đúng bài có sẵn, để học ngay không phải chờ | M | Should | FR-28 |
-| US-18a | Là người học, tôi được hệ thống tự tìm nguồn tốt khi kho chưa có, để không phải tự lọc video | M | Should | FR-29 |
+| US-18a | Là người học, tôi được agent tự tìm nguồn tốt khi kho chưa có, để không phải tự lọc video | M | Must | FR-29 |
 | US-18b | Là người học, tôi nhận bài mới soạn cho câu hỏi của mình và biết tiến độ, để làm việc khác trong lúc chờ | M | Should | FR-30, FR-32 |
 | US-19 | Là người soạn bài, tôi ghép 1–3 video vào một bài và thấy chỗ chúng trái nhau, để bài đủ ý mà không mâu thuẫn | M | Should | FR-11, FR-31 |
 | US-20 | Là người học, tôi báo bài chưa đúng ý hoặc sai, để bài sai không tiếp tục được dùng | S | Should | FR-33 |
@@ -130,6 +130,13 @@ FR-18 đã cắt nên không có story.
 3. **Cho** bài được sửa và duyệt lại, **thì** có phiên bản 2, phiên bản 1 vẫn lấy được và không đổi.
 4. **Cho** bài có nhiều phiên bản, **khi** mở màn hình Gói bài học, **thì** thấy mọi phiên bản kèm người duyệt và thời điểm.
 
+### US-18a
+1. **Cho** kho đã trả lời đủ, **khi** hỏi, **thì** agent không chạy và không gọi YouTube.
+2. **Cho** kho chưa có, **khi** agent chạy xong, **thì** có 1–3 video, và mỗi video đã xét đều có lý do chọn hoặc loại.
+3. **Cho** lượt tìm đầu không ra video phù hợp, **khi** còn lượt, **thì** agent đổi từ khóa và tìm lại.
+4. **Cho** agent chạm một giới hạn, **thì** dừng đúng mức; chưa có nguồn trả lời được câu hỏi thì trả `no_good_source`.
+5. **Cho** câu hỏi có lẫn code, nội dung ticket hay tên người, **thì** không thứ nào nằm trong từ khóa gửi đi.
+
 ## 5. Tiêu chí chấp nhận: Should (rút gọn)
 
 Bổ sung trường hợp biên ngay trước khi làm.
@@ -145,7 +152,6 @@ Bổ sung trường hợp biên ngay trước khi làm.
 | US-15 | Ý rút từ slide có mốc giây lúc slide hiện ra |
 | US-16 | Xóa xong thì không còn file gốc, lời thoại; gói đã phát hành vẫn dùng được. Có bài đang chờ duyệt thì bị chặn |
 | US-17 | Hỏi cùng ý bằng cách diễn đạt khác vẫn ra đúng bài. Bài chỉ trùng chủ đề mà không trả lời câu hỏi thì không được tính là "đủ". Có cả bài đã duyệt và chưa duyệt cùng trả lời được thì bài đã duyệt đứng trước |
-| US-18a | Kho trả lời đủ thì không gọi YouTube. Không có video đạt thì trả `no_good_source`. Từ khóa gửi đi không chứa code, nội dung ticket hay tên người học |
 | US-18b | Nhận mã yêu cầu ngay. Bài xong có gói `unreviewed`. Tự kiểm không đạt thì `failed`, kho không có bài đó. Hai yêu cầu giống nhau cùng lúc chỉ sinh một bài |
 | US-19 | Ý trùng ở hai video chỉ xuất hiện một lần, giữ cả hai nguồn. Ý trái nhau được đánh dấu; bài được giao chưa chọn thì không gửi duyệt được |
 | US-20 | Báo "chưa đúng ý" thì lần tìm sau không dùng lại các video cũ. Báo sai thì bài lên đầu danh sách của người duyệt |

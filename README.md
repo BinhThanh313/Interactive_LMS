@@ -85,7 +85,7 @@ Chia theo đúng bốn nhánh của mind map Requirement Engineering. INVEST n�
 | Tài liệu | Trả lời câu hỏi | Ai nên đọc |
 |---|---|---|
 | [ARCHITECTURE](docs/technical/ARCHITECTURE.md) | Hệ thống gồm phần nào, chạy ra sao? | Người làm |
-| [AI_PIPELINE_DESIGN](docs/technical/AI_PIPELINE_DESIGN.md) | Mỗi bước AI nhận gì, trả gì, kiểm thế nào? | Người làm |
+| [AI_PIPELINE_DESIGN](docs/technical/AI_PIPELINE_DESIGN.md) | Agent quyết định gì, mỗi bước AI nhận gì, trả gì, kiểm thế nào? | Người làm |
 
 ### Ghép với WorkSim (`docs/integration/`)
 

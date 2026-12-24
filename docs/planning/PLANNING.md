@@ -9,15 +9,15 @@ Chưa có ngày demo nên kế hoạch chia theo **mốc và điều kiện xong
 | 0 | Chốt tài liệu | Bạn cùng nhóm trả lời 4 câu ở INTEGRATION_GUIDE mục 10; câu nào chưa có trả lời thì làm theo giả định tạm ở mục 4 | `TBD` |
 | 1 | Chốt hợp đồng | Bạn cùng nhóm đọc được `lesson.example.json` trong ứng dụng của mình | `TBD` |
 | 2 | Có nội dung | Một video tiếng Anh ra kịch bản, câu hỏi, tài liệu có nguồn, bằng dòng lệnh; đã so với cách một prompt | `TBD` |
-| 3 | Có video | Video mới 3–5 phút có giọng đọc, đóng thành gói hợp lệ | `TBD` |
+| 3 | Có video và agent | Video mới 3–5 phút có giọng đọc, đóng thành gói hợp lệ; agent nhận một câu hỏi và tự tìm được nguồn, bằng dòng lệnh | `TBD` |
 | 4 | Người khác dùng được | Có giao diện; một người khác tự tạo và duyệt được một bài | `TBD` |
 | 5 | Chứng minh có ích | 3–5 người thử, có số đo trước và sau. Đây cũng là lần đầu kiểm vấn đề ở mục 1 của REQUIREMENTS | `TBD` |
 | 6 | Bài tự hỏi | Một câu hỏi thật của người học ra được bài: có sẵn trong kho, hoặc mới sinh từ một video | `TBD` |
 | 7 | Mở rộng | Ghép 2–3 video cho một bài và các story Should còn lại, xếp lại theo phản hồi ở mốc 5 | `TBD` |
 
-**Hai luồng dùng chung xưởng nên làm lần lượt:** mốc 2–4 là bài được giao, mốc 6 là bài tự hỏi. Dữ liệu và `lesson.json` hỗ trợ cả hai ngay từ mốc 1 để không phải sửa lại.
+**Hai luồng dùng chung xưởng nên làm lần lượt:** mốc 2–4 là bài được giao, mốc 6 là bài tự hỏi nối với WorkSim. Riêng agent tìm nguồn làm sớm ở mốc 3 vì là yêu cầu của mentor và cần có trong demo. Dữ liệu và `lesson.json` hỗ trợ cả hai ngay từ mốc 1 để không phải sửa lại.
 
-**Demo tối thiểu là hết mốc 3**: một gói bài học chạy trong Practice của WorkSim, hoặc trên trang phát riêng nếu WorkSim chưa kịp (Q10). Nếu trễ, cắt giao diện ở mốc 4 trước; đừng cắt kiểm nguồn hoặc mốc 5. Mốc 5 làm được ngay sau mốc 3 vì không cần giao diện.
+**Demo tối thiểu là hết mốc 3**: một bài được giao chạy trong Practice của WorkSim, hoặc trên trang phát riêng nếu WorkSim chưa kịp (Q10), và agent tìm nguồn chạy cho một câu hỏi. Nếu trễ, cắt giao diện ở mốc 4 trước; đừng cắt kiểm nguồn hoặc mốc 5. Mốc 5 làm được ngay sau mốc 3 vì không cần giao diện.
 
 **Không phỏng vấn người dùng trước khi làm**, vì nhóm không tiếp cận được nhân viên mới. Hệ quả: chưa có bằng chứng người học cần bài học kiểu này, nên thứ tự làm là **0 → 1 → 2 → 3 → 5 → 4 → 6 → 7**: thử với người thật ngay khi có video, trước khi đầu tư giao diện và luồng tự hỏi.
 
@@ -30,6 +30,7 @@ Chưa có ngày demo nên kế hoạch chia theo **mốc và điều kiện xong
 **Mốc 2**
 - [ ] Thử đọc 3–5 video YouTube qua link, chấm theo TEST_PLAN mục 4. **Làm trước tiên**, vì cả hai luồng phụ thuộc vào kết quả này
 - [ ] Chọn đủ 5 video YouTube cho bộ thử; nhờ người chuyên môn liệt kê ý quan trọng
+- [ ] Dựng khung LangGraph với hàm giả: 7 nút, ngắt và chạy tiếp được
 - [ ] Chạy cách một prompt trước để có mốc so sánh
 - [ ] `transcribe` → `extract` → `design` → `script` → `assess` → `verify`, mỗi bước có test
 - [ ] Chấm kết quả theo TEST_PLAN mục 4
@@ -40,6 +41,7 @@ Chưa có ngày demo nên kế hoạch chia theo **mốc và điều kiện xong
 - [ ] So hai cách dựng video và hai giọng đọc trên cùng một cảnh
 - [ ] 3 mẫu cảnh đợt 1, bộ hình phòng IT
 - [ ] Ghép giọng đọc, phụ đề, mốc giây; đóng gói
+- [ ] Agent tìm nguồn với hai công cụ và giới hạn; so với cách tìm một lần
 - [ ] Chạy thử trong Practice của WorkSim; chưa có thì làm một trang phát đơn giản đọc `lesson.json`
 
 **Mốc 4**
@@ -49,7 +51,7 @@ Chưa có ngày demo nên kế hoạch chia theo **mốc và điều kiện xong
 
 **Mốc 6**
 - [ ] Tìm trong kho (E25), thử với 5–10 bài trước khi nối YouTube
-- [ ] Tự tìm, chọn **một** video, sinh bài chạy nền (E26, E27)
+- [ ] Nối agent vào API, sinh bài chạy nền (E26, E27)
 - [ ] Nhãn chưa duyệt, báo sai, ẩn bài, M8
 - [ ] Nối với Đức trong Practice
 
@@ -103,6 +105,8 @@ Chưa có câu trả lời thì **làm theo giả định tạm**, không chờ.
 | Không dùng submodular làm lõi | Cần viết nội dung mới theo mục tiêu học, không chỉ chọn đoạn có sẵn |
 | Sinh video mới, không cắt video gốc | Yêu cầu của dự án |
 | Hình dựng bằng code theo mẫu, không dùng AI sinh video | Chữ tiếng Việt đúng, sửa được từng cảnh, rẻ hơn |
-| Quy trình cố định, không phải agent | Thứ tự các bước luôn giống nhau |
+| Xưởng là agent có workflow | Yêu cầu của mentor. Agent lo tìm nguồn, nơi cần tự quyết định; 7 bước sinh bài giữ cố định cho dễ kiểm |
+| Dùng LangGraph **(đề xuất)** | Không bắt buộc, nhưng hợp với vòng lặp, rẽ nhánh và chạy tiếp khi bị ngắt |
+| Đọc YouTube bằng cách gửi link cho AI, không tải video | Tải video trái điều khoản YouTube khi chưa được phép |
 | Mọi nội dung phải có nguồn; bài được giao phải có người duyệt trước khi dùng | LLM có thể viết sai |
 | Bỏ phỏng vấn, kiểm vấn đề bằng người thử thật ở mốc 5 | Nhóm không tiếp cận được nhân viên mới để phỏng vấn |

@@ -32,7 +32,7 @@ Nhìn một dòng là biết chức năng nằm ở đâu và đã làm tới đ
 | FR-26 Gửi duyệt | Must | US-07 | UC4 | M4 | E14 | lessons | TC-18, 20, 33 | 4 | Chưa làm |
 | FR-27 Xóa video gốc | Should | US-16 | UC8 | M4, M6 | E24 | videos, transcript_segments | TC-37 | 7 | Chưa làm |
 | FR-28 Tìm trong kho | Should | US-17 | UC9 | Trong WorkSim | E25 | lesson_answers, lesson_skills | TC-39, 40 | 6 | Chưa làm |
-| FR-29 Tự tìm, chọn video | Should | US-18a | UC9 | Trong WorkSim | E26, E27 | lesson_requests | TC-42, 43 | 6 | Chưa làm |
+| FR-29 Agent tìm nguồn | Must | US-18a | UC9 | Trong WorkSim | E26, E27 | lesson_requests | TC-42, 43, 52, 53 | 3 (dòng lệnh), 6 (API) | Chưa làm |
 | FR-30 Sinh bài theo yêu cầu | Should | US-18b | UC9 | Trong WorkSim | E26, E27 | lesson_requests, lesson_steps | TC-44, 45 | 6 | Chưa làm |
 | FR-31 Nhiều video một bài | Should | US-19 | UC1, UC3 | M1, M4 | E03, E09 | lesson_videos, key_points | TC-46, 47 | 7 | Chưa làm |
 | FR-32 Lưu bài tự hỏi | Should | US-18b | UC9 | M8 | E27 | lessons, lesson_packages | TC-44, 45 | 6 | Chưa làm |

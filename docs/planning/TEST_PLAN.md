@@ -67,6 +67,8 @@ Hai câu hỏi khác nhau: **hệ thống chạy đúng không** (mục 2, 3) v�
 | TC-49 | US-21 | Duyệt bài tự hỏi: phiên bản 2 `approved`, phiên bản 1 không đổi; ẩn thì E16 trả 410 |
 | TC-50 | US-01 | Bài không có kỹ năng: bị từ chối; gói bài được giao mà `unreviewed`: không hợp lệ theo schema |
 | TC-51 | US-01 | Link YouTube riêng tư hoặc không tồn tại: `video_not_public`, không tạo bài |
+| TC-52 | US-18a | Agent với công cụ giả: lượt đầu không ra gì thì đổi từ khóa; chạm từng giới hạn thì dừng đúng mức; `read_video` với mã không có trong kết quả tìm thì bị từ chối |
+| TC-53 | US-18a | Ngắt giữa lúc agent chạy: chạy tiếp đúng chỗ, không tìm và không đọc lại phần đã xong |
 
 ## 3. Trường hợp biên bắt buộc
 
@@ -94,6 +96,8 @@ Video 1 phút; video dài hơn 1 giờ; hai ngôn ngữ trộn lẫn; nhiều ng
 Không đạt thì thử dịch vụ hoặc cách hỏi khác. Vẫn không đạt thì báo mentor, và trong lúc đó làm tiếp bằng video có file được phép dùng.
 
 **Chất lượng luồng bài tự hỏi (mốc 6):** thêm 5 bài do hệ thống tự tìm nguồn vào bảng số đo trên và báo **riêng**, vì nguồn tự tìm thất thường hơn. Đo thêm: tỉ lệ câu hỏi được trả lời đúng ý, tỉ lệ chọn được nguồn tốt, thời gian chờ.
+
+**Agent có đáng dùng không:** 10 câu hỏi, so agent với cách tìm một lần rồi lấy video đứng đầu. Người chấm không biết nguồn do cách nào chọn. Ghi: số câu có nguồn trả lời đúng, chi phí, thời gian.
 
 **So sánh:** quy trình 7 bước với cách dùng một prompt, cùng video, cùng mô hình. Người chấm không biết bài nào của cách nào. Báo cả trường hợp thua. Năm video là ít, nên kết quả chỉ đủ để quyết định hướng làm, chưa đủ để khẳng định chung.
 

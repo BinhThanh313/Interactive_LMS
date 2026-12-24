@@ -97,7 +97,7 @@ F1–F6 ứng với các nhánh 2–7 của [mind map](../../mindmap/xuong-tao-b
 | ID | Hệ thống phải | Ưu tiên | Quy tắc |
 |---|---|---|---|
 | FR-28 | Tìm trong kho bài trả lời được câu hỏi | Should | So với câu hỏi, không chỉ so chủ đề. Trả một trong ba: đủ, một phần, không có. Ưu tiên bài đã duyệt |
-| FR-29 | Tự tìm và chọn 1–3 video YouTube | Should | Chỉ khi kho không trả lời đủ. Chọn theo [tiêu chí cố định](../../technical/AI_PIPELINE_DESIGN.md#6-chuẩn-bị-nguồn-cho-bài-tự-hỏi). Không có video đạt thì báo, không cố sinh bài |
+| FR-29 | Có agent tự tìm và chọn 1–3 video YouTube | Must | Chỉ chạy khi kho không trả lời đủ. Agent tự đổi từ khóa, đọc video, quyết định dừng, trong [giới hạn cố định](../../technical/AI_PIPELINE_DESIGN.md#6-agent-tìm-nguồn). Không có video đạt thì báo, không cố sinh bài |
 | FR-30 | Sinh bài theo yêu cầu, chạy nền | Should | Trả mã yêu cầu ngay; cho xem trạng thái. Nếu kho đã có một phần thì chỉ sinh phần còn thiếu |
 | FR-32 | Lưu bài tự hỏi vào kho | Should | Chỉ lưu khi máy tự kiểm đạt. Hai người hỏi cùng một điều thì dùng chung một lần sinh |
 | FR-33 | Nhận báo sai và cho ẩn bài | Should | Người học báo "chưa đúng ý" hoặc "nội dung sai"; người duyệt ẩn được bài ở mọi trạng thái đã có gói |
