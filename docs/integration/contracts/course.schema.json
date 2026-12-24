@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gói khóa học 0.3",
+  "description": "Mục lục của gói. Mỗi bài nằm ở {path}/lesson.json. Mọi bài trong gói đều đã được người duyệt. Trường lạ được phép có; bên đọc bỏ qua.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "course_id",
+    "version",
+    "title",
+    "description",
+    "department",
+    "role",
+    "language",
+    "goals",
+    "skills",
+    "lessons",
+    "exam"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.3"
+    },
+    "course_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "department": {
+      "type": "string",
+      "minLength": 1
+    },
+    "role": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "const": "vi"
+    },
+    "goals": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Học xong cả khóa thì làm được gì."
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Hợp của kỹ năng các bài."
+    },
+    "lessons": {
+      "description": "Theo đúng thứ tự học.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "lesson_id",
+          "lesson_version",
+          "title",
+          "path",
+          "duration_s",
+          "skills"
+        ],
+        "properties": {
+          "lesson_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "lesson_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "description": "Thư mục của bài trong gói này, ví dụ bai-01. Có thể đổi ở phiên bản sau; hãy nhớ bài theo lesson_id.",
+            "type": "string",
+            "pattern": "^bai-[0-9]{2}$"
+          },
+          "duration_s": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "skills": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "exam": {
+      "description": "Bài kiểm tra cuối khóa. Nội dung theo exam.schema.json.",
+      "type": "object",
+      "required": [
+        "file",
+        "exam_version",
+        "pass_percent",
+        "draw_count"
+      ],
+      "properties": {
+        "file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exam_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pass_percent": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "draw_count": {
+          "description": "Số câu của mỗi lượt làm.",
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

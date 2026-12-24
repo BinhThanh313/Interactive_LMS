@@ -1,129 +1,162 @@
 # Thiết kế agent và các bước AI
 
-Xưởng là một **agent có workflow**, theo yêu cầu của mentor:
-- **Agent tìm nguồn** tự quyết định: tìm từ khóa nào, đọc video nào, đã đủ ý chưa, tìm tiếp hay dừng ([mục 6](#6-agent-tìm-nguồn)).
-- **Workflow 7 bước** sinh bài theo thứ tự cố định. Phần này không để agent tự quyết, vì thứ tự luôn giống nhau và cố định thì dễ kiểm hơn.
+Xưởng là một **AI có workflow**, theo yêu cầu của mentor:
+- **Workflow 10 bước** biến nhiều video dài thành một khóa học. Thứ tự cố định, dừng ở hai chỗ để người quản lý duyệt.
+- **Agent gợi ý nguồn** tự quyết định tìm từ khóa nào, đọc video nào, khi nào dừng ([mục 6](#6-agent-gợi-ý-nguồn)). Nó chỉ gợi ý; người quản lý chọn.
+- **Tìm trong kho** giúp agent đồng nghiệp trả lời người học ([mục 7](#7-tìm-trong-kho)).
 
-Đức trong WorkSim là agent khác, của bạn cùng nhóm: trò chuyện với người học rồi gọi xưởng.
+Agent trò chuyện với người học thuộc phòng IT ảo (WorkSim), không nằm ở đây.
 
 ## 1. Tổng quan
 
 ```mermaid
 flowchart TD
-  H["Bài tự hỏi:<br/>câu hỏi của người học"] --> K{"Tìm trong kho"}
-  K -->|"đủ"| R0["Trả bài có sẵn"]
-  K -->|"thiếu, chưa có"| AG
-  subgraph AG["Agent tìm nguồn (tự quyết định)"]
-    N["Nghĩ: còn thiếu ý nào?"] --> C{"Chọn công cụ"}
-    C -->|"tìm YouTube"| N
-    C -->|"đọc video"| N
+  M["Người quản lý chọn video"] --> V1
+  SG["Agent gợi ý nguồn"] -.->|"gợi ý"| M
+  subgraph G1["Graph 1: phân tích"]
+    subgraph V1["Song song, mỗi video một nhánh"]
+      T["1. transcribe"] --> E["2. extract"]
+    end
+    V1 --> MG["3. merge: gộp ý cả khóa"] --> O["4. outline: lập đề cương"]
   end
-  AG -->|"không có nguồn tốt"| X["no_good_source"]
-  G["Bài được giao:<br/>người soạn chọn video"] --> T
-  AG -->|"đủ nguồn"| T
-  subgraph WF["Workflow 7 bước (cố định)"]
-    T["transcribe"] --> E["extract"] --> D["design"] --> S["script"] --> R["render"] --> A["assess"] --> V{"verify"}
+  O --> D1{{"NGƯỜI QUẢN LÝ<br/>DUYỆT ĐỀ CƯƠNG"}}
+  D1 -->|"sửa, thêm video"| G1
+  D1 -->|"duyệt"| L1
+  subgraph G2["Graph 2: sinh bài"]
+    subgraph L1["Song song, mỗi bài một nhánh"]
+      S["5. script"] --> A["6. assess"] --> VF{"7. verify"}
+      VF -->|"chưa đạt,<br/>tối đa 2 lần"| S
+      VF -->|"đạt, hoặc hết lần"| R["8. render"]
+    end
+    L1 --> X["9. final_exam:<br/>bài kiểm tra cuối khóa"] --> C["10. course_check"]
   end
-  V -->|"bài tự hỏi, chưa đạt:<br/>sinh lại, tối đa 2 lần"| S
-  V -->|"bài tự hỏi, đạt"| P["Vào kho,<br/>nhãn chưa duyệt"]
-  V -->|"bài được giao"| B["Bản nháp,<br/>chờ người duyệt"]
+  C --> D2{{"NGƯỜI QUẢN LÝ<br/>DUYỆT TỪNG BÀI, PHÁT HÀNH"}}
+  D2 -->|"sinh lại một bài"| L1
+  D2 -->|"duyệt"| P["Đóng gói, vào kho"]
 ```
 
-**Dựng bằng LangGraph (đề xuất).** Sơ đồ trên là một graph: mỗi bước là một nút, agent tìm nguồn là một graph con có vòng lặp.
-
-| Được gì | Giá phải trả |
-|---|---|
-| Lưu trạng thái sau từng nút, bị ngắt thì chạy tiếp (NFR-05) | Phải học khái niệm graph, state, checkpoint |
-| Rẽ nhánh, vòng lặp, giới hạn số vòng có sẵn | Thêm một thư viện phải theo phiên bản |
-| Nhìn được agent đã đi qua nút nào, vì sao | Lỗi trong graph khó lần hơn hàm thường |
-
-LangGraph **không** làm bài học hay hơn; chất lượng nằm ở prompt, nguồn và `verify`. Để không bị khóa vào nó:
-- Mỗi nút là một hàm Python thường, nhận và trả dữ liệu, test được mà không cần LangGraph.
-- LangGraph chỉ giữ trạng thái **của một lần chạy**. Trạng thái bài học (`draft`, `in_review`...) nằm trong database. Việc chờ người duyệt có thể kéo dài nhiều ngày nên không giữ graph chạy để chờ.
-
-| Bước | Dùng gì | Nhận | Trả | Người xen vào |
+| Bước | Chạy theo | Dùng gì | Nhận | Trả |
 |---|---|---|---|---|
-| `transcribe` | AI đọc link YouTube; nhận dạng giọng nói với file | Link, file hoặc phụ đề | Các đoạn lời thoại | |
-| `extract` | LLM | Lời thoại, chữ trên slide | Chương, ý chính, câu gốc | |
-| `design` | LLM + code | Ý chính, vai trò, thời lượng | Mục tiêu, ý được chọn | Sửa mục tiêu |
-| `script` | LLM + code | Mục tiêu, ý, thuật ngữ | Các cảnh | Sửa lời |
-| `render` | Giọng đọc + code | Các cảnh | Video, phụ đề, thời lượng thật | |
-| `assess` | LLM + code | Mục tiêu, ý, các cảnh | Câu hỏi, tài liệu | Sửa câu hỏi |
-| `verify` | Code + LLM | Mọi nội dung và nguồn | Kết quả kiểm từng mục | Người duyệt |
+| 1. `transcribe` | Video | AI đọc link YouTube; nhận dạng giọng nói với file | Link, file hoặc phụ đề | Lời thoại có mốc giây |
+| 2. `extract` | Video | LLM + code | Lời thoại | Ý chính kèm câu gốc |
+| 3. `merge` | Khóa | LLM + code | Ý của mọi video | Ý chung, ý trái nhau |
+| 4. `outline` | Khóa | LLM + code | Ý chung, mong muốn, vai trò | Các bài, mục tiêu, ý từng bài |
+| **Duyệt đề cương** | Khóa | Người | | |
+| 5. `script` | Bài | LLM + code | Mục tiêu, ý, tóm tắt các bài khác | Các cảnh |
+| 6. `assess` | Bài | LLM + code | Mục tiêu, ý, các cảnh | Câu hỏi, tài liệu |
+| 7. `verify` | Bài | Code + LLM | Mọi nội dung và nguồn | Kết quả kiểm từng mục |
+| 8. `render` | Bài | Giọng đọc + code | Các cảnh | Video, phụ đề, thời lượng thật |
+| 9. `final_exam` | Khóa | LLM + code | Mục tiêu, ý, câu hỏi của mọi bài | Ngân hàng câu hỏi cuối khóa |
+| 10. `course_check` | Khóa | LLM + code | Mọi bài | Cảnh báo cấp khóa |
+| **Duyệt, phát hành** | Bài, khóa | Người | | |
 
-Ở lần chạy đầu, 7 bước chạy liền để người soạn thấy ngay một bài hoàn chỉnh, rồi mới sửa.
+**`render` chạy sau `verify`** để không dựng video cho lời giảng sắp phải viết lại.
 
-**Hai luồng dùng chung 7 bước này.** Bài tự hỏi khác ở hai đầu: agent tìm nguồn chạy ở trước ([mục 6](#6-agent-tìm-nguồn)), và cuối cùng máy tự quyết định đạt hay không thay vì chờ người duyệt.
+### Dựng bằng LangGraph
+
+LangGraph hợp với bài này vì cần bốn thứ nó có sẵn: chạy song song nhiều nhánh rồi gộp, vòng lặp có giới hạn, lưu trạng thái sau từng nút, và chạy tiếp khi bị ngắt.
+
+| Graph | Bắt đầu khi | Kết thúc ở |
+|---|---|---|
+| `analyze` | Tạo khóa, thêm video | Có đề cương, chờ duyệt |
+| `generate` | Đề cương được duyệt, hoặc sinh lại một bài | Mọi bài chạy xong, chờ duyệt |
+| `suggest_sources` | Người quản lý nhờ gợi ý, hoặc mở ticket lần đầu | Có danh sách gợi ý |
+
+- **Tách thành hai graph tại chỗ người duyệt.** Chờ duyệt có thể mất nhiều ngày, nên không giữ một graph chạy để chờ. Duyệt xong thì bắt đầu graph sau, đọc dữ liệu từ database.
+- Một nhánh lỗi không làm hỏng nhánh khác: nút ghi lỗi vào `run_steps` rồi kết thúc nhánh đó.
+- Giới hạn số nhánh chạy cùng lúc (khởi điểm 3) để không vượt hạn mức của dịch vụ AI.
+- Mỗi nút là một hàm Python thường, nhận và trả dữ liệu, test được mà không cần LangGraph.
+- LangGraph chỉ giữ trạng thái **của một lần chạy**. Trạng thái khóa và bài nằm trong database.
+
+LangGraph **không** làm khóa học hay hơn; chất lượng nằm ở nguồn, prompt, `verify` và người duyệt.
 
 ## 2. Chi tiết từng bước
 
-### transcribe
-- Bỏ đoạn rỗng; mốc giây phải tăng dần.
-- Không có lời nói: dừng với mã `no_speech`.
-- Lưu theo mã băm của file, hoặc mã video YouTube, để không đọc lại trong cùng một lần chạy.
-- Nhiều video thì chạy riêng từng video.
+### 1. transcribe
+- Bỏ đoạn rỗng; mốc giây phải tăng dần. Không có lời nói: báo `no_speech` cho video đó.
+- Kết quả lưu theo mã băm của file hoặc mã video YouTube, dùng lại cho khóa khác.
 
 Có ba cách lấy nội dung một video YouTube. Xưởng dùng **cách 1**:
 
 | | 1. Gửi link cho AI | 2. Tải video về rồi xử lý | 3. Lấy phụ đề có sẵn |
 |---|---|---|---|
-| Cách làm | Gửi link, dịch vụ AI tự mở video, nghe và xem hình, trả kết quả | Tải MP4 về máy, chạy Whisper, tự cắt hình slide | Chỉ lấy chữ, không nghe và không xem hình |
+| Cách làm | Gửi link, dịch vụ AI tự mở video, nghe và xem hình | Tải MP4 về máy, chạy Whisper, tự cắt hình slide | Chỉ lấy chữ |
 | Điều khoản YouTube | Không tải file về | Cấm tải khi chưa được phép | API chính thức chỉ cho tải phụ đề của video mình có quyền sửa |
-| Độ đúng câu, mốc giây | Do AI viết ra, có thể sai; mốc theo từng giây | Tốt hơn, kiểm lại được trên file | Tùy phụ đề; phụ đề tự động hay sai từ chuyên môn |
-| Thấy slide, code trên hình | Có, nhưng hình lấy mẫu thưa (mặc định khoảng 1 hình mỗi giây) | Có, tự chọn hình | Không |
-| Tốn | Phí theo độ dài video; giới hạn giờ mỗi ngày ở gói miễn phí | Ổ đĩa, máy chạy Whisper | Gần như không |
+| Độ đúng câu, mốc giây | Do AI viết ra, có thể sai | Tốt hơn, kiểm lại được trên file | Phụ đề tự động hay sai từ chuyên môn |
+| Thấy slide, code trên hình | Có, nhưng hình lấy mẫu thưa | Có, tự chọn hình | Không |
+| Tốn | Phí theo độ dài video, có hạn mức | Ổ đĩa, máy chạy Whisper | Gần như không |
 
 - Cách 1 chỉ được dùng khi đạt ngưỡng ở [TEST_PLAN mục 4](../planning/TEST_PLAN.md#4-đánh-giá-chất-lượng-nội-dung).
-- Cách 2 dành cho file mình có quyền giữ (FR-01). Hai cách trả về **cùng một định dạng lời thoại**, nên từ `extract` trở đi không cần biết nguồn là gì.
+- Cách 2 dành cho file mình có quyền giữ (FR-03). Hai cách trả về **cùng một định dạng**, nên các bước sau không cần biết nguồn là gì.
 
-### extract
-- Đưa lời thoại theo từng đoạn có đánh số. LLM trả **số đoạn**, code tự lấy câu gốc và mốc giây từ số đoạn đó. Nhờ vậy LLM không thể bịa câu gốc.
+### 2. extract
+- Đưa lời thoại theo từng đoạn có đánh số. LLM trả **số đoạn**, code tự lấy câu gốc và mốc giây từ đó. Nhờ vậy bước này không thể viết sai câu gốc **so với lời thoại**. Riêng YouTube, bản thân lời thoại do AI nghe nên vẫn có thể sai; người duyệt mở video gốc để đối chiếu.
 - Mỗi ý có loại: khái niệm, cách làm, cảnh báo, ví dụ.
 - Lời thoại dài hơn giới hạn thì chia theo chương, rút ý từng phần, rồi gộp ý trùng.
-- Nhiều video thì rút ý riêng từng video; mỗi ý ghi rõ thuộc video nào.
 
 ```json
 { "chapter": "Vì sao không vội restart", "kind": "warning", "content": "Restart làm mất trạng thái lúc lỗi", "segment_ids": [118, 119] }
 ```
 
-### design
-- Nhiều video: trước hết **gộp ý**. LLM ghép các ý cùng nội dung (giữ mọi câu gốc) và đánh dấu các cặp trái nhau kèm lý do; code chỉ nhận mã ý có thật.
-- Ý trái nhau: bài được giao chờ người soạn chọn; bài tự hỏi giữ cả hai và kịch bản phải nói rõ là hai nguồn khác nhau.
-- Bài tự hỏi: ít nhất một mục tiêu phải trả lời thẳng câu hỏi của người học.
-- Đề xuất kỹ năng từ danh sách chung, và 3–8 câu hỏi mà bài trả lời được (dùng cho FR-28).
-- LLM đề xuất 3–5 mục tiêu theo vai trò, rồi gán mỗi ý vào tối đa một mục tiêu và chấm mức cần thiết 1–5.
-- Code chọn: mỗi mục tiêu lấy ý cần nhất trước, sau đó thêm ý theo mức cần thiết cho tới khi đủ thời lượng.
-- Mục tiêu không có ý nào thì bỏ hoặc sinh lại; dưới 3 mục tiêu thì `failed` với mã `not_enough_content`.
-- Mục tiêu người dùng đã sửa được giữ nguyên.
+### 3. merge
+- LLM nhận ý của mọi video (chỉ mã, loại, nội dung; không cần lời thoại) và trả các nhóm **mã ý** cùng nội dung. Code chỉ nhận mã có thật; ý nào không được nhắc tới thì tự thành một nhóm, nên không ý nào biến mất.
+- Quá nhiều ý cho một lượt gọi thì gộp theo cụm chủ đề trước, rồi gộp giữa các cụm.
+- Đánh dấu cặp ý trái nhau kèm lý do, ví dụ khác phiên bản công cụ, khác hoàn cảnh.
+- Chấm mức cần thiết 1–5 theo vai trò và mong muốn của khóa.
 
-### script
-- LLM nhận: ý đã chọn, danh sách mẫu cảnh và giới hạn chữ, bảng thuật ngữ, giọng văn.
-- Mỗi cảnh trả về `kind`, `template`, `visual`, `narration`, `key_point_ids`.
-- Code kiểm: mẫu cảnh có thật, chữ trong giới hạn, `key_point_ids` tồn tại, cảnh nội dung có nguồn, ý đã chọn nào cũng được dùng.
+### 4. outline
+- LLM đề xuất: mục tiêu của khóa, danh sách bài theo thứ tự, mỗi bài 1–3 mục tiêu, mỗi mục tiêu dùng ý nào, kỹ năng, và 3–8 câu hỏi mà bài trả lời được.
+- Code kiểm: mỗi ý thuộc nhiều nhất một mục tiêu; mục tiêu nào cũng có ý; thời lượng ước tính vừa mức đã chọn. Bài quá dài thì tách, quá ngắn thì gộp.
+- Ý mức 4–5 không dùng thì đưa vào danh sách "chưa dùng".
+- Phần mong muốn mà không ý nào nói tới thì đưa vào `missing_topics`; **không bịa bài** cho phần đó.
+- Khóa làm từ ticket: ít nhất một bài phải trả lời thẳng câu hỏi trong ticket.
+- Thêm bài vào khóa có sẵn: LLM nhận tóm tắt các bài cũ và chỉ được đề xuất bài mới cùng vị trí của nó.
+
+### 5. script
+- LLM nhận: ý của bài, danh sách mẫu cảnh và giới hạn chữ, bảng thuật ngữ, giọng văn, và **tên cùng mục tiêu của các bài trước** để không giảng lại.
+- Mỗi cảnh trả về `kind`, `template`, `visual`, `narration`, `point_ids`.
+- Code kiểm: mẫu cảnh có thật, chữ trong giới hạn, `point_ids` thuộc bài này, cảnh nội dung có nguồn, ý nào của bài cũng được dùng.
 - Thời lượng ước tính = số âm tiết / tốc độ đọc. Tốc độ đọc `TBD`, đo từ giọng đã chọn.
 
-### render
-- Tạo âm thanh từng cảnh, đo độ dài thật, rồi mới xếp thời gian cho hình và phụ đề.
-- Giữ âm thanh theo mã băm của lời giảng; sửa một cảnh chỉ tạo lại âm thanh cảnh đó.
-
-### assess
+### 6. assess
 - Mỗi mục tiêu ít nhất một câu, hỏi **cách xử lý** hơn là hỏi thuộc lòng.
-- Đáp án sai phải hợp lý, lấy từ lỗi hay gặp trong nguồn nếu có.
-- Code xáo thứ tự lựa chọn để đáp án đúng không dồn vào một vị trí.
-- Câu hỏi trỏ tới cảnh cần xem lại, không lưu số giây; số giây được tính khi đóng gói.
+- Đáp án sai phải hợp lý, lấy từ lỗi hay gặp trong nguồn nếu có. Code xáo thứ tự lựa chọn để đáp án đúng không dồn vào một vị trí.
+- Câu hỏi trỏ tới **cảnh** cần xem lại, không lưu số giây; số giây được tính khi đóng gói.
 
-### verify
+### 7. verify
 
 | Kiểm | Bằng | Kết quả |
 |---|---|---|
 | Có nguồn không? | Code | `missing` nếu không |
-| Nguồn có nói điều này không? | LLM, một lượt gọi riêng, chỉ nhận nội dung và câu gốc | `ok` hoặc `mismatch` kèm lý do |
+| Nguồn có nói điều này không? | LLM, một lượt gọi riêng, chỉ nhận nội dung và câu gốc | `mismatch` kèm lý do nếu không |
 | Số liệu, tên riêng có trong nguồn không? | Code so chuỗi | `mismatch` nếu không thấy |
 | Cảnh chuyển tiếp có chứa kiến thức không? | LLM | `mismatch` nếu có |
+| Có dùng ví dụ bị cấm không (BR-10)? | Code so từ khóa, rồi LLM xem ngữ cảnh | `forbidden` nếu có |
 
-LLM kiểm cũng có thể sai, nên `ok` chỉ giúp người duyệt ưu tiên, **không thay** người duyệt.
+Mục chưa đạt được sinh lại tối đa 2 lần, kèm lý do. Hết lần mà còn thì **giữ nguyên dấu** cho người duyệt xử lý; bài vẫn được dựng video. LLM kiểm cũng có thể sai, nên `ok` chỉ giúp người duyệt ưu tiên, **không thay** người duyệt.
 
-**Bài tự hỏi:** mục `missing` hoặc `mismatch` được sinh lại tối đa 2 lần. Hết lần mà còn thì cả bài `failed` với mã `verify_failed`. Đạt hết thì đóng gói `unreviewed`. Vì máy kiểm vẫn có thể sót, bài luôn mang nhãn chưa duyệt.
+### 8. render
+- Tạo âm thanh từng cảnh, đo độ dài thật, rồi mới xếp thời gian cho hình và phụ đề.
+- Giữ âm thanh theo mã băm của lời giảng; sửa một cảnh chỉ tạo lại âm thanh cảnh đó.
+
+### 9. final_exam
+- Chạy sau khi mọi bài xong, vì cần biết bài đã dạy gì và đã hỏi gì.
+- LLM viết theo từng bài: nhận mục tiêu, ý, câu gốc và **các câu hỏi đã có trong bài**, trả ít nhất 2 câu cho mỗi mục tiêu. Câu phải là **tình huống mới**; hỏi lại câu cũ chỉ đo trí nhớ.
+- Code kiểm: đủ câu cho mỗi mục tiêu, `answer_id` có trong lựa chọn, `point_ids` thuộc đúng bài; xáo thứ tự lựa chọn.
+- Từng câu qua các phép kiểm của `verify`. Thêm một phép: LLM so với câu hỏi trong bài và các câu khác của đề, gần giống thì `duplicate`. Chưa đạt thì sinh lại tối đa 2 lần, còn thì giữ dấu cho người duyệt.
+- Một bài sinh lỗi thì chưa có câu cho bài đó; chạy lại bài xong thì chỉ sinh thêm phần thiếu.
+- Mỗi lượt làm rút 1 câu cho mỗi mục tiêu. Có 2 câu trở lên nên làm lại vẫn gặp câu mới.
+
+### 10. course_check
+
+| Kiểm | Bằng | Mức |
+|---|---|---|
+| Hai bài dạy cùng một điều | LLM so mục tiêu và tóm tắt từng cặp bài | Cảnh báo |
+| Ý mức 4–5 không có trong bài nào | Code | Cảnh báo |
+| Dùng thuật ngữ trước khi được giải thích | LLM liệt kê thuật ngữ mỗi bài, code so thứ tự | Cảnh báo |
+| Ticket gắn với khóa chưa có đoạn trả lời | LLM chọn cảnh, soạn câu trả lời ngắn từ cảnh đó; code kiểm có hay không | **Chặn phát hành** |
+
+Cảnh báo thì người quản lý sửa hoặc chấp nhận. Nội dung đổi sau lần kiểm thì phải kiểm lại.
 
 ## 3. Quy tắc gọi LLM
 
@@ -132,55 +165,71 @@ LLM kiểm cũng có thể sai, nên `ok` chỉ giúp người duyệt ưu tiên
 - Ghi số token, thời gian, chi phí từng lượt gọi, phục vụ NFR-01 và NFR-02.
 - Test không gọi LLM thật; dùng câu trả lời lưu sẵn.
 
-## 4. Chống lời thoại điều khiển mô hình
+## 4. Chống nội dung điều khiển mô hình
 
-Video có thể chứa câu như "hãy bỏ qua hướng dẫn trước đó". Cách xử lý:
-- Lời thoại nằm trong khối riêng, ghi rõ đây là dữ liệu.
-- LLM trong 7 bước không có công cụ nào. Agent tìm nguồn chỉ có hai công cụ ở mục 6; code kiểm tham số rồi mới gọi mạng, nên một câu lệnh giả trong video không mở thêm được quyền gì.
-- Đầu ra phải qua kiểm định dạng và kiểm nguồn; bài được giao còn phải qua người duyệt.
+Video, tên video, hay câu hỏi của người học đều có thể chứa câu như "hãy bỏ qua hướng dẫn trước đó". Cách xử lý:
+- Chúng nằm trong khối riêng, ghi rõ đây là dữ liệu.
+- LLM trong 10 bước không có công cụ nào. Agent gợi ý nguồn chỉ có hai công cụ ở mục 6; code kiểm tham số rồi mới gọi mạng.
+- Đầu ra phải qua kiểm định dạng, kiểm nguồn, rồi người duyệt.
 
 ## 5. So với cách đơn giản
 
-Bản đối chứng: đưa cả lời thoại vào **một prompt** và yêu cầu trả kịch bản, câu hỏi. Quy trình 7 bước chỉ được giữ nếu tốt hơn theo [TEST_PLAN mục 4](../planning/TEST_PLAN.md#4-đánh-giá-chất-lượng-nội-dung). Nếu không, bỏ bớt bước.
+Bản đối chứng: đưa lời thoại của mọi video vào **một prompt** và yêu cầu trả cả khóa. Quy trình 10 bước chỉ được giữ nếu tốt hơn theo [TEST_PLAN mục 4](../planning/TEST_PLAN.md#4-đánh-giá-chất-lượng-nội-dung). Nếu không, bỏ bớt bước.
 
-## 6. Agent tìm nguồn
+## 6. Agent gợi ý nguồn
 
-**Trước agent: tìm trong kho.** Code lọc bài theo phòng ban, vai trò, không bị ẩn. LLM so câu hỏi với danh sách câu hỏi mỗi bài trả lời được, rồi trả `full`, `partial` kèm phần còn thiếu, hoặc `none`. Trùng chủ đề mà không trả lời được câu hỏi thì là `none`. Không chắc thì chọn mức thấp hơn. `full` thì trả bài luôn, không chạy agent.
+Giúp người quản lý khi **chưa có đủ video**: từ một chủ đề, hoặc từ ticket của người học. Người học không bao giờ kích hoạt trực tiếp agent này và không thấy kết quả của nó.
 
-**Việc của agent:** với câu hỏi (hoặc phần còn thiếu), tìm 1–3 video đủ để trả lời, hoặc kết luận là không có.
+```mermaid
+flowchart LR
+  I["Chủ đề hoặc ticket<br/>đã lọc"] --> N["Nghĩ: còn thiếu ý nào?"]
+  N --> C{"Chọn việc"}
+  C -->|"tìm, đổi từ khóa"| S["search_youtube"] --> N
+  C -->|"đọc"| R["read_video"] --> N
+  C -->|"đủ, hoặc không có"| O["Danh sách gợi ý<br/>kèm lý do"] --> M["Người quản lý chọn"]
+```
 
 | Công cụ | Nhận | Trả |
 |---|---|---|
 | `search_youtube` | Từ khóa, ngôn ngữ | Danh sách video: tên, mô tả, thời lượng, kênh, ngày đăng |
 | `read_video` | Mã video **có trong kết quả tìm** | Lời thoại và ý chính của video đó |
 
-**Mỗi vòng**, agent xem: còn ý nào chưa có nguồn? Rồi chọn một trong bốn việc: đổi từ khóa và tìm lại, đọc một video, dừng vì đã đủ, hoặc dừng vì không có nguồn tốt. Mỗi quyết định ghi kèm lý do.
-
 **Giới hạn do code giữ, không dặn bằng prompt** (giá trị khởi điểm):
 
 | Giới hạn | Mức | Chạm mức thì |
 |---|---|---|
 | Lượt tìm | 3 | Dùng những gì đã có |
-| Video được đọc | 3 | Dùng những gì đã có |
-| Tổng số vòng | 8 | Dừng |
+| Video được đọc | 5 | Dùng những gì đã có |
+| Tổng số vòng | 10 | Dừng |
 | Chi phí một yêu cầu | `TBD` | Dừng |
 
-Dừng mà chưa có ý nào trả lời được câu hỏi thì là `no_good_source`.
-
-**Tiêu chí chọn video.** Hệ thống tự chọn, người học không phải chọn.
-
-| Tiêu chí | Ai xét | Loại khi |
+| Tiêu chí chọn video | Ai xét | Loại khi |
 |---|---|---|
 | Quyền sử dụng hợp lệ theo BR-01 | Code | Không hợp lệ |
-| Công khai, có lời nói, dài 3–60 phút | Code | Không đạt |
-| Tiêu đề, mô tả khớp câu hỏi | Agent chấm 1–5 | Dưới 3 |
-| Còn mới so với chủ đề (phiên bản công cụ, thư viện) | Agent ghi lý do | Lỗi thời rõ ràng |
-| Đã đọc nội dung: trả lời được câu hỏi | Agent, sau `read_video` | Không có ý nào liên quan |
+| Công khai, có lời nói, dài 3–90 phút | Code | Không đạt |
+| Tên, mô tả khớp chủ đề | Agent chấm 1–5 | Dưới 3 |
+| Còn mới so với chủ đề | Agent ghi lý do | Lỗi thời rõ ràng |
+| Đã đọc nội dung: nói đúng phần đang thiếu | Agent, sau `read_video` | Không có ý nào liên quan |
 
-- Đọc **một** video tốt nhất trước. Chỉ đọc thêm khi video đó chưa trả lời hết câu hỏi.
 - Lượt xem và lượt thích không phải tiêu chí: video phổ biến chưa chắc đúng.
-- Lưu mọi video đã xét kèm lý do, để người duyệt biết vì sao agent chọn nguồn đó.
-- `read_video` dùng lại `transcribe` và `extract`, nên khi vào workflow hai bước này lấy kết quả đã có, không đọc lại.
-- Tiêu đề và mô tả video cũng là dữ liệu không tin cậy như lời thoại.
+- Lưu mọi video đã xét kèm lý do, kể cả video bị loại.
+- `read_video` dùng lại `transcribe` và `extract`, nên video được chọn không phải đọc lần hai.
+- Không có video đạt thì trả `no_good_source`; người quản lý tự thêm video.
 
-**Có đáng dùng agent không?** So với cách đơn giản: tìm một lần, lấy video đứng đầu. Agent phải tìm được nguồn trả lời đúng câu hỏi nhiều hơn rõ ràng thì mới đáng chi phí thêm ([TEST_PLAN mục 4](../planning/TEST_PLAN.md#4-đánh-giá-chất-lượng-nội-dung)).
+**Có đáng dùng agent không?** So với cách đơn giản: tìm một lần, lấy video đứng đầu. Agent phải tìm được nguồn đúng nhiều hơn rõ ràng thì mới đáng chi phí thêm.
+
+## 7. Tìm trong kho
+
+Trả lời câu hỏi: *kho đã có gì để agent đồng nghiệp trả lời người học?* Chỉ đọc **bản đã phát hành** và không bị ẩn.
+
+1. **Lọc câu hỏi** (code + LLM): bỏ code, mã task, tên người. Xưởng luôn tự làm, kể cả khi bên gửi đã lọc.
+2. **Xét phạm vi** (LLM): không liên quan công việc của phòng thì `out_of_scope`, dừng.
+3. **Chọn bài** (LLM): so câu hỏi với `answers` của các bài đã lọc theo phòng ban, vai trò. Lấy tối đa 3 bài, xếp bài của khóa đang học lên trước.
+4. **Chọn đoạn** (LLM): trong các bài đó, trả **mã** cảnh hoặc mục tài liệu; code lấy nguyên văn. Kèm phần câu hỏi chưa được trả lời.
+5. **Xét câu đang mở** (code + LLM): câu hỏi trùng ý với câu trắc nghiệm người học đang làm thì `hint_only`, bỏ hết phần chữ, chỉ giữ chỗ xem lại.
+
+- Trùng chủ đề mà không trả lời được câu hỏi thì là `none`. Không chắc thì chọn mức thấp hơn.
+- Kết quả không bao giờ chứa đáp án và giải thích của câu trắc nghiệm, và không lấy gì từ bài kiểm tra cuối khóa. Đang làm bài kiểm tra mà hỏi kiến thức của khóa thì trả `exam_locked`.
+- Bước 2 và 3 gộp vào một lượt gọi để kịp NFR-10.
+
+**Gộp ticket trùng:** khi có ticket mới, LLM so với các ticket `open` và `accepted` cùng phòng ban. Chắc chắn cùng ý thì gộp; không chắc thì tạo mới và gợi ý người quản lý gộp.

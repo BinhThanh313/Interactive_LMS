@@ -1,163 +1,216 @@
-# Ghép xưởng với WorkSim
+# Ghép xưởng với phòng IT ảo
 
-Tài liệu này dành cho bạn cùng nhóm làm WorkSim. Bạn **không cần** biết xưởng hoạt động thế nào, chỉ cần đọc gói bài học và gọi vài API.
+Dành cho bạn cùng nhóm làm WorkSim. Bạn **không cần** biết xưởng hoạt động thế nào, chỉ cần đọc gói khóa học và gọi vài API.
 
-Viết theo `WorkSim_docs/` v0.3. Mọi thay đổi phía WorkSim ở đây là **đề nghị [chờ chốt]**, chưa sửa gì trong tài liệu của bạn. "FR", "BR" không ghi rõ là của xưởng.
+`WorkSim_docs/` đang được chỉnh sửa, nên tài liệu này **không trích mã hay chức năng cụ thể** của bên đó. Chỗ ghi **[chờ chốt]** cần hai bên thống nhất. "FR", "BR" ở đây là của xưởng.
 
-## 1. Bài học nằm ở đâu trong WorkSim
-
-| Chế độ | Trong WorkSim | Bài học xuất hiện thế nào |
-|---|---|---|
-| Học tập | Practice, với Đức là Mentor | Cả hai luồng bài học đều ở đây |
-| Làm việc | Simulation, 6 task của kỳ mẫu | Không phát bài trong Simulation. Người học bấm sang Practice, rồi quay lại đúng task (BR-21 của WorkSim) |
+## 1. Ai lo phần nào
 
 ```mermaid
-flowchart TD
-  T["Đang làm task<br/>hoặc học độc lập"] --> P["Practice với Đức"]
-  P --> G["Đức giao bài<br/>theo kỹ năng"]
-  P --> H["Người học hỏi Đức"]
-  G --> E18["E18: bài đã duyệt"]
-  H --> E25{"E25: kho trả lời được?"}
-  E25 -->|"đủ"| HOC["Học bài, trả lời câu hỏi"]
-  E25 -->|"một phần, chưa có"| E26["E26: sinh bài, chạy nền"]
-  E26 --> TB["Thông báo khi xong"] --> HOC
-  E18 --> HOC
-  HOC --> LT["Bài tập có hướng dẫn<br/>với Đức"] --> T
+flowchart LR
+  subgraph X["Xưởng: phía người quản lý"]
+    Q["Người quản lý"] --> K[("Kho khóa học<br/>đã duyệt")]
+    T["Ticket"] --> Q
+  end
+  subgraph W["WorkSim: phía người học"]
+    A["Các agent"] <--> H["Người học"]
+  end
+  K -->|"khóa học: E25–E27"| W
+  A -->|"tìm câu trả lời: E28"| K
+  A -->|"gửi ticket: E29"| T
+  K -->|"có câu trả lời: E33"| A
 ```
 
-Những điều xưởng giữ đúng theo luật của WorkSim:
-- Kết quả bài học **không** dùng để xét đạt hay trượt kỳ (BR-23, BR-24 của WorkSim).
-- Bài học không giải hộ task đang mở, và không dùng chính sách hủy phòng hay phí giao hàng làm ví dụ.
-- Xưởng không nhận tên người học, code hay nội dung ticket.
+| Việc | Xưởng | WorkSim |
+|---|---|---|
+| Nội dung khóa, câu hỏi, đáp án | Làm | |
+| Tìm đoạn trả lời trong kho | Làm | Gọi API |
+| Trò chuyện, viết câu trả lời cho người học | | Làm, chỉ dùng đoạn xưởng trả về |
+| Giao việc, giao khóa, khóa nào bắt buộc | | Làm **[chờ chốt]** |
+| Phát video, dừng để hỏi, chấm trắc nghiệm | | Làm **[chờ chốt]** |
+| Đề kiểm tra cuối khóa, đáp án, ngưỡng đạt | Làm | |
+| Rút câu, chấm bài kiểm tra cuối khóa, lưu lượt làm và điểm | | Làm **[chờ chốt]** |
+| Lưu tiến độ, lịch sử học | | Làm **[chờ chốt]** |
+| Mời gửi ticket, cho người học xem trước | | Làm |
+| Xử lý ticket, làm nội dung mới | Làm | |
+| Báo cho người học | Cấp sự kiện | Hiện thông báo |
+| Task công việc, đánh giá đạt hay chưa | | Làm |
+
+Backend của WorkSim gọi API của xưởng, trình duyệt không gọi thẳng. Chi tiết: [API_CONTRACTS](../requirement-engineering/4-uiux/API_CONTRACTS.md).
 
 ## 2. Bắt đầu ngay, không cần chờ xưởng
 
-1. Lấy hai file mẫu: [bài được giao](contracts/lesson.example.json) và [bài tự hỏi](contracts/lesson.on-demand.example.json). Nội dung viết tay để minh họa, chưa kèm file video.
+1. Lấy [gói mẫu](contracts/example/course.json): một khóa, hai bài và [bài kiểm tra cuối khóa](contracts/example/kiem-tra.json) ([bai-01](contracts/example/bai-01/lesson.json), [bai-02](contracts/example/bai-02/lesson.json)). Nội dung viết tay để minh họa, chưa kèm video, phụ đề, tài liệu.
 2. Dùng một MP4 bất kỳ đặt tên `video.mp4` để thử trình phát.
-3. Kiểm dữ liệu bằng [lesson.schema.json](contracts/lesson.schema.json).
+3. Kiểm dữ liệu bằng [course.schema.json](contracts/course.schema.json), [lesson.schema.json](contracts/lesson.schema.json) và [exam.schema.json](contracts/exam.schema.json).
+
+Khi chưa có API, tôi gửi gói dưới dạng thư mục.
 
 ## 3. Trong gói có gì
 
 ```
-lesson.json       thông tin bài, cảnh, câu hỏi, đáp án
-video.mp4         video mới, có tiếng và phụ đề trong hình
-video.vi.vtt      phụ đề rời
-tai-lieu.md       tài liệu một trang
+course.json             mục lục khóa, các bài theo thứ tự học
+kiem-tra.json           bài kiểm tra cuối khóa: ngân hàng câu hỏi, ngưỡng đạt
+bai-01/
+  lesson.json           cảnh, câu hỏi, đáp án, nguồn
+  video.mp4             video ngắn, có tiếng và phụ đề trong hình
+  video.vi.vtt          phụ đề rời
+  tai-lieu.md           tài liệu một trang
+bai-02/ ...
 ```
+
+**`course.json`**
 
 | Trường | Ý nghĩa | Dùng để |
 |---|---|---|
-| `origin` | `assigned` (được giao) hoặc `on_demand` (tự hỏi) | Biết bài từ đâu ra |
-| `review_status` | `approved` hoặc `unreviewed` | `unreviewed` thì **bắt buộc** hiện nhãn "AI tạo, chưa duyệt" và không được chủ động giao |
-| `skills` | Kỹ năng bài dạy | Chọn bài theo task |
-| `department`, `role` | Hiện luôn là `it`, `backend` | Lọc bài |
-| `objectives` | Điều người học làm được | Đức giới thiệu bài, nhận xét |
+| `course_id`, `version` | Khóa nào, bản nào | Lưu tiến độ, lấy file |
+| `goals`, `skills` | Học xong làm được gì | Giới thiệu, chọn khóa để giao |
+| `lessons[]` | Các bài theo thứ tự học | Danh sách bài |
+| `exam` | File đề, ngưỡng đạt, số câu mỗi lượt | Mở bài kiểm tra khi học hết các bài |
+| `lessons[].path` | Thư mục của bài **trong phiên bản này** | Lấy file. Đừng dùng làm mã bài |
+
+**`lesson.json`**
+
+| Trường | Ý nghĩa | Dùng để |
+|---|---|---|
+| `lesson_id`, `lesson_version` | Bài nào, bản nào | Lưu tiến độ |
+| `objectives` | Điều người học làm được | Giới thiệu bài, nhận xét |
 | `video.scenes` | Từng cảnh, lời giảng, mốc giây | Nhảy tới cảnh |
 | `questions[].ask_at_s` | Lúc dừng video để hỏi | `null` thì hỏi cuối bài |
 | `questions[].answer_id`, `explanation` | Đáp án, giải thích | Chấm và phản hồi |
 | `questions[].review_at_s` | Chỗ cần xem lại trong video mới | Nút "Xem lại" khi trả lời sai |
-| `source_videos` | 1–3 video gốc | Phần "Nguồn" cuối bài |
-| `sources[].source_id` | Câu gốc lấy từ video nào | Đức trả lời "điều này lấy từ đâu?" |
+| `source_videos`, `sources[]` | Video gốc, câu gốc | Phần "Nguồn" cuối bài |
+
+**`kiem-tra.json`**
+
+| Trường | Ý nghĩa | Dùng để |
+|---|---|---|
+| `pass_percent` | Ngưỡng đạt | Số câu đúng / số câu của lượt, từ ngưỡng trở lên là đạt |
+| `draw_per_objective` | Số câu rút cho mỗi mục tiêu | Tạo một lượt làm; ưu tiên câu người học chưa gặp |
+| `questions[].lesson_id`, `objective_id` | Câu này kiểm bài nào, mục tiêu nào | Báo bài cần học lại |
+| `questions[].review_at_s` | Đoạn cần xem lại, tính trong video của bài đó | Nút "Học lại đoạn này" |
 
 `ask_at_s`, `review_at_s` là mốc của video **mới**. `sources` là mốc của video **gốc**. Đừng dùng lẫn.
 
-## 4. Đề nghị thêm vào WorkSim
+## 4. Khi người học hỏi agent
 
-Danh mục 47 chức năng hiện chưa có bài học video, và lộ trình ghi video chưa thuộc bản phát hành. Để ghép được cần thêm **một chức năng: "Bài học trong Practice"**.
+```mermaid
+flowchart TD
+  H["Người học hỏi"] --> E28["E28, kèm khóa và bài đang học"]
+  E28 --> M{"match"}
+  M -->|"full"| A["Trả lời ngắn,<br/>chỉ chỗ mở lại"]
+  M -->|"partial"| P["Trả lời phần có,<br/>mời gửi ticket cho phần thiếu"]
+  M -->|"none"| N["Nói là chưa có,<br/>đưa ticket soạn sẵn"]
+  M -->|"out_of_scope"| O["Nói là ngoài phạm vi"]
+  P --> T["Người học xem, sửa, bấm gửi: E29"]
+  N --> T
+  T --> EV["E33 mỗi phút: accepted, rejected, resolved"]
+  EV --> R["Báo người học"]
+```
 
-| Chỗ sửa | Đề nghị |
+| Trả về | Agent nên làm |
 |---|---|
-| Danh mục chức năng, nhóm 8 | Thêm mã mới: Đức giao bài, tìm bài, yêu cầu sinh bài; người học xem bài và trả lời câu hỏi |
-| Quyền của Đức ở Practice | Được gọi E18, E25, E26, E27, E28 qua backend. Ở vai Supervisor thì **không** |
-| `POST /practice` | Thêm `lesson` vào `kind`, kèm `lesson_id`, `version` |
-| `Recommendation` | Thêm `lesson_id` tùy chọn để gợi ý thẳng một bài |
-| Thông báo (WS-45) | Thêm loại "bài học đã sẵn sàng" |
-| Hạn 30 giây | Tìm trong kho nằm trong một lượt. Sinh bài thì **không**: nhận mã yêu cầu rồi hỏi lại E27, giống cách đang làm với `/operations/{op}` |
-| Lịch | Practice đang ở P07. Muốn demo sớm thì kéo phần "xem một bài được giao" lên trước |
+| `scope: current_lesson`, `earlier_lesson` | "Phần này có ở bài 2, phút 1:20", kèm trả lời |
+| `scope: later_lesson` | Trả lời ngắn, thêm "phần này học kỹ ở bài 5" |
+| `scope: other_course` | Trả lời ngắn, nói rõ từ khóa nào, nút **"Lưu để học sau"**, rồi quay về bài đang học |
+| `mode: exam_locked` | "Bạn làm xong bài kiểm tra rồi mình giải đáp nhé." |
+| `mode: hint_only` | Chỉ gợi ý và chỉ chỗ xem lại, không đưa đáp án |
+| Lỗi 503, quá giờ | "Mình chưa tra được, thử lại sau." **Không** nói là kho không có |
 
-Backend của WorkSim gọi API của xưởng, trình duyệt không gọi thẳng. Chi tiết API: [API_CONTRACTS](../requirement-engineering/4-uiux/API_CONTRACTS.md).
-
-**Bài được giao:** `GET /v1/published-lessons?role=backend&skill=boundary_testing` → `GET /v1/lessons/{id}/package` → tải file qua `GET /v1/lessons/{id}/packages/{version}/files/{name}`. Khi chưa có API, tôi gửi gói dưới dạng thư mục.
-
-**Bài tự hỏi:** `POST /v1/lesson-searches` → đủ thì mở bài; chưa đủ thì `POST /v1/lesson-requests` → `GET /v1/lesson-requests/{id}` tới khi `ready` → lấy gói như trên.
+- **Hỏi không làm đổi lộ trình.** Đọc câu trả lời từ khóa khác không tính là đã học khóa đó, cũng không tự đăng ký.
+- Người học đang làm **task công việc** thì chỉ WorkSim biết. Agent phải tự giữ luật không đưa đáp án task; xưởng chỉ biết câu trắc nghiệm trong bài.
+- Agent chỉ dùng `passages`. Không có thì nói chưa có, đừng tự bịa.
 
 ## 5. Người học nhìn thấy gì
 
 | Lúc | Hiện |
 |---|---|
-| Đức giao bài | Tên bài, vì sao nên học (kỹ năng nào, cho task nào), thời lượng, nút "Học" và "Để sau" |
-| Trước khi gửi câu hỏi | Phần mô tả sẽ gửi đi, sửa được. Đã bỏ code và nội dung ticket |
-| Kho có bài | Mở thẳng bài tại đoạn trả lời câu hỏi |
-| Đang sinh bài | "Đức đang soạn bài này, bạn cứ làm việc khác. Có bài sẽ báo." Không hiện phần trăm giả |
-| Không có nguồn tốt | Nói thẳng là chưa tìm được, gợi ý hỏi cụ thể hơn |
-| Đang học | Video, phụ đề, danh sách cảnh, câu hỏi, tài liệu |
-| Bài `unreviewed` | Nhãn "AI tạo, chưa duyệt", hiện suốt bài |
-| Cuối bài | Nguồn kèm link và mốc giây; nút "Chưa đúng ý" và "Báo nội dung sai" |
+| Đang học | Danh sách bài, video, phụ đề, cảnh, câu hỏi, tài liệu, nguồn |
+| Học hết các bài | Mời làm bài kiểm tra: số câu, ngưỡng đạt, làm lại được |
+| Kiểm tra không đạt | Điểm, các bài cần học lại, nút mở đúng đoạn. **Không hiện đáp án** |
+| Kiểm tra đạt | Điểm, đáp án, giải thích; khóa được đánh dấu hoàn thành |
+| Kho chưa có | "Kho chưa có phần này. Mình soạn sẵn yêu cầu, bạn xem rồi gửi nhé?" + nội dung sẽ gửi, sửa được |
+| Đã gửi | "Đã gửi. Có câu trả lời mình sẽ báo, bạn cứ làm việc khác." Không hứa thời gian |
+| Được nhận | "Yêu cầu của bạn đang được làm thành bài học." |
+| Bị từ chối | Câu hỏi và lý do của người quản lý |
+| Có câu trả lời | Như khung bên dưới |
 
-Cách phát bài:
+```
+Câu hỏi của bạn đã có câu trả lời
+Bạn hỏi:  Vì sao database hay bị hết kết nối?
+Trả lời:  Vì kết nối không được trả lại sau khi dùng xong.
+
+[Xem đoạn trả lời]  mở đúng bài, đúng giây
+[Xem cả khóa]       "Xử lý sự cố", 6 bài, không bắt buộc
+
+[Đã rõ]  [Chưa đúng ý]
+```
+
+Nút chính là **đoạn trả lời**, không phải cả khóa: người học hỏi một câu thì phải nhận câu trả lời, không phải đi tìm trong 6 bài.
+
+Cách phát một khóa:
 
 ```mermaid
 flowchart TD
-  B["Đức giới thiệu mục tiêu"] --> C["Phát video"]
+  B["Giới thiệu mục tiêu"] --> C["Phát video"]
   C --> D{"Tới ask_at_s?"}
   D -->|"có"| E["Dừng, hỏi, giải thích"] --> C
   D -->|"hết video"| F["Hỏi các câu còn lại"]
   F --> G{"Trả lời sai?"}
-  G -->|"có"| H["Mời xem lại từ review_at_s"] --> F
-  G -->|"không"| I["Lưu vào lịch sử Practice"]
+  G -->|"có"| I["Mời xem lại từ review_at_s"] --> F
+  G -->|"không"| J["Xong bài"] --> N{"Còn bài?"}
+  N -->|"còn"| B
+  N -->|"hết"| K["Bài kiểm tra cuối khóa"] --> L{"Đủ ngưỡng?"}
+  L -->|"chưa"| O["Học lại bài còn yếu"] --> K
+  L -->|"đủ"| Z["Hoàn thành khóa"]
 ```
 
-## 6. Kỹ năng và bài học cần có
+Trang xem thử của xưởng (M8) làm đúng luồng này, có thể dùng làm mẫu.
 
-Đề xuất mã kỹ năng dùng chung **[chờ chốt, Q11]**, lấy từ 6 task và 4 tình huống của kỳ mẫu:
+## 6. Kỹ năng
 
-| Mã | Kỹ năng | Task, tình huống cần tới | Ví dụ dùng trong bài (không trùng task) |
-|---|---|---|---|
-| `clarify_requirements` | Làm rõ yêu cầu còn thiếu | BE-101, E4 | Quy tắc đăng ký tài khoản |
-| `boundary_testing` | Kiểm thử giá trị biên | BE-101, BE-102 | Tuổi tối thiểu 18 |
-| `impact_analysis` | Báo tác động khi đổi yêu cầu | E1, BE-102 | Đổi độ dài mật khẩu |
-| `condition_order` | Thứ tự xét điều kiện | BE-103 | Xếp loại học lực |
-| `root_cause` | Tìm nguyên nhân sai lệch | E2, BE-104 | Dịch vụ hết kết nối database |
-| `estimate_and_report` | Ước lượng, báo sớm khi có nguy cơ trễ | E3, BE-105 | Việc viết tài liệu API |
-| `result_contract` | Trả kết quả rõ nghĩa cho nơi khác dùng | E4, BE-106 | Tìm sách: không có quyền xem khác với không có sách |
+Mã kỹ năng dùng chung **[chờ chốt, Q11]**. Xưởng gắn vào khóa và bài; WorkSim dùng để chọn khóa cần giao.
 
-**Làm trước:** `boundary_testing`, vì cần ngay ở task đầu tiên. Mỗi kỹ năng có ít nhất một bài được giao thì người học không bị kẹt khi luồng tự hỏi chưa xong.
+| Mã | Kỹ năng | Ví dụ dùng trong bài |
+|---|---|---|
+| `clarify_requirements` | Làm rõ yêu cầu còn thiếu | Quy tắc đăng ký tài khoản |
+| `boundary_testing` | Kiểm thử giá trị biên | Tuổi tối thiểu 18 |
+| `impact_analysis` | Báo tác động khi đổi yêu cầu | Đổi độ dài mật khẩu |
+| `condition_order` | Thứ tự xét điều kiện | Xếp loại học lực |
+| `root_cause` | Tìm nguyên nhân sai lệch | Dịch vụ hết kết nối database |
+| `estimate_and_report` | Ước lượng, báo sớm khi có nguy cơ trễ | Việc viết tài liệu API |
+| `result_contract` | Trả kết quả rõ nghĩa cho nơi khác dùng | Tìm sách: không có quyền xem khác với không có sách |
+
+**Danh sách ví dụ cấm** (BR-10): để bài học không lộ đáp án của task, WorkSim gửi xưởng các tình huống đang dùng trong task. Hiện có: chính sách hủy phòng, phí giao hàng. Đổi task thì báo để cập nhật.
 
 ## 7. Quy tắc
 
-- **Không gửi `answer_id` xuống trình duyệt** trước khi người học trả lời.
-- Chỉ chủ động giao bài `approved`. E18 đã lọc sẵn.
-- Đức chỉ dạy theo nội dung trong gói. Câu hỏi ngoài bài thì tìm trong kho, đừng tự bịa.
-- Lưu lịch sử kèm `lesson_id` **và** `version`, vì câu hỏi có thể đổi ở phiên bản sau.
-- Người đang học dở phiên bản 1 thì học tiếp phiên bản 1. Trừ khi bài bị ẩn (mã 410): dừng và báo bài đã bị gỡ.
+- **Không gửi `answer_id` xuống trình duyệt** trước khi người học trả lời. Với bài kiểm tra cuối khóa: trước khi đạt.
+- Gửi `is_in_exam: true` trong E28 khi người học đang làm bài kiểm tra.
+- Đạt bài kiểm tra chỉ có nghĩa là nắm kiến thức của khóa. Đạt kỳ thực tập hay không do WorkSim quyết định bằng task.
+- `requester_ref` là mã bạn tự cấp và tự biết là ai. Đừng gửi tên, email, code hay nội dung task.
+- Nhớ `last_event_id` sau khi đã báo xong. Gọi lại E33 từ số đó thì không sót và không báo hai lần.
+- Người đang học dở phiên bản 1 thì học tiếp phiên bản 1, hoặc chuyển sang bản mới ở lần mở sau. Bài có cùng `lesson_id` **và** `lesson_version` thì giữ tiến độ.
+- Khóa hoặc bài bị ẩn (mã 410): dừng và báo đã bị gỡ.
 - Bỏ qua trường lạ thay vì báo lỗi.
 
 ## 8. Phiên bản
 
 | Loại | Tăng khi | Bạn cần làm |
 |---|---|---|
-| `version` | Nội dung bài đổi, hoặc bài tự hỏi được duyệt | Không cần sửa code |
+| `version` của khóa | Mỗi lần phát hành | Không cần sửa code |
+| `lesson_version` | Nội dung bài đó đổi | Coi như bài mới sửa; tiến độ cũ tùy bạn |
+| `exam_version` | Đề hoặc ngưỡng đạt đổi | Người đang làm dở thì làm hết đề cũ; người đã đạt giữ kết quả (đề xuất) |
 | `schema_version` 0.x → 0.y | Thêm trường | Thường không cần sửa |
 | `schema_version` 0.x → 1.0 | Đổi hoặc bỏ trường | Sửa code; tôi báo trước khi đổi |
 
-**0.1 → 0.2 là ngoại lệ:** `source` được thay bằng `source_videos`, và mỗi câu gốc có thêm `source_id`. Đổi ngay lúc này vì `WorkSim_docs/` chưa dùng bản 0.1. Nếu bạn đã viết code theo 0.1 thì báo tôi.
+**0.2 → 0.3 là ngoại lệ, có đổi và bỏ trường:** thêm `course.json` và `kiem-tra.json`; `version` của bài thành `lesson_version`; bỏ `origin`, `review_status`, `department`, `role` khỏi `lesson.json`; mỗi video gốc có thêm `author`. Đổi lúc này vì chưa bên nào có code. Nếu bạn đã viết theo 0.2 thì báo tôi.
 
-## 9. Ai làm gì
+## 9. Cần bạn trả lời
 
-| Việc | Xưởng | WorkSim |
-|---|---|---|
-| Nội dung, câu hỏi, đáp án đúng | Làm | |
-| Tìm trong kho, tìm YouTube, sinh bài | Làm | Gọi API |
-| Quyết định lúc nào giao bài nào | | Làm |
-| Trò chuyện, hỏi lại cho rõ, lọc mô tả trước khi gửi | | Làm |
-| Phát video, dừng để hỏi, chấm trắc nghiệm theo `answer_id` | | Làm **[chờ chốt]** |
-| Lưu lịch sử học | | Làm **[chờ chốt]** |
-| Bài tập có hướng dẫn, task, tình huống, đánh giá kỳ | | Làm |
-| Duyệt, ẩn bài; sửa nội dung bị báo sai | Làm | Chuyển báo cáo qua E28 |
-
-## 10. Cần bạn trả lời
-
-1. Thêm chức năng "Bài học trong Practice" như mục 4 được không, và làm ở giai đoạn nào? (Q10)
-2. Các trường của `lesson.json` 0.2 đã đủ để phát bài chưa? (Q5)
+1. WorkSim có chỗ cho người học xem khóa học video không, và làm ở giai đoạn nào? (Q10)
+2. `course.json` và `lesson.json` 0.3 đã đủ để phát khóa chưa? (Q5)
 3. Bảng mã kỹ năng ở mục 6 dùng được chưa? (Q11)
-4. Phần đánh dấu [chờ chốt] ở mục 9 bạn nhận chứ?
+4. Các việc ghi [chờ chốt] ở mục 1 bạn nhận chứ?
+5. Agent gọi E28 trước khi trả lời câu hỏi kiến thức, và đọc E33 mỗi phút, có vướng gì không? (Q14)
+6. WorkSim rút câu, chấm và lưu kết quả bài kiểm tra cuối khóa được chứ? (Q16)

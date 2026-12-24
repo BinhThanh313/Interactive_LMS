@@ -1,6 +1,6 @@
 # Hệ thống thiết kế
 
-Dùng cho cả giao diện xưởng và video mới. Các giá trị là đề xuất, lấy từ bản demo tương tác đã làm.
+Dùng cho giao diện xưởng, trang xem thử và video ngắn. Các giá trị là đề xuất, lấy từ bản demo tương tác đã làm.
 
 ## 1. Màu
 
@@ -25,7 +25,7 @@ Be Vietnam Pro, vì đủ dấu tiếng Việt. Đậm 700 cho tiêu đề, 500 
 | Giao diện | Nội dung 16px, tiêu đề 23–36px, không nhỏ hơn 13px |
 | Video 1920×1080 | Tiêu đề 60px, nhãn 48px, phụ đề 44px |
 
-## 3. Quy cách video mới
+## 3. Quy cách video ngắn
 
 | Mục | Giá trị đề xuất |
 |---|---|
