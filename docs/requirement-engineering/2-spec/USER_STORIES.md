@@ -17,7 +17,7 @@
 
 | ID | Story | Cỡ | Ưu tiên | Chức năng |
 |---|---|---|---|---|
-| US-01 | Là người soạn bài, tôi tải video, khai báo nguồn và kỹ năng, để bắt đầu một bài hợp lệ | S | Must | FR-01, FR-02, FR-03, FR-34 |
+| US-01 | Là người soạn bài, tôi dán link YouTube hoặc tải video, khai báo nguồn và kỹ năng, để bắt đầu một bài hợp lệ | S | Must | FR-01, FR-02, FR-03, FR-05, FR-34 |
 | US-02 | Là người soạn bài, tôi xem lời thoại có mốc giây, để biết hệ thống nghe đúng không | M | Must | FR-06, FR-08 |
 | US-03 | Là người soạn bài, tôi xem và sửa mục tiêu, ý chính, để bài dạy đúng thứ người học cần | M | Must | FR-07, FR-10, FR-11 |
 | US-04 | Là người soạn bài, tôi nhận kịch bản tiếng Việt theo cảnh, để chỉnh lời trước khi dựng | M | Must | FR-12 |
@@ -35,13 +35,13 @@
 | US-15 | Là người soạn bài, tôi có nội dung trên màn hình làm ngữ cảnh, để bài không sót phần giảng viên chỉ vào hình | M | Should | FR-09 |
 | US-16 | Là người soạn bài, tôi xóa video gốc khi không cần nữa, để không giữ dữ liệu nội bộ lâu hơn cần thiết | S | Should | FR-27 |
 | US-17 | Là người học, tôi hỏi một điều chưa hiểu và được mở đúng bài có sẵn, để học ngay không phải chờ | M | Should | FR-28 |
-| US-18a | Là người học, tôi được hệ thống tự tìm nguồn tốt khi kho chưa có, để không phải tự lọc video | M | Should | FR-05, FR-29 |
+| US-18a | Là người học, tôi được hệ thống tự tìm nguồn tốt khi kho chưa có, để không phải tự lọc video | M | Should | FR-29 |
 | US-18b | Là người học, tôi nhận bài mới soạn cho câu hỏi của mình và biết tiến độ, để làm việc khác trong lúc chờ | M | Should | FR-30, FR-32 |
 | US-19 | Là người soạn bài, tôi ghép 1–3 video vào một bài và thấy chỗ chúng trái nhau, để bài đủ ý mà không mâu thuẫn | M | Should | FR-11, FR-31 |
 | US-20 | Là người học, tôi báo bài chưa đúng ý hoặc sai, để bài sai không tiếp tục được dùng | S | Should | FR-33 |
 | US-21 | Là người duyệt, tôi thấy bài tự hỏi nào đáng xem trước rồi duyệt hoặc ẩn, để kho đáng tin mà không phải duyệt hết | M | Should | FR-20, FR-33 |
 
-FR-18 đã cắt nên không có story. FR-05 nằm trong US-18a và còn chờ Q2.
+FR-18 đã cắt nên không có story.
 
 ## 3. Kết quả chấm INVEST
 
@@ -67,7 +67,7 @@ FR-18 đã cắt nên không có story. FR-05 nằm trong US-18a và còn chờ 
 | US-15 | ✓ | ✓ | ✓ | ? | ✓ | ✓ | E: thử phát hiện đổi slide trên 2 video trước |
 | US-16 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Thời gian giữ còn chờ Q8, không chặn việc xóa bằng tay |
 | US-17 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | Thử bằng kho 5–10 bài viết tay |
-| US-18a | ✓ | ✓ | ✓ | ? | ✓ | ✓ | E: chờ Q2 và kết quả thử đọc YouTube ở mốc 2 |
+| US-18a | ✓ | ✓ | ✓ | ? | ✓ | ✓ | E: chờ kết quả thử đọc YouTube ở mốc 2 |
 | US-18b | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | I: cần bảy bước chạy trọn (mốc 3). Thử được bằng nguồn có sẵn, không cần US-18a |
 | US-19 | ✗ | ✓ | ✓ | ? | ✓ | ✓ | I: cần US-03. E: thử gộp 2 video cùng chủ đề rồi mới ước lượng |
 | US-20 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
@@ -80,7 +80,9 @@ FR-18 đã cắt nên không có story. FR-05 nằm trong US-18a và còn chờ 
 2. **Cho** chưa chọn quyền sử dụng, **khi** bấm tạo bài, **thì** không tạo và chỉ rõ ô còn thiếu.
 3. **Cho** file rỗng, sai định dạng hoặc quá dung lượng, **khi** tải lên, **thì** báo đúng lý do và không lưu file.
 4. **Cho** video đã tải trước đó nhưng khác tên, **khi** tải lại, **thì** không lưu thêm bản thứ hai.
-5. **Cho** chưa chọn kỹ năng nào, **khi** bấm tạo bài, **thì** không tạo và chỉ rõ ô còn thiếu.
+5. **Cho** link YouTube công khai, **khi** tạo bài, **thì** bài chạy như với file và không có file video nào được lưu.
+6. **Cho** link YouTube riêng tư, không công khai hoặc không tồn tại, **khi** tạo bài, **thì** báo đúng lý do cạnh ô link.
+7. **Cho** chưa chọn kỹ năng nào, **khi** bấm tạo bài, **thì** không tạo và chỉ rõ ô còn thiếu.
 
 ### US-02
 1. **Cho** video tiếng Anh, **khi** nhận dạng xong, **thì** mỗi đoạn có `start_s < end_s`, chữ tiếng Anh, theo thứ tự thời gian.

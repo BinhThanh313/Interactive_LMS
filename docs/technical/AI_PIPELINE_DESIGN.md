@@ -30,7 +30,7 @@ flowchart LR
 - Không có lời nói: dừng với mã `no_speech`.
 - Lưu theo mã băm của video để bài sau dùng lại.
 - Nhiều video thì chạy riêng từng video.
-- Video YouTube **[chờ chốt]**: dịch vụ AI đọc qua link và trả lời thoại kèm mốc giây. Kết quả này do AI viết ra nên có thể sai chữ hoặc lệch giây; chỉ dùng khi đạt ngưỡng ở [TEST_PLAN mục 4](../planning/TEST_PLAN.md#4-đánh-giá-chất-lượng-nội-dung).
+- Video YouTube (nguồn chính): dịch vụ AI đọc qua link và trả lời thoại kèm mốc giây. Kết quả này do AI viết ra nên có thể sai chữ hoặc lệch giây; chỉ dùng khi đạt ngưỡng ở [TEST_PLAN mục 4](../planning/TEST_PLAN.md#4-đánh-giá-chất-lượng-nội-dung).
 
 ### extract
 - Đưa lời thoại theo từng đoạn có đánh số. LLM trả **số đoạn**, code tự lấy câu gốc và mốc giây từ số đoạn đó. Nhờ vậy LLM không thể bịa câu gốc.

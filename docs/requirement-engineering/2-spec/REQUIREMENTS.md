@@ -17,7 +17,7 @@ Cả hai dùng **chung một xưởng**, chỉ khác ai bắt đầu và có ng�
 | | Bài được giao | Bài tự hỏi |
 |---|---|---|
 | Ai bắt đầu | Người soạn chuẩn bị sẵn, Đức (Mentor trong WorkSim) giao | Người học hỏi Đức |
-| Nguồn | 1–3 video người soạn chọn | Tìm trong kho trước; chưa có mới tự tìm 1–3 video YouTube |
+| Nguồn | 1–3 video YouTube (hoặc file) người soạn chọn | Tìm trong kho trước; chưa có mới tự tìm 1–3 video YouTube |
 | Người duyệt | Duyệt **trước** khi dùng | Dùng ngay khi máy tự kiểm đạt, gắn nhãn "AI tạo, chưa duyệt"; duyệt sau |
 | Dùng ở đâu | Practice của WorkSim | Practice của WorkSim |
 | Được Đức chủ động giao | Có | Chỉ sau khi được duyệt |
@@ -37,11 +37,11 @@ F1–F6 ứng với các nhánh 2–7 của [mind map](../../mindmap/xuong-tao-b
 
 | ID | Hệ thống phải | Ưu tiên | Quy tắc |
 |---|---|---|---|
-| FR-01 | Nhận file video MP4 | Must | Từ chối file rỗng, sai định dạng, vượt dung lượng; nêu đúng lý do; không giữ file dở |
-| FR-02 | Ghi nguồn và quyền sử dụng của từng video | Must | Bắt buộc trước khi xử lý. Quyền là một trong: nội bộ, được cho phép, CC BY, hoặc link công khai **[chờ chốt]** (xem BR-01) |
+| FR-01 | Nhận file video MP4 (video nội bộ, hoặc khi không có trên YouTube) | Must | Từ chối file rỗng, sai định dạng, vượt dung lượng; nêu đúng lý do; không giữ file dở |
+| FR-02 | Ghi nguồn và quyền sử dụng của từng video | Must | Bắt buộc trước khi xử lý. Quyền là một trong: nội bộ, được cho phép, CC BY, hoặc link công khai (xem BR-01) |
 | FR-03 | Cho chọn phòng ban, vai trò, thời lượng | Must | Hiện chỉ có `it` và `backend`. Thời lượng 3, 4 hoặc 5 phút, mặc định 4 |
 | FR-04 | Nhận phụ đề SRT hoặc VTT có sẵn | Should | Dùng thay cho nhận dạng giọng nói |
-| FR-05 | Đọc video YouTube công khai qua link **[chờ chốt]** | Should | Đọc qua dịch vụ AI nhận link, **không tải và không lưu file video**. Chờ Q2 và kết quả thử ở mốc 2. Dùng cho cả hai luồng |
+| FR-05 | Đọc video YouTube công khai qua link | Must | Nguồn chính của cả hai luồng, theo yêu cầu của mentor. Đọc qua dịch vụ AI nhận link, **không tải và không lưu file video**. Cách đọc phải đạt ngưỡng thử ở mốc 2 |
 | FR-31 | Nhận 1–3 video cho một bài | Should | Một video đủ ý thì chỉ dùng một. Dữ liệu và `lesson.json` hỗ trợ nhiều nguồn ngay từ đầu; bản đầu chạy với một |
 | FR-34 | Gắn kỹ năng và câu hỏi bài trả lời được | Must | Ít nhất một kỹ năng trong [danh sách chung](../../integration/INTEGRATION_GUIDE.md#6-kỹ-năng-và-bài-học-cần-có); máy đề xuất, người soạn sửa được |
 | FR-27 | Cho xóa video gốc và dữ liệu tạm | Should | Không xóa khi có bài đang xử lý hoặc chờ duyệt; bài và gói đã có vẫn giữ |
@@ -122,7 +122,7 @@ F1–F6 ứng với các nhánh 2–7 của [mind map](../../mindmap/xuong-tao-b
 
 | ID | Quy tắc |
 |---|---|
-| BR-01 | Không có quyền sử dụng thì không xử lý. Quyền "link công khai" **tắt mặc định** cho tới khi mentor chốt Q2; lúc đó mới bật bằng cấu hình |
+| BR-01 | Không có quyền sử dụng thì không xử lý. Quyền "link công khai" chỉ dành cho video YouTube công khai: đọc qua link, không tải, không lưu file, luôn ghi tên và link video gốc trong bài. Phạm vi hiện tại là học tập và demo; dùng ngoài phạm vi đó phải hỏi lại (Q2) |
 | BR-02 | Bài được giao không phát hành khi chưa được người duyệt. Bài tự hỏi được dùng khi máy tự kiểm đạt, gói ghi rõ `unreviewed` |
 | BR-03 | Không gửi duyệt khi còn nội dung thiếu nguồn, còn ý trái nhau chưa chọn, hoặc video cũ hơn kịch bản |
 | BR-04 | Sửa bài đã phát hành thì bài quay về bản nháp; gói cũ vẫn dùng được |

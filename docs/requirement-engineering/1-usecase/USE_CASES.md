@@ -47,18 +47,19 @@ flowchart LR
 | | |
 |---|---|
 | Tác nhân | Người soạn bài |
-| Điều kiện trước | Có 1–3 video và quyền sử dụng từng video |
+| Điều kiện trước | Có 1–3 link YouTube công khai, hoặc file MP4 và quyền sử dụng |
 | Kết quả | Bài ở trạng thái `processing` |
 | Chức năng | FR-01, 02, 03, 04, 05, 31, 34 |
 
 **Luồng chính**
-1. Chọn file video; hệ thống kiểm định dạng và dung lượng.
-2. Nhập tên, nguồn, quyền sử dụng, ngôn ngữ của video. Muốn thêm video thì lặp lại bước 1–2, tối đa 3.
+1. Dán link YouTube; hệ thống kiểm video công khai và tự điền tên, nguồn. Hoặc chọn file; hệ thống kiểm định dạng và dung lượng.
+2. Kiểm lại hoặc nhập tên, nguồn, quyền sử dụng, ngôn ngữ của video. Muốn thêm video thì lặp lại bước 1–2, tối đa 3.
 3. Chọn phòng ban, vai trò, kỹ năng, thời lượng video mới.
 4. Bấm "Tạo bài"; hệ thống lưu và chuyển sang màn hình tiến độ.
 
 **Luồng khác**
 - 1a. File không hợp lệ: nêu lý do cạnh ô tải file, giữ nguyên các ô đã nhập.
+- 1d. Link không công khai hoặc không tồn tại: nêu lý do cạnh ô link.
 - 1b. Video đã từng tải: dùng lại file cũ và lời thoại đã có, vẫn tạo bài mới.
 - 2a. Chưa chọn quyền sử dụng: không cho tạo bài.
 - 1c. Mất mạng khi tải lên: báo lỗi, không lưu file dở.

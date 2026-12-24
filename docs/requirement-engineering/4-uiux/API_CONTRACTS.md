@@ -62,6 +62,7 @@ E16, E17, E18, E25–E28 dành cho WorkSim; các endpoint còn lại dành cho g
 | 409 | `source_deleted` | Thao tác cần video gốc đã bị xóa |
 | 413 | `video_too_large` | Vượt dung lượng |
 | 415 | `unsupported_video` | Không phải MP4 |
+| 422 | `video_not_public` | Link YouTube riêng tư, không công khai hoặc không tồn tại |
 | 422 | `validation_error` | Thiếu hoặc sai trường; `details` nêu từng trường |
 
 ## 3. Chi tiết
@@ -70,7 +71,7 @@ E16, E17, E18, E25–E28 dành cho WorkSim; các endpoint còn lại dành cho g
 
 `multipart/form-data`: `file`, `title`, `source_ref` (link hoặc tên người giữ), `license` (`internal`, `permitted`, `cc_by`), `language` (`en`, `vi`…), `subtitles` (SRT hoặc VTT, tùy chọn, Should).
 
-Video YouTube (Should, **[chờ chốt]** Q2): gửi JSON `{ "youtube_url": "…", "license": "cc_by" }` thay cho `file`. Hệ thống chỉ lưu link và thông tin video, không lưu file. `license` nhận thêm `public_link` khi cấu hình cho phép (BR-01). E02 không dùng cho video này; giao diện mở trình phát nhúng của YouTube tại đúng giây.
+Video YouTube: gửi JSON `{ "youtube_url": "…", "license": "public_link", "language": "en" }` thay cho `file`; `title` và `source_ref` tự lấy từ YouTube nếu bỏ trống. Hệ thống chỉ lưu link và thông tin video, không lưu file. `public_link` chỉ dùng được với YouTube (BR-01). E02 không dùng cho video này; giao diện mở trình phát nhúng của YouTube tại đúng giây.
 
 ```json
 { "video_id": "0b7e…", "duration_s": 1834.2 }

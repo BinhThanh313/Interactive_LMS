@@ -19,7 +19,7 @@ Phần còn lại của trang này nói về xưởng. Hai bộ tài liệu đ�
 
 ```mermaid
 flowchart LR
-  G["Người soạn<br/>chọn 1–3 video"] -->|"bài được giao"| X["Xưởng sinh bài:<br/>video, tài liệu, câu hỏi"]
+  G["Người soạn<br/>chọn 1–3 video YouTube"] -->|"bài được giao"| X["Xưởng sinh bài:<br/>video, tài liệu, câu hỏi"]
   Q["Người học hỏi Đức,<br/>kho chưa có bài"] -->|"bài tự hỏi: tự tìm<br/>YouTube"| X
   X -->|"bài được giao"| D["Người duyệt"] --> K[("Kho bài học")]
   X -->|"bài tự hỏi, máy tự kiểm,<br/>nhãn chưa duyệt"| K
@@ -32,7 +32,7 @@ flowchart LR
 | | Bài được giao | Bài tự hỏi |
 |---|---|---|
 | Khi nào | Đức giao theo kỹ năng cần cho task | Người học chủ động hỏi |
-| Nguồn | Video người soạn chọn | Kho trước, chưa có mới tìm YouTube |
+| Nguồn | Video YouTube người soạn chọn | Kho trước, chưa có mới tìm YouTube |
 | Duyệt | Trước khi dùng | Sau; trong lúc đó gắn nhãn "AI tạo, chưa duyệt" |
 
 Kết quả trong Practice chỉ để luyện tập. Đạt hay trượt do task trong Simulation quyết định. Hai phần gặp nhau ở gói bài học và vài API, nên làm song song được. Câu hỏi còn mở nằm ở [PLANNING mục 4](docs/planning/PLANNING.md#4-câu-hỏi-chờ-chốt).

@@ -28,8 +28,8 @@ Chưa có ngày demo nên kế hoạch chia theo **mốc và điều kiện xong
 - [ ] Viết bộ kiểm `lesson.json`
 
 **Mốc 2**
-- [ ] Chọn 5 video được phép dùng; nhờ người chuyên môn liệt kê ý quan trọng
-- [ ] Thử đọc 3–5 video YouTube qua link, chấm theo TEST_PLAN mục 4; kết quả quyết định cách làm mốc 6
+- [ ] Thử đọc 3–5 video YouTube qua link, chấm theo TEST_PLAN mục 4. **Làm trước tiên**, vì cả hai luồng phụ thuộc vào kết quả này
+- [ ] Chọn đủ 5 video YouTube cho bộ thử; nhờ người chuyên môn liệt kê ý quan trọng
 - [ ] Chạy cách một prompt trước để có mốc so sánh
 - [ ] `transcribe` → `extract` → `design` → `script` → `assess` → `verify`, mỗi bước có test
 - [ ] Chấm kết quả theo TEST_PLAN mục 4
@@ -58,9 +58,9 @@ Chưa có ngày demo nên kế hoạch chia theo **mốc và điều kiện xong
 | Rủi ro | Dấu hiệu sớm | Cách xử lý |
 |---|---|---|
 | Người dùng không cần bài học kiểu này | Mốc 5: người thử không làm tốt hơn, hoặc nói không muốn học bài tiếp | Dừng trước mốc 4 và 6, xem lại vấn đề |
-| Không được phép dùng video | Mentor chưa trả lời Q2 | Dùng video nội bộ hoặc CC BY; tự quay |
+| Tác giả hoặc YouTube không cho dùng nội dung như vậy | Muốn dùng ngoài phạm vi học tập và demo | Không tải video; luôn ghi nguồn; ưu tiên CC BY; hỏi lại trước khi mở rộng (Q2) |
 | WorkSim chưa có chỗ cho bài học video | Danh mục 47 chức năng không có video hay kho bài học; Practice ở P07 | Chốt Q10 ở mốc 1; nếu chưa kịp thì demo bằng trang phát riêng |
-| AI đọc YouTube sai chữ hoặc lệch giây | Kết quả thử ở mốc 2 dưới ngưỡng | Chỉ dùng video có file được phép |
+| AI đọc YouTube sai chữ hoặc lệch giây | Kết quả thử ở mốc 2 dưới ngưỡng | Đổi dịch vụ đọc; tạm dùng video có file được phép; báo mentor |
 | Bài tự hỏi sai mà người học tin | Bị báo sai nhiều, duyệt thấy lỗi | Nhãn chưa duyệt, tự kiểm nguồn, ẩn bài; không giao bài chưa duyệt |
 | Người học chờ bài quá lâu | Thời gian từ lúc hỏi tới lúc có bài | Tìm trong kho trước; chạy nền; chỉ sinh phần còn thiếu |
 | Nội dung sai mà không ai biết | `verify` bỏ sót nhiều | Bài được giao bắt buộc có người duyệt; bài tự hỏi có nhãn và nút báo sai; đo tỉ lệ bỏ sót |
@@ -76,7 +76,7 @@ Chưa có câu trả lời thì **làm theo giả định tạm**, không chờ.
 
 | # | Câu hỏi | Hỏi ai | Giả định tạm | Ảnh hưởng tới |
 |---|---|---|---|---|
-| Q2 | Có được dùng nội dung video YouTube công khai để làm bài giảng mới không? Hỏi cho **cả hai luồng** | Mentor | Chưa được. Chỉ dùng video nội bộ, được cho phép, CC BY | FR-05, FR-29, BR-01, chọn bộ thử |
+| Q2 | Mentor đã yêu cầu dùng video YouTube. Còn phải rõ: chỉ đọc qua link, không tải video, có đúng ý không? Sản phẩm có dùng ngoài học tập và demo không? | Mentor | Đọc qua link, không tải; chỉ dùng cho học tập và demo | FR-05, FR-29, BR-01 |
 | Q5 | `lesson.json` 0.2 đã đủ để phát bài chưa? | Bạn cùng nhóm | Đủ | Mốc 1 |
 | Q6 | Ai duyệt chuyên môn? Có bắt buộc khác người soạn không? | Mentor | Bản đầu một người được làm cả hai việc | US-07 |
 | Q7 | Ngân sách gọi mô hình và giọng đọc? | Mentor | Chưa đặt trần; ghi chi phí từng bài từ bài đầu tiên | NFR-02, chọn công nghệ |
@@ -94,6 +94,7 @@ Chưa có câu trả lời thì **làm theo giả định tạm**, không chờ.
 | Người học là nhân viên mới hoặc thực tập sinh (trả lời Q1) | Đã chốt; mục tiêu, ví dụ và người thử bài đều chọn theo nhóm này |
 | Làm cả hai luồng: bài được giao và bài tự hỏi | Bài được giao bảo đảm đúng thứ cần dạy; bài tự hỏi lấp chỗ người học còn hổng |
 | Hiện chỉ mô phỏng một phòng IT | Đủ để chứng minh cách làm; khớp WorkSim v0.3 |
+| Video YouTube là nguồn chính cho cả hai luồng | Yêu cầu của mentor |
 | Tìm trong kho trước, chưa có mới tìm YouTube | Nhanh, rẻ, ưu tiên được bài đã duyệt |
 | Hệ thống tự chọn nguồn, người học không phải chọn | Người mới khó biết video nào tốt; vẫn xem được nguồn và báo "Chưa đúng ý" |
 | Bài mới tự sinh vào kho ngay, trạng thái chưa duyệt | Người sau dùng lại được mà không lẫn với bài chính thức |

@@ -17,7 +17,7 @@ flowchart LR
   WK --> LLM["LLM"]
   WK --> TTS["Giọng đọc"]
   WK --> RD["Bộ dựng video"]
-  WK -.-> YT["YouTube: tìm kiếm,<br/>đọc qua link"]
+  WK --> YT["YouTube: tìm kiếm,<br/>đọc qua link"]
 ```
 
 | Thành phần | Nhiệm vụ | Không được làm |
@@ -40,6 +40,7 @@ flowchart LR
 
 ```
 xuong run video.mp4 --license internal --department it --role backend --skill root_cause --minutes 4 --out bai/su-co
+xuong run "https://www.youtube.com/watch?v=..." --license public_link --department it --role backend --skill root_cause --out bai/su-co
 xuong run --resume bai/su-co --from script
 xuong validate bai/su-co/goi
 ```
@@ -166,6 +167,7 @@ Sinh bài lâu hơn nhiều so với hạn 30 giây mỗi lượt AI của WorkS
 | Giọng đọc | So ít nhất 2 giọng tiếng Việt | Quyết định cảm nhận về video | Đọc từ tiếng Anh, giấy phép |
 | Dựng video | Remotion, hoặc HTML + trình duyệt + FFmpeg | Remotion dùng React, cùng công nghệ giao diện với WorkSim | Giấy phép Remotion, tốc độ dựng |
 | Database, hàng đợi | PostgreSQL, Redis | Chỉ dùng ở giai đoạn 2. WorkSim cũng dùng PostgreSQL và Python 3.12, nhưng không cần hàng đợi riêng | Có cần Redis không, hay dùng bảng việc trong PostgreSQL |
-| Đọc video YouTube **[chờ chốt]** | Dịch vụ AI nhận thẳng link, ví dụ Gemini API | Không phải tải file | Câu trích, mốc giây có đúng không; giới hạn và giá (tính năng còn thử nghiệm) |
+| Điều phối các bước | Bảy bước: hàm Python gọi lần lượt. Luồng tự hỏi (mốc 6): cân nhắc LangGraph | Bảy bước luôn cùng thứ tự nên chưa cần thư viện. Luồng tự hỏi có rẽ nhánh, thử lại và chạy lâu, là chỗ LangGraph có ích. WorkSim cũng để LangGraph là lựa chọn mở | Viết mỗi bước thành một hàm nhận và trả dữ liệu, để sau này đưa vào LangGraph không phải viết lại |
+| Đọc video YouTube | Dịch vụ AI nhận thẳng link, ví dụ Gemini API | Không phải tải file | Câu trích, mốc giây có đúng không; giới hạn và giá (tính năng còn thử nghiệm) |
 
 Mỗi dịch vụ bên ngoài nằm sau một interface (`SourceFinder`, `Transcriber`, `LessonWriter`, `Narrator`, `Renderer`) để đổi nhà cung cấp mà không sửa lõi.

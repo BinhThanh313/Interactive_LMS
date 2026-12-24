@@ -8,7 +8,7 @@ Nhìn một dòng là biết chức năng nằm ở đâu và đã làm tới đ
 | FR-02 Nguồn, quyền | Must | US-01 | UC1 | M1 | E01 | videos | TC-02 | 2 | Chưa làm |
 | FR-03 Phòng ban, vai trò, thời lượng | Must | US-01 | UC1 | M1 | E03 | lessons | TC-01 | 2 | Chưa làm |
 | FR-04 Phụ đề có sẵn | Should | US-11 | UC1 | M1 | E01 | transcript_segments | TC-26 | 7 | Chưa làm |
-| FR-05 Đọc YouTube qua link | Should | US-18a | UC1, UC9 | M1 | E01 | videos | TC-41 | 6, chờ Q2 | Chưa làm |
+| FR-05 Đọc YouTube qua link | Must | US-01 | UC1, UC9 | M1 | E01 | videos | TC-41, 51 | 2 | Chưa làm |
 | FR-06 Lời thoại | Must | US-02 | UC2 | M3, M4 | E06 | transcript_segments | TC-04, 05, 38 | 2 | Chưa làm |
 | FR-07 Ý chính | Must | US-03 | UC2 | M4 | E05, E09 | key_points | TC-07 | 2 | Chưa làm |
 | FR-08 Tiến độ, chạy lại | Must | US-02 | UC2 | M3 | E05, E07 | lesson_steps | TC-06, 32 | 2 | Chưa làm |

@@ -11,7 +11,7 @@ flowchart TD
   R --> C["Chờ duyệt"]
   R -.-> D["Bài tự hỏi"]
   R -.-> E["Thuật ngữ"]
-  A --> A1["1. Tải 1–3 video<br/>2. Nguồn, quyền sử dụng<br/>3. Người học, kỹ năng, thời lượng"]
+  A --> A1["1. 1–3 link YouTube hoặc file<br/>2. Nguồn, quyền sử dụng<br/>3. Người học, kỹ năng, thời lượng"]
   B --> B1["1. Danh sách<br/>2. Tiến độ, chạy lại<br/>3. Trang bài học<br/>4. Gói bài học"]
   C --> C1["1. Đối chiếu với nguồn<br/>2. Ghi chú<br/>3. Duyệt hoặc trả lại"]
   D -.-> D1["1. Được hỏi nhiều, bị báo sai<br/>2. Gửi duyệt<br/>3. Ẩn bài"]
@@ -88,10 +88,10 @@ Sắp xếp mặc định: bài cần người dùng xử lý (`failed`, `draft`
 
 ```mermaid
 flowchart LR
-  A["Tạo bài mới"] --> A1["Tải video<br/>FR-01"] --> A1a["1. Chọn hoặc kéo file MP4<br/>2. Kiểm định dạng, dung lượng<br/>3. Phần trăm tải, Hủy"]
-  A --> A2["Nguồn, quyền<br/>FR-02"] --> A2a["1. Tên video<br/>2. Link hoặc tên người giữ<br/>3. Nội bộ, được phép, CC BY<br/>4. Ngôn ngữ gốc"]
+  A["Tạo bài mới"] --> A1["Chọn video<br/>FR-01, 05"] --> A1a["1. Dán link YouTube<br/>2. Hoặc kéo file MP4<br/>3. Kiểm link, định dạng, dung lượng"]
+  A --> A2["Nguồn, quyền<br/>FR-02"] --> A2a["1. Tên video<br/>2. Link hoặc tên người giữ<br/>3. Link công khai, nội bộ, được phép, CC BY<br/>4. Ngôn ngữ gốc"]
   A --> A3["Người học<br/>FR-03"] --> A3a["1. Phòng ban, vai trò<br/>2. Kỹ năng, FR-34<br/>3. Video mới 3, 4, 5 phút"]
-  A -.-> A6["Thêm nguồn<br/>FR-05, 31"] -.-> A6a["1. Video thứ 2, 3<br/>2. Link YouTube, chờ chốt"]
+  A -.-> A6["Thêm nguồn<br/>FR-31"] -.-> A6a["Video thứ 2, 3"]
   A -.-> A4["Phụ đề có sẵn<br/>FR-04"] -.-> A4a["1. File SRT, VTT<br/>2. Báo dòng lỗi"]
   A --> A5["Tạo bài"]
   classDef area fill:#0f7a66,color:#fff,stroke:#0f7a66

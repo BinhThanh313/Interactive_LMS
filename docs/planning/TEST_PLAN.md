@@ -56,7 +56,7 @@ Hai câu hỏi khác nhau: **hệ thống chạy đúng không** (mục 2, 3) v�
 | TC-38 | US-02 | Xem lời thoại được khi các bước sau còn chạy |
 | TC-39 | US-17 | 10 câu hỏi, mỗi câu 3 cách diễn đạt: cùng ra một bài; câu trùng chủ đề nhưng khác ý không ra `full` |
 | TC-40 | US-17 | Bài đã duyệt đứng trước; bài bị ẩn không xuất hiện |
-| TC-41 | US-18a | Video YouTube: không có file nào được lưu; `public_link` bị từ chối khi cấu hình tắt |
+| TC-41 | US-18a | Video YouTube: không có file nào được lưu; bài luôn có tên và link video gốc; `public_link` bị từ chối với file tải lên |
 | TC-42 | US-18a | Kho trả lời đủ thì không gọi YouTube; không có video đạt thì `no_good_source` |
 | TC-43 | US-18a | Câu hỏi có lẫn code, mã ticket, tên người: không thứ nào nằm trong từ khóa gửi đi hoặc trong `lesson_requests` |
 | TC-44 | US-18b | Tự kiểm đạt: có gói `unreviewed`; còn `mismatch` sau 2 lần sinh lại: `verify_failed`, kho không có bài |
@@ -66,6 +66,7 @@ Hai câu hỏi khác nhau: **hệ thống chạy đúng không** (mục 2, 3) v�
 | TC-48 | US-20 | "Chưa đúng ý": lần tìm sau không dùng lại video cũ |
 | TC-49 | US-21 | Duyệt bài tự hỏi: phiên bản 2 `approved`, phiên bản 1 không đổi; ẩn thì E16 trả 410 |
 | TC-50 | US-01 | Bài không có kỹ năng: bị từ chối; gói bài được giao mà `unreviewed`: không hợp lệ theo schema |
+| TC-51 | US-01 | Link YouTube riêng tư hoặc không tồn tại: `video_not_public`, không tạo bài |
 
 ## 3. Trường hợp biên bắt buộc
 
@@ -73,7 +74,7 @@ Video 1 phút; video dài hơn 1 giờ; hai ngôn ngữ trộn lẫn; nhiều ng
 
 ## 4. Đánh giá chất lượng nội dung
 
-**Bộ thử:** 5 video được phép dùng, tiếng Anh, 15–30 phút, thuộc phòng IT. Một người giỏi chuyên môn liệt kê ý quan trọng **trước** khi xem kết quả.
+**Bộ thử:** 5 video YouTube công khai, tiếng Anh, 15–30 phút, thuộc phòng IT. Một người giỏi chuyên môn liệt kê ý quan trọng **trước** khi xem kết quả.
 
 | Số đo | Cách tính | Mục tiêu |
 |---|---|---|
@@ -83,14 +84,14 @@ Video 1 phút; video dài hơn 1 giờ; hai ngôn ngữ trộn lẫn; nhiều ng
 | Câu hỏi dùng được | Số câu người duyệt giữ nguyên / tổng số câu | `TBD` |
 | Công sức người | Phút sửa và duyệt mỗi bài | `TBD` |
 
-**Thử đọc YouTube qua link (làm ở mốc 2, trước khi cam kết luồng bài tự hỏi):** 3–5 video được phép dùng, người nghe lại và đối chiếu 20 câu mỗi video.
+**Thử đọc YouTube qua link (việc đầu tiên của mốc 2, vì cả hai luồng phụ thuộc vào nó):** 3–5 video trong bộ thử, người nghe lại và đối chiếu 20 câu mỗi video.
 
 | Số đo | Cách tính | Ngưỡng để làm tiếp |
 |---|---|---|
 | Câu trích đúng | Số câu khớp lời nói / số câu kiểm | ≥ 90% (đề xuất) |
 | Mốc giây đúng | Số câu lệch không quá 3 giây / số câu kiểm | ≥ 90% (đề xuất) |
 
-Không đạt thì luồng bài tự hỏi chỉ dùng video có file được phép dùng, không đọc qua link.
+Không đạt thì thử dịch vụ hoặc cách hỏi khác. Vẫn không đạt thì báo mentor, và trong lúc đó làm tiếp bằng video có file được phép dùng.
 
 **Chất lượng luồng bài tự hỏi (mốc 6):** thêm 5 bài do hệ thống tự tìm nguồn vào bảng số đo trên và báo **riêng**, vì nguồn tự tìm thất thường hơn. Đo thêm: tỉ lệ câu hỏi được trả lời đúng ý, tỉ lệ chọn được nguồn tốt, thời gian chờ.
 
