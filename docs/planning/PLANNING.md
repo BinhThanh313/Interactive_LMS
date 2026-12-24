@@ -12,18 +12,22 @@ Chưa có ngày demo nên kế hoạch chia theo **mốc và điều kiện xong
 | 3 | Có video | Video mới 3–5 phút có giọng đọc, đóng thành gói hợp lệ | `TBD` |
 | 4 | Người khác dùng được | Có giao diện; một người khác tự tạo và duyệt được một bài | `TBD` |
 | 5 | Chứng minh có ích | 3–5 người học thử, có số đo trước và sau | `TBD` |
-| 6 | Mở rộng | Các story Should, xếp lại theo phản hồi ở mốc 5 | `TBD` |
+| 6 | Bài tự hỏi | Một câu hỏi thật của người học ra được bài: có sẵn trong kho, hoặc mới sinh từ một video | `TBD` |
+| 7 | Mở rộng | Ghép 2–3 video cho một bài và các story Should còn lại, xếp lại theo phản hồi ở mốc 5 | `TBD` |
 
-**Demo tối thiểu là hết mốc 3**: một gói bài học chạy trong một phòng của công ty ảo. Nếu trễ, cắt giao diện ở mốc 4 trước; đừng cắt kiểm nguồn hoặc mốc 5. Mốc 5 làm được ngay sau mốc 3 vì không cần giao diện.
+**Hai luồng dùng chung xưởng nên làm lần lượt:** mốc 2–4 là bài được giao, mốc 6 là bài tự hỏi. Dữ liệu và `lesson.json` hỗ trợ cả hai ngay từ mốc 1 để không phải sửa lại.
+
+**Demo tối thiểu là hết mốc 3**: một gói bài học chạy trong Practice của WorkSim. Nếu trễ, cắt giao diện ở mốc 4 trước; đừng cắt kiểm nguồn hoặc mốc 5. Mốc 5 làm được ngay sau mốc 3 vì không cần giao diện.
 
 ## 2. Việc theo mốc
 
 **Mốc 1**
-- [ ] Gửi INTEGRATION_GUIDE cho bạn cùng nhóm, chốt Q3, Q4, Q5
+- [ ] Gửi INTEGRATION_GUIDE cho bạn cùng nhóm, chốt Q5, Q10, Q11
 - [ ] Viết bộ kiểm `lesson.json`
 
 **Mốc 2**
 - [ ] Chọn 5 video được phép dùng; nhờ người chuyên môn liệt kê ý quan trọng
+- [ ] Thử đọc 3–5 video YouTube qua link, chấm theo TEST_PLAN mục 4; kết quả quyết định cách làm mốc 6
 - [ ] Chạy cách một prompt trước để có mốc so sánh
 - [ ] `transcribe` → `extract` → `design` → `script` → `assess` → `verify`, mỗi bước có test
 - [ ] Chấm kết quả theo TEST_PLAN mục 4
@@ -34,11 +38,18 @@ Chưa có ngày demo nên kế hoạch chia theo **mốc và điều kiện xong
 - [ ] So hai cách dựng video và hai giọng đọc trên cùng một cảnh
 - [ ] 3 mẫu cảnh đợt 1, bộ hình phòng IT
 - [ ] Ghép giọng đọc, phụ đề, mốc giây; đóng gói
-- [ ] Chạy thử trong ứng dụng công ty ảo
+- [ ] Chạy thử trong Practice của WorkSim
 
 **Mốc 4**
 - [ ] Database, API, hàng đợi
 - [ ] M1 → M3 → M4 → M5 → M6, danh sách M2
+- [ ] E18 để Đức tìm bài và giao
+
+**Mốc 6**
+- [ ] Tìm trong kho (E25), thử với 5–10 bài trước khi nối YouTube
+- [ ] Tự tìm, chọn **một** video, sinh bài chạy nền (E26, E27)
+- [ ] Nhãn chưa duyệt, báo sai, ẩn bài, M8
+- [ ] Nối với Đức trong Practice
 
 ## 3. Rủi ro
 
@@ -46,6 +57,10 @@ Chưa có ngày demo nên kế hoạch chia theo **mốc và điều kiện xong
 |---|---|---|
 | Người dùng không cần bài học kiểu này | Phỏng vấn không ai nhắc tới video đào tạo | Đổi vấn đề trước khi code |
 | Không được phép dùng video | Mentor chưa trả lời Q2 | Dùng video nội bộ hoặc CC BY; tự quay |
+| WorkSim chưa có chỗ cho bài học video | Danh mục 47 chức năng không có video hay kho bài học; Practice ở P07 | Chốt Q10 ở mốc 1; nếu chưa kịp thì demo bằng trang phát riêng |
+| AI đọc YouTube sai chữ hoặc lệch giây | Kết quả thử ở mốc 2 dưới ngưỡng | Chỉ dùng video có file được phép |
+| Bài tự hỏi sai mà người học tin | Bị báo sai nhiều, duyệt thấy lỗi | Nhãn chưa duyệt, tự kiểm nguồn, ẩn bài; không giao bài chưa duyệt |
+| Người học chờ bài quá lâu | Thời gian từ lúc hỏi tới lúc có bài | Tìm trong kho trước; chạy nền; chỉ sinh phần còn thiếu |
 | Nội dung sai mà không ai biết | `verify` bỏ sót nhiều | Người duyệt là bắt buộc; đo tỉ lệ bỏ sót |
 | Video đơn điệu, hình không khớp lời | Người xem bỏ giữa chừng | Thêm mẫu cảnh; sửa ví dụ trước khi thêm hiệu ứng |
 | Giọng đọc sai từ tiếng Anh | Nghe thử một cảnh | Bảng cách đọc; đổi giọng |
@@ -57,20 +72,29 @@ Chưa có ngày demo nên kế hoạch chia theo **mốc và điều kiện xong
 
 | # | Câu hỏi | Hỏi ai | Chặn việc gì |
 |---|---|---|---|
-| Q2 | Được dùng video nào, có lấy thẳng từ link YouTube không? | Mentor | FR-05, chọn bộ thử |
-| Q3 | Tình huống thực hành do ai soạn và ai chấm? | Bạn cùng nhóm | FR-18 |
-| Q4 | Chấm bài, điểm, tiến độ thuộc công ty ảo đúng không? | Bạn cùng nhóm | Phạm vi |
-| Q5 | `lesson.json` 0.1 đã đủ để phát bài chưa? | Bạn cùng nhóm | Mốc 1 |
+| Q2 | Có được dùng nội dung video YouTube công khai để làm bài giảng mới không? Hỏi cho **cả hai luồng** | Mentor | FR-05, FR-29, chọn bộ thử |
+| Q5 | `lesson.json` 0.2 đã đủ để phát bài chưa? | Bạn cùng nhóm | Mốc 1 |
 | Q6 | Ai duyệt chuyên môn? Có bắt buộc khác người soạn không? | Mentor | US-07 |
 | Q7 | Ngân sách gọi mô hình và giọng đọc? | Mentor | NFR-02, chọn công nghệ |
 | Q8 | Có được gửi lời thoại video nội bộ ra dịch vụ AI bên ngoài không? | Mentor | Chọn LLM, NFR-09 |
 | Q9 | Ngày demo là khi nào? | Mentor | Cột Hạn ở mục 1 |
+| Q10 | WorkSim có thêm chức năng "Bài học trong Practice" không, và làm ở giai đoạn nào? | Bạn cùng nhóm | Cả hai luồng, demo |
+| Q11 | Danh sách mã kỹ năng dùng chung như [đề xuất](../integration/INTEGRATION_GUIDE.md#6-kỹ-năng-và-bài-học-cần-có) được chưa? | Bạn cùng nhóm | FR-34, FR-25, FR-28 |
+| Q12 | Kỳ thực tập nên khó tới mức nào? Ý ban đầu là "khó qua nhất"; WorkSim đang chọn không tạo lỗi giả, làm đúng thì qua ngay | Cả nhóm, mentor | Không chặn xưởng |
+| Q13 | Chốt làm web tương tác? Cả nhóm đang nghiêng về web, WorkSim cũng thiết kế là web | Mentor | Không chặn xưởng |
 
 ## 5. Quyết định đã có
 
 | Quyết định | Lý do |
 |---|---|
 | Người học là nhân viên mới hoặc thực tập sinh (trả lời Q1) | Đã chốt; mục tiêu, ví dụ và người thử bài đều chọn theo nhóm này |
+| Làm cả hai luồng: bài được giao và bài tự hỏi | Bài được giao bảo đảm đúng thứ cần dạy; bài tự hỏi lấp chỗ người học còn hổng |
+| Hiện chỉ mô phỏng một phòng IT | Đủ để chứng minh cách làm; khớp WorkSim v0.3 |
+| Tìm trong kho trước, chưa có mới tìm YouTube | Nhanh, rẻ, ưu tiên được bài đã duyệt |
+| Hệ thống tự chọn nguồn, người học không phải chọn | Người mới khó biết video nào tốt; vẫn xem được nguồn và báo "Chưa đúng ý" |
+| Bài mới tự sinh vào kho ngay, trạng thái chưa duyệt | Người sau dùng lại được mà không lẫn với bài chính thức |
+| Mỗi bài dùng được 1–3 video, bản đầu chạy với một | Không có lý do giới hạn lâu dài; một nguồn dễ tìm lỗi hơn khi mới làm |
+| Task, tình huống và cách chấm thuộc WorkSim (trả lời Q3, Q4) | Theo `WorkSim_docs/`: WorkSim có bộ máy kịch bản và luật chấm riêng; kết quả Practice không tính vào kỳ |
 | Không dùng submodular làm lõi | Cần viết nội dung mới theo mục tiêu học, không chỉ chọn đoạn có sẵn |
 | Sinh video mới, không cắt video gốc | Yêu cầu của dự án |
 | Hình dựng bằng code theo mẫu, không dùng AI sinh video | Chữ tiếng Việt đúng, sửa được từng cảnh, rẻ hơn |

@@ -6,7 +6,7 @@
 flowchart LR
   U["Người soạn, người duyệt"] --> W["Giao diện web"]
   W --> API["API"]
-  V["Ứng dụng công ty ảo"] -->|"lấy gói"| API
+  V["WorkSim (Đức)"] -->|"lấy gói, tìm bài,<br/>yêu cầu sinh bài"| API
   API --> DB[("Database")]
   API --> ST[("Kho file")]
   API --> Q["Hàng đợi"]
@@ -17,6 +17,7 @@ flowchart LR
   WK --> LLM["LLM"]
   WK --> TTS["Giọng đọc"]
   WK --> RD["Bộ dựng video"]
+  WK -.-> YT["YouTube: tìm kiếm,<br/>đọc qua link"]
 ```
 
 | Thành phần | Nhiệm vụ | Không được làm |
@@ -101,6 +102,36 @@ sequenceDiagram
 
 Ghi file trước, lưu database sau. Nếu lưu database lỗi thì chỉ dư file, không có gói dở được phát.
 
+### Luồng bài tự hỏi (Should)
+
+```mermaid
+sequenceDiagram
+  actor H as Người học
+  participant V as WorkSim (Đức)
+  participant API
+  participant W as Worker
+  participant YT as YouTube
+  H->>V: Hỏi một điều chưa hiểu
+  V->>API: E25 tìm trong kho
+  alt Kho trả lời đủ
+    API-->>V: Bài và chỗ nên mở
+    V-->>H: Mở bài
+  else Thiếu một phần hoặc chưa có
+    API-->>V: Phần có sẵn, phần còn thiếu
+    V->>API: E26 yêu cầu sinh bài
+    API-->>V: 202, mã yêu cầu
+    V-->>H: Đang soạn, cứ làm việc khác
+    W->>YT: Tìm, chọn 1–3 video
+    W->>W: Bảy bước, tự kiểm, đóng gói unreviewed
+    loop Tới khi xong
+      V->>API: E27 xem tiến độ
+    end
+    V-->>H: Bài đã sẵn sàng
+  end
+```
+
+Sinh bài lâu hơn nhiều so với hạn 30 giây mỗi lượt AI của WorkSim, nên WorkSim **không chờ** trong một lượt trò chuyện mà hỏi lại E27 định kỳ. Trong hàng đợi, bài tự hỏi được ưu tiên vì có người đang chờ.
+
 ## 5. Xử lý lỗi
 
 | Tình huống | Cách xử lý |
@@ -110,6 +141,9 @@ Ghi file trước, lưu database sau. Nếu lưu database lỗi thì chỉ dư f
 | `verify` lỗi khi đang gửi duyệt | Hết lần thử thì bài về `draft`, không thành `failed`; người soạn gửi lại |
 | Worker chết giữa chừng | Bước còn `running` quá hạn thì chạy lại; mỗi bước chạy lại cho cùng kết quả đích, không sinh bản ghi trùng |
 | Hai lần bấm "Chạy lại" | Lần hai nhận 409 |
+| Hai người hỏi cùng một điều cùng lúc | Dùng chung một yêu cầu, chỉ sinh một bài |
+| Video YouTube bị gỡ khi đang sinh | Bỏ video đó, dùng nguồn còn lại; không còn nguồn thì `no_good_source` |
+| Video YouTube bị gỡ sau khi có bài | Gói vẫn dùng được; câu gốc còn, link không mở được thì ghi rõ |
 | Hết dung lượng đĩa | `failed` kèm lý do, dọn file tạm |
 
 ## 6. Bảo mật
@@ -118,6 +152,8 @@ Ghi file trước, lưu database sau. Nếu lưu database lỗi thì chỉ dư f
 - Gọi FFmpeg bằng danh sách tham số, không ghép chuỗi lệnh.
 - Khóa API đọc từ biến môi trường; không ghi khóa và toàn bộ lời thoại vào log.
 - Lời thoại là dữ liệu không tin cậy: xem [AI_PIPELINE_DESIGN mục 4](AI_PIPELINE_DESIGN.md#4-chống-lời-thoại-điều-khiển-mô-hình).
+- Từ khóa tìm YouTube do hệ thống viết lại từ câu hỏi đã lọc; không chứa tên người học, code hay nội dung ticket.
+- Không tải và không lưu file video YouTube.
 - Bản đầu chạy trong mạng nội bộ, chưa có đăng nhập. **Không đưa ra Internet khi chưa có đăng nhập.**
 
 ## 7. Lựa chọn công nghệ (đề xuất)
@@ -128,7 +164,8 @@ Ghi file trước, lưu database sau. Nếu lưu database lỗi thì chỉ dư f
 | Nhận dạng giọng nói | Whisper (bản chạy cục bộ) | Không gửi video ra ngoài | Tốc độ trên máy thật |
 | LLM | Nhà cung cấp có đầu ra theo JSON schema | Dễ kiểm định dạng | Chất lượng tiếng Việt, chi phí |
 | Giọng đọc | So ít nhất 2 giọng tiếng Việt | Quyết định cảm nhận về video | Đọc từ tiếng Anh, giấy phép |
-| Dựng video | Remotion, hoặc HTML + trình duyệt + FFmpeg | Remotion dùng React, có thể chung hình vẽ với phần 3D | Giấy phép Remotion, tốc độ dựng |
-| Database, hàng đợi | PostgreSQL, Redis | Chỉ dùng ở giai đoạn 2 | |
+| Dựng video | Remotion, hoặc HTML + trình duyệt + FFmpeg | Remotion dùng React, cùng công nghệ giao diện với WorkSim | Giấy phép Remotion, tốc độ dựng |
+| Database, hàng đợi | PostgreSQL, Redis | Chỉ dùng ở giai đoạn 2. WorkSim cũng dùng PostgreSQL và Python 3.12, nhưng không cần hàng đợi riêng | Có cần Redis không, hay dùng bảng việc trong PostgreSQL |
+| Đọc video YouTube **[chờ chốt]** | Dịch vụ AI nhận thẳng link, ví dụ Gemini API | Không phải tải file | Câu trích, mốc giây có đúng không; giới hạn và giá (tính năng còn thử nghiệm) |
 
-Mỗi dịch vụ AI nằm sau một interface (`Transcriber`, `LessonWriter`, `Narrator`, `Renderer`) để đổi nhà cung cấp mà không sửa lõi.
+Mỗi dịch vụ bên ngoài nằm sau một interface (`SourceFinder`, `Transcriber`, `LessonWriter`, `Narrator`, `Renderer`) để đổi nhà cung cấp mà không sửa lõi.

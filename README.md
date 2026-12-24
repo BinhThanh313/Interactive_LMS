@@ -1,37 +1,46 @@
 # Xưởng tạo bài học (Lesson Studio)
 
-Từ một video dài, tạo ra **gói bài học tiếng Việt**: video mới 3–5 phút, tài liệu một trang, câu hỏi có đáp án. Mọi nội dung truy được về video gốc. Ứng dụng công ty ảo của bạn cùng nhóm lấy gói này để dạy người học.
+Từ 1–3 video dài, tạo ra **gói bài học tiếng Việt**: video mới 3–5 phút, tài liệu một trang, câu hỏi có đáp án. Mọi nội dung truy được về video gốc. WorkSim, ứng dụng công ty ảo của bạn cùng nhóm, lấy gói này để dạy người học.
 
 > **Trạng thái: bản nháp 0.2, chưa có code.** Đây là phần của tôi trong dự án nhóm mới.
 > **[chờ chốt]** nghĩa là đề xuất chưa được mentor hoặc bạn cùng nhóm xác nhận. `TBD` chỉ được thay bằng số đo thật.
 
 ## Bức tranh chung
 
-Sản phẩm của cả nhóm là một **công ty ảo 3D để đào tạo nhân viên mới và thực tập sinh**. Người học vào từng phòng ban, gặp agent đóng vai PO, PM, Senior..., học bài rồi làm thử việc thật, thay vì chỉ chat qua lại. Repo này chỉ là **một phần**: xưởng làm ra bài học cho công ty ảo dùng.
+Sản phẩm của cả nhóm là một **công ty ảo để đào tạo nhân viên mới và thực tập sinh**, hiện mô phỏng **một phòng IT**. Người học làm việc với các vai AI (PM, BA, Tech Lead, Mentor...) theo hai chế độ: học tập và làm việc. Repo này có tài liệu của hai phần:
+
+| Phần | Thư mục | Lo việc gì |
+|---|---|---|
+| **Xưởng tạo bài học** | `docs/` | Làm ra bài học: video, tài liệu, câu hỏi |
+| **WorkSim** (bạn cùng nhóm) | [`WorkSim_docs/`](WorkSim_docs/README.md) | Công ty ảo NovaTech: vai AI, task, tình huống, đánh giá |
+
+Phần còn lại của trang này nói về xưởng. Hai bộ tài liệu đều dùng mã FR, BR, UC, NFR nhưng **khác nghĩa**.
 
 ```mermaid
 flowchart LR
-  subgraph X["Xưởng tạo bài học (repo này)"]
-    V["Video dài"] --> L["Video mới, tài liệu,<br/>câu hỏi, đáp án"] --> D["Người duyệt"]
+  G["Người soạn<br/>chọn 1–3 video"] -->|"bài được giao"| X["Xưởng sinh bài:<br/>video, tài liệu, câu hỏi"]
+  Q["Người học hỏi Đức,<br/>kho chưa có bài"] -->|"bài tự hỏi: tự tìm<br/>YouTube"| X
+  X -->|"bài được giao"| D["Người duyệt"] --> K[("Kho bài học")]
+  X -->|"bài tự hỏi, máy tự kiểm,<br/>nhãn chưa duyệt"| K
+  subgraph C["WorkSim (bạn cùng nhóm)"]
+    P["Học tập: Practice<br/>học bài, luyện tập với Đức"] <--> L["Làm việc: Simulation<br/>task, tình huống, đánh giá"]
   end
-  D -->|"gói lesson.json"| P
-  subgraph C["Công ty ảo 3D (bạn cùng nhóm)"]
-    P["Vào phòng ban,<br/>nhận việc từ agent"] --> H["Học bài,<br/>trả lời câu hỏi"] --> T["Xử lý<br/>tình huống"] --> N["Nhận xét,<br/>xem lại chỗ sai"]
-  end
+  K --> P
 ```
 
-| Người học làm gì | Công ty ảo lo | Xưởng cung cấp |
+| | Bài được giao | Bài tự hỏi |
 |---|---|---|
-| Vào phòng ban, nhận việc | Phòng 3D, agent | Phòng ban, vai trò, mục tiêu bài học |
-| Học bài, trả lời câu hỏi | Phát video, dừng để hỏi, chấm **[chờ chốt]** | Video mới, tài liệu, câu hỏi, đáp án |
-| Xử lý tình huống **[chờ chốt]** | Agent diễn tình huống | Chưa chốt ai soạn, ai chấm (Q3) |
-| Xem lại chỗ sai | Agent nhận xét, mở lại video | Mốc giây cần xem lại, câu gốc trong nguồn |
+| Khi nào | Đức giao theo kỹ năng cần cho task | Người học chủ động hỏi |
+| Nguồn | Video người soạn chọn | Kho trước, chưa có mới tìm YouTube |
+| Duyệt | Trước khi dùng | Sau; trong lúc đó gắn nhãn "AI tạo, chưa duyệt" |
 
-Phòng IT làm trước, các phòng khác dùng lại cùng cách làm với nội dung khác. Hai phần chỉ gặp nhau ở gói bài học nên làm song song được. Câu hỏi còn mở nằm ở [PLANNING mục 4](docs/planning/PLANNING.md#4-câu-hỏi-chờ-chốt).
+Kết quả trong Practice chỉ để luyện tập. Đạt hay trượt do task trong Simulation quyết định. Hai phần gặp nhau ở gói bài học và vài API, nên làm song song được. Câu hỏi còn mở nằm ở [PLANNING mục 4](docs/planning/PLANNING.md#4-câu-hỏi-chờ-chốt).
 
 ## Mind map
 
 Toàn cảnh phần xưởng tạo bài học, 8 nhánh. File gốc để sửa: [xuong-tao-bai-hoc.xmind](docs/mindmap/xuong-tao-bai-hoc.xmind). Sửa xong thì xuất lại ảnh PNG cùng tên.
+
+> Ảnh dưới đây **cũ hơn** file `.xmind`: chưa có luồng bài tự hỏi và phần ghép với WorkSim. Xuất lại ảnh rồi thì xóa dòng này.
 
 ![Mind map xưởng tạo bài học](docs/mindmap/xuong-tao-bai-hoc.png)
 
@@ -77,7 +86,7 @@ Chia theo đúng bốn nhánh của mind map Requirement Engineering. INVEST n�
 | [ARCHITECTURE](docs/technical/ARCHITECTURE.md) | Hệ thống gồm phần nào, chạy ra sao? | Người làm |
 | [AI_PIPELINE_DESIGN](docs/technical/AI_PIPELINE_DESIGN.md) | Mỗi bước AI nhận gì, trả gì, kiểm thế nào? | Người làm |
 
-### Ghép với công ty ảo (`docs/integration/`)
+### Ghép với WorkSim (`docs/integration/`)
 
 | Tài liệu | Trả lời câu hỏi | Ai nên đọc |
 |---|---|---|
@@ -90,7 +99,7 @@ Chia theo đúng bốn nhánh của mind map Requirement Engineering. INVEST n�
 | [PLANNING](docs/planning/PLANNING.md) | Làm gì trước, rủi ro gì, còn gì chưa chốt? | Mentor, cả nhóm |
 | [TEST_PLAN](docs/planning/TEST_PLAN.md) | Kiểm đúng và kiểm có ích thế nào? | Người làm |
 
-Hợp đồng máy đọc được: [lesson.schema.json](docs/integration/contracts/lesson.schema.json) và [lesson.example.json](docs/integration/contracts/lesson.example.json).
+Hợp đồng máy đọc được: [lesson.schema.json](docs/integration/contracts/lesson.schema.json), ví dụ [bài được giao](docs/integration/contracts/lesson.example.json) và [bài tự hỏi](docs/integration/contracts/lesson.on-demand.example.json).
 
 **Đọc nhanh:** mentor đọc REQUIREMENTS rồi PLANNING. Bạn cùng nhóm đọc INTEGRATION_GUIDE.
 
@@ -98,15 +107,21 @@ Hợp đồng máy đọc được: [lesson.schema.json](docs/integration/contra
 
 | Phần của tôi | Không thuộc phần của tôi |
 |---|---|
-| Nhận video, hiểu nội dung, thiết kế bài | Phòng ban và nhân vật 3D |
-| Sinh video mới, tài liệu, câu hỏi, đáp án | Agent đóng vai, giao việc, trò chuyện |
-| Kiểm nguồn, duyệt, đóng gói | Phát bài, chấm bài, lưu điểm và tiến độ **[chờ chốt]** |
+| Nhận video, hiểu nội dung, thiết kế bài | Công ty ảo, vai AI, giao diện của người học |
+| Sinh video mới, tài liệu, câu hỏi, đáp án | Trò chuyện, giao bài, giao task, tình huống |
+| Kho bài học: tìm bài, tự tìm nguồn khi chưa có | Quyết định lúc nào giao bài nào |
+| Kiểm nguồn, duyệt, đóng gói | Phát bài, chấm câu hỏi, lưu tiến độ, đánh giá kỳ thực tập |
 
 ## Từ dùng chung
 
 | Từ | Nghĩa |
 |---|---|
-| Người học | Nhân viên mới hoặc thực tập sinh, học trong công ty ảo, không vào xưởng |
+| Người học | Nhân viên mới hoặc thực tập sinh, học trong WorkSim, không vào xưởng |
+| WorkSim, công ty ảo | Phần của bạn cùng nhóm, nơi người học học và làm việc |
+| Đức | Vai AI trong WorkSim; ở Practice là Mentor, người giao bài và nhận câu hỏi |
+| Bài được giao | Bài soạn và duyệt trước, Đức giao cho người học |
+| Bài tự hỏi | Bài sinh ra từ câu hỏi của người học khi kho chưa có |
+| Kho | Các bài học đã có gói, cả đã duyệt lẫn chưa duyệt |
 | Video gốc | Video dài đưa vào |
 | Video mới | Video 3–5 phút do xưởng dựng, không cắt từ video gốc |
 | Ý chính | Một điều video gốc có nói, kèm câu gốc và mốc giây |
