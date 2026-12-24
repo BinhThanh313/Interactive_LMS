@@ -2,7 +2,7 @@
 
 [← README của cả dự án](../README.md)
 
-Công cụ của **người quản lý đào tạo**: đưa vào nhiều video dài, nhận ra **một khóa học tiếng Việt** gồm nhiều bài. Mỗi bài có video ngắn 3–5 phút, tài liệu một trang, câu hỏi có đáp án. Mọi nội dung truy được về video gốc và **đã có người duyệt** trước khi tới người học.
+Công cụ của **người quản lý đào tạo**: đưa vào nhiều video dài, nhận ra **một khóa học tiếng Việt** gồm nhiều bài. Mỗi bài có video ngắn 3–5 phút, tài liệu một trang, câu hỏi có đáp án; cuối khóa có bài kiểm tra đầu ra. Mọi nội dung truy được về video gốc và **đã có người duyệt** trước khi tới người học.
 
 > **Trạng thái: bản 0.4. Chưa có code.** Đây là phần của tôi trong dự án nhóm.
 > Bản 0.4 đổi đơn vị từ bài lẻ sang khóa học và **đánh số lại** các mã FR, BR, UC, US, E, TC, M. Mã của bản 0.3 không còn dùng.
@@ -22,7 +22,7 @@ Sản phẩm của cả nhóm là một **công ty ảo để đào tạo nhân 
 flowchart LR
   subgraph X["Xưởng: phía người quản lý"]
     V["Nhiều video dài"] --> P1["AI đọc, gộp ý,<br/>lập đề cương"] --> D1{{"Duyệt<br/>đề cương"}}
-    D1 --> P2["AI sinh từng bài:<br/>video, tài liệu, câu hỏi"] --> D2{{"Duyệt,<br/>phát hành"}}
+    D1 --> P2["AI sinh từng bài và<br/>bài kiểm tra cuối khóa"] --> D2{{"Duyệt,<br/>phát hành"}}
     D2 --> K[("Kho khóa học")]
     T["Ticket"] --> V
   end
@@ -77,15 +77,15 @@ File gốc để sửa: [xuong-tao-bai-hoc.xmind](mindmap/xuong-tao-bai-hoc.xmin
 | Kế hoạch | [PLANNING](planning/PLANNING.md) | Làm gì trước, rủi ro gì, còn gì chưa chốt? |
 | | [TEST_PLAN](planning/TEST_PLAN.md) | Kiểm đúng và kiểm có ích thế nào? |
 
-Hợp đồng máy đọc được: [course.schema.json](integration/contracts/course.schema.json), [lesson.schema.json](integration/contracts/lesson.schema.json), và [gói mẫu](integration/contracts/example/course.json).
+Hợp đồng máy đọc được: [course.schema.json](integration/contracts/course.schema.json), [lesson.schema.json](integration/contracts/lesson.schema.json), [exam.schema.json](integration/contracts/exam.schema.json), và [gói mẫu](integration/contracts/example/course.json).
 
 ## Phạm vi
 
 | Phần của xưởng | Không thuộc xưởng |
 |---|---|
 | Nhận nhiều video, hiểu nội dung, lập đề cương | Phòng IT ảo, các agent, giao diện của người học |
-| Sinh video ngắn, tài liệu, câu hỏi, đáp án | Trò chuyện, giao việc, giao khóa |
-| Duyệt, phát hành, giữ kho | Lưu tiến độ, chấm câu hỏi, đánh giá |
+| Sinh video ngắn, tài liệu, câu hỏi, bài kiểm tra cuối khóa kèm đáp án và ngưỡng đạt | Trò chuyện, giao việc, giao khóa |
+| Duyệt, phát hành, giữ kho | Lưu tiến độ, chấm câu hỏi và bài kiểm tra, đánh giá kỳ thực tập |
 | Tìm trong kho, nhận và xử lý ticket | Viết câu trả lời cho người học, hiện thông báo |
 
 ## Từ dùng chung
@@ -99,11 +99,12 @@ Hợp đồng máy đọc được: [course.schema.json](integration/contracts/c
 | Ý chính | Một điều video gốc có nói, kèm câu gốc và mốc giây |
 | Ý của khóa | Ý chính sau khi gộp các video; có thể có nhiều nguồn |
 | Đề cương | Danh sách bài theo thứ tự, mục tiêu và ý của từng bài. Duyệt xong mới sinh bài |
-| Khóa học | Nhiều bài theo thứ tự, có số phiên bản |
+| Khóa học | Nhiều bài theo thứ tự và một bài kiểm tra cuối khóa, có số phiên bản |
+| Bài kiểm tra cuối khóa | Bài kiểm tra đầu ra: ngân hàng câu hỏi tình huống phủ mọi mục tiêu, có ngưỡng đạt |
 | Bài | Một video ngắn, một tài liệu, các câu hỏi |
 | Cảnh | Một đoạn của video ngắn: lời giảng và mẫu cảnh |
 | Kho | Các khóa **đã phát hành** |
-| Gói | `course.json` và thư mục từng bài |
+| Gói | `course.json`, `kiem-tra.json` và thư mục từng bài |
 | Ticket | Yêu cầu bổ sung **kiến thức** do người học gửi. Không phải ticket công việc trong WorkSim |
 
 ## Khi thay đổi

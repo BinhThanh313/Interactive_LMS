@@ -46,7 +46,7 @@ flowchart TD
 | Phần | Lo việc gì | Tài liệu |
 |---|---|---|
 | **WorkSim** | Giao diện của người học, 7 vai AI, task, tình huống, đánh giá | [WorkSim_docs](WorkSim_docs/README.md) |
-| **Xưởng tạo khóa học** | Công cụ của người quản lý: từ nhiều video dài ra một khóa gồm nhiều bài, mỗi bài có video ngắn tiếng Việt, tài liệu, câu hỏi; giữ kho, xử lý ticket | [docs](docs/README.md) |
+| **Xưởng tạo khóa học** | Công cụ của người quản lý: từ nhiều video dài ra một khóa gồm nhiều bài, mỗi bài có video ngắn tiếng Việt, tài liệu, câu hỏi, cuối khóa có bài kiểm tra; giữ kho, xử lý ticket | [docs](docs/README.md) |
 
 Hai phần chỉ gặp nhau ở gói khóa học (`course.json`) và vài API, nên làm song song được. Cách ghép: [INTEGRATION_GUIDE](docs/integration/INTEGRATION_GUIDE.md).
 

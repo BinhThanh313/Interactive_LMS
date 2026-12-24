@@ -66,6 +66,7 @@ Nguyên tắc: mỗi màn hình có **một** nút chính; lỗi hiện cạnh c
 | `assess` | Soạn câu hỏi, tài liệu | Từng bài |
 | `verify` | Đối chiếu với nguồn | Từng bài |
 | `render` | Dựng video | Từng bài |
+| `final_exam` | Soạn bài kiểm tra cuối khóa | Cả khóa |
 | `course_check` | Kiểm cả khóa | Cả khóa |
 
 - Đang đọc video thì mỗi dòng là một video; đang sinh bài thì mỗi dòng là một bài.
@@ -130,6 +131,7 @@ Nguyên tắc: mỗi màn hình có **một** nút chính; lỗi hiện cạnh c
 | Phần | Nội dung |
 |---|---|
 | Danh sách bài | Thứ tự, tên, trạng thái, số mục cần xem, thời lượng |
+| Bài kiểm tra cuối khóa | Số câu, ngưỡng đạt, trạng thái, nút mở M10 |
 | Kiểm cả khóa | Từng cảnh báo: trùng, sót ý, sai thứ tự. Mỗi dòng có "Tới chỗ sửa" và "Chấp nhận" |
 | Trả lời ticket | Câu hỏi, số người chờ, câu trả lời ngắn (sửa được), bài và đoạn sẽ mở, nút "Xác nhận đúng" |
 | Nút chính | "Phát hành"; khi chưa được thì ghi còn thiếu gì |
@@ -171,12 +173,31 @@ Hộp xác nhận phát hành: "Phiên bản 2 có 1 bài mới. 3 người đan
 - Đọc **đúng gói** `course.json`, không đọc database, nên lỗi của gói lộ ra ngay. Khóa chưa phát hành thì đọc gói thử (E20), có nhãn "Bản xem thử, chưa phát hành".
 - Tới `ask_at_s` thì dừng và hỏi; trả lời xong mới chạy tiếp. Hết video thì hỏi các câu còn lại.
 - Trả lời sai: hiện giải thích và nút "Xem lại" từ `review_at_s`. Đáp án chỉ được gửi xuống sau khi trả lời.
+- Hết các bài thì mở bài kiểm tra cuối khóa. Làm hết rồi mới nộp. Không đạt: điểm và nút tới từng bài cần học lại, không hiện đáp án. Đạt: điểm, đáp án, giải thích.
 - Bài không có video hoặc lỗi tải: nói rõ, vẫn mở được tài liệu và câu hỏi.
 - **Đây cũng là trang demo** khi chưa ghép với WorkSim. Không lưu tiến độ, không có agent.
 
 ## M9. Thuật ngữ (Should)
 
 Bảng: từ gốc, cách viết trong bài, cách đọc, ghi chú. Ghi rõ: "Chỉ áp dụng cho bài sinh từ bây giờ."
+
+## M10. Bài kiểm tra cuối khóa
+
+```
+┌ Bài kiểm tra cuối khóa   Chờ duyệt        [Duyệt] ┐
+│ Ngưỡng đạt [ 80 ] %     Mỗi lượt 6 câu / 12 câu   │
+├ Bài 1 · Thử đúng ngay tại ngưỡng ─────────────────┤
+│ Mục tiêu: Viết ba ca thử quanh một ngưỡng   2 câu │
+│   Câu 3. File tải lên tối đa 20 MB...   [Sửa]     │
+│   Câu 4. ! Gần giống câu 2 của bài 1    [Sinh lại]│
+│                                   [+ Thêm câu]    │
+└───────────────────────────────────────────────────┘
+```
+
+- Nhóm câu theo bài và mục tiêu, để thấy ngay mục tiêu nào thiếu câu. Dưới 2 câu thì báo và khóa nút Duyệt.
+- Mỗi câu: đề, lựa chọn, đáp án, giải thích, nguồn (mở video gốc đúng giây như M5), đoạn cần học lại.
+- Mục cần xem lên đầu: thiếu nguồn, không khớp, ví dụ bị cấm, lặp câu trong bài.
+- Sửa bài sau khi duyệt đề: "3 câu của bài 2 cần kiểm lại vì bài đã đổi."
 
 ## Kiểm khả dụng
 

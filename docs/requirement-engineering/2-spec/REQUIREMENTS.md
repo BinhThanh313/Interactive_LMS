@@ -17,7 +17,7 @@ Các vấn đề trên là **giả định**: nhóm không phỏng vấn đượ
 | Có ai | Người quản lý | Người học là **người thật duy nhất**, đồng nghiệp đều là agent |
 | Làm gì | Tạo, duyệt, phát hành khóa học; xử lý ticket | Học khóa, nhận việc từ agent, hỏi agent |
 
-**Đầu vào:** nhiều video dài. **Đầu ra:** một khóa học gồm nhiều bài; mỗi bài có video ngắn 3–5 phút, tài liệu, câu hỏi và đáp án.
+**Đầu vào:** nhiều video dài. **Đầu ra:** một khóa học gồm nhiều bài; mỗi bài có video ngắn 3–5 phút, tài liệu, câu hỏi và đáp án; cuối khóa có **bài kiểm tra đầu ra**.
 
 ### Khi người học chủ động hỏi
 
@@ -36,7 +36,7 @@ Hệ thống **không** tự sinh bài khi người học hỏi, vì như vậy 
 
 **Phạm vi hiện tại:** một phòng IT, vai Backend. Dữ liệu có sẵn cột phòng ban và vai trò để mở rộng.
 
-**Không làm:** cắt ghép hình của video gốc; dịch nguyên văn cả video; giao khóa cho từng người; lưu tiến độ; chấm đạt hay trượt; soạn task công việc.
+**Không làm:** cắt ghép hình của video gốc; dịch nguyên văn cả video; giao khóa cho từng người; lưu tiến độ; chấm bài và lưu kết quả (xưởng chỉ cung cấp đề, đáp án, ngưỡng đạt); soạn task công việc.
 
 ## 2. Yêu cầu chức năng
 
@@ -82,6 +82,7 @@ Hệ thống **không** tự sinh bài khi người học hỏi, vì như vậy 
 | FR-19 | Dựng video ngắn MP4 | Must | Hình theo mẫu cảnh, giọng đọc và phụ đề tiếng Việt |
 | FR-20 | Đặt câu hỏi giữa video | Should | Nằm ở ranh giới giữa hai cảnh |
 | FR-21 | Áp dụng bảng thuật ngữ theo phòng ban | Should | Mỗi từ: giữ nguyên hay dịch, cách đọc |
+| FR-40 | Sinh bài kiểm tra cuối khóa | Must | Kiểm **mọi mục tiêu của mọi bài**, mỗi mục tiêu ít nhất 2 câu. Hỏi bằng tình huống mới, không lặp câu hỏi trong bài. Câu nào cũng có nguồn, giải thích, và trỏ về bài cần học lại |
 
 ### F5. Kiểm và duyệt
 
@@ -91,6 +92,7 @@ Hệ thống **không** tự sinh bài khi người học hỏi, vì như vậy 
 | FR-23 | Kiểm cả khóa | Must | Bài trùng nhau, ý quan trọng bị sót, sai thứ tự, ticket chưa có bài trả lời |
 | FR-24 | Cho sửa, thêm, xóa, sinh lại một mục hoặc một bài | Must | Không đụng tới phần khác |
 | FR-25 | Duyệt từng bài rồi phát hành khóa | Must | Trả lại phải có ghi chú. Mục không khớp phải được xác nhận từng mục |
+| FR-41 | Cho sửa và duyệt bài kiểm tra, đặt ngưỡng đạt | Must | Ngưỡng mặc định 80% (đề xuất). Chưa duyệt thì không phát hành được khóa |
 | FR-26 | Báo số đo chất lượng của khóa | Should | Số mục bị đánh dấu; tỉ lệ ý quan trọng được giữ |
 
 ### F6. Phát hành
@@ -139,7 +141,7 @@ Hệ thống **không** tự sinh bài khi người học hỏi, vì như vậy 
 | BR-01 | Không có quyền sử dụng thì không xử lý. "Link công khai" chỉ dành cho video YouTube công khai: đọc qua link, không tải, không lưu file. Bài nào cũng ghi tên, tác giả và link video gốc. Phạm vi hiện tại là học tập và demo; dùng ngoài phạm vi đó phải hỏi lại (Q2) |
 | BR-02 | **Mọi nội dung người học thấy đều đã có người duyệt.** Không có ngoại lệ, kể cả câu trả lời cho ticket |
 | BR-03 | Không duyệt được đề cương khi còn ý trái nhau chưa chọn, có bài không có mục tiêu hoặc ý, hoặc ticket gắn với khóa chưa có bài nào trả lời |
-| BR-04 | Không phát hành được khi có bài chưa duyệt, còn mục thiếu nguồn, video cũ hơn kịch bản, hoặc kết quả kiểm cả khóa đã cũ |
+| BR-04 | Không phát hành được khi có bài hoặc bài kiểm tra cuối khóa chưa duyệt, còn mục thiếu nguồn, video cũ hơn kịch bản, hoặc kết quả kiểm cả khóa đã cũ |
 | BR-05 | Sửa khóa đã phát hành thì bản đang phát **không đổi** cho tới khi phát hành bản mới |
 | BR-06 | Chạy lại không được âm thầm ghi đè phần người đã sửa. Thêm bài vào khóa có sẵn thì các bài cũ giữ nguyên |
 | BR-07 | Câu gốc trích nguyên văn từ lời thoại, không diễn giải, và ghi rõ lấy từ video nào |
@@ -149,5 +151,8 @@ Hệ thống **không** tự sinh bài khi người học hỏi, vì như vậy 
 | BR-11 | Hỏi không làm đổi lộ trình: đọc câu trả lời từ khóa khác không tính là đã học, không tự đăng ký khóa đó |
 | BR-12 | Ticket chỉ xong khi bài trả lời **đã phát hành** và người quản lý xác nhận đúng đoạn. Từ chối phải có lý do. Cả hai đều phải báo cho người hỏi |
 | BR-13 | Ticket chỉ lưu mã người hỏi do WorkSim cấp, dùng để báo lại, không lưu tên hay email. Xưởng **luôn tự lọc** code, mã task, tên người khỏi câu hỏi, kể cả khi bên gửi đã lọc. Mã người hỏi xóa sau khi ticket đóng 30 ngày (đề xuất) |
+| BR-14 | Bài kiểm tra cuối khóa mở khi đã học hết các bài. Mỗi lượt rút ngẫu nhiên câu cho mỗi mục tiêu; làm lại được, lượt sau ưu tiên câu chưa gặp. Không đạt thì chỉ báo **bài cần học lại**, không hiện đáp án; đạt rồi mới hiện đáp án và giải thích. Trong lúc làm, agent không trả lời kiến thức của khóa |
+| BR-15 | Câu hỏi của bài kiểm tra không bao giờ xuất hiện trong kết quả tìm kho, và không gửi đáp án xuống trình duyệt trước khi nộp |
+| BR-16 | Đạt bài kiểm tra nghĩa là **đã nắm kiến thức của khóa**, không phải đạt kỳ thực tập; việc đó do task công việc trong WorkSim quyết định. Khóa ra phiên bản mới thì người đã đạt vẫn giữ kết quả (đề xuất) |
 
 `WorkSim_docs/` cũng dùng các mã FR, BR, UC, NFR nhưng **khác nghĩa**. Khi nhắc tới bên đó phải ghi rõ "của WorkSim".

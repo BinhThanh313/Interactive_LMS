@@ -25,6 +25,8 @@ Nhìn một dòng là biết chức năng nằm ở đâu và đã làm tới đ
 | FR-19 Video ngắn | Must | US-07a, US-07b | UC4 | M5 | E19, E20 | scenes, lessons | TC-26, 27, 28 | 3 |
 | FR-20 Câu hỏi giữa video | Should | US-23 | UC4 | M5, M8 | E16 | questions | TC-34, 48 | 8 |
 | FR-21 Thuật ngữ | Should | US-21 | UC10 | M9 | E36 | glossary_terms | TC-49 | 8 |
+| FR-40 Bài kiểm tra cuối khóa | Must | US-27 | UC4, UC11 | M10 | E37, E40 | exams, exam_questions | TC-54, 55 | 4 |
+| FR-41 Duyệt bài kiểm tra | Must | US-27 | UC4, UC5 | M10 | E38, E39 | exams, reviews | TC-56 | 4 (dòng lệnh), 6 |
 | FR-22 Kiểm từng mục | Must | US-09 | UC5 | M5 | E14, E19 | scenes, questions, document_sections | TC-29, 30 | 3 |
 | FR-23 Kiểm cả khóa | Must | US-10 | UC5 | M6 | E09, E13 | courses | TC-31 | 4 |
 | FR-24 Sửa, sinh lại | Must | US-08 | UC4 | M5 | E15–E19 | scenes, questions | TC-12, 24, 32 | 3 (dòng lệnh), 6 |

@@ -31,6 +31,7 @@
 | US-10 | Là người quản lý, tôi thấy khóa có bài trùng, sót ý hay sai thứ tự không, để khóa liền mạch | M | Must | FR-23 |
 | US-11 | Là phòng IT ảo, tôi lấy khóa đã phát hành theo định dạng cố định, để phát cho người học | M | Must | FR-25, 27, 28 |
 | US-12 | Là người quản lý, tôi xem thử khóa như người học, để bắt lỗi trước khi phát hành và để demo | M | Must | FR-29 |
+| US-27 | Là người quản lý, tôi nhận bài kiểm tra cuối khóa phủ mọi mục tiêu rồi sửa và duyệt, để biết người học nắm được kiến thức cả khóa | M | Must | FR-40, 41 |
 | US-13 | Là người học, tôi hỏi agent và được trả lời từ kho, dù kiến thức nằm ngoài khóa đang học, để không bị kẹt | M | Should | FR-32 |
 | US-14 | Là người học, tôi được gợi ý thay vì đáp án khi hỏi trúng câu đang làm, để tự làm được | S | Should | FR-33 |
 | US-15 | Là người học, tôi gửi ticket khi kho chưa có, để điều tôi cần được bổ sung | M | Should | FR-34, 35 |
@@ -58,6 +59,7 @@
 | US-08 | ✗ | ✓ | ✓ | I: cần US-05, US-06 |
 | US-09 | ✓ | ✓ | ? | S: nếu quá vài ngày, tách "đối chiếu" và "duyệt" |
 | US-10 | ✓ | ? | ✓ | E: chưa rõ máy bắt được bài trùng và sai thứ tự tốt tới đâu |
+| US-27 | ✓ | ? | ✓ | E: chưa rõ AI viết tình huống mới, không lặp câu trong bài, tốt tới đâu |
 | US-14 | ✗ | ✓ | ✓ | I: cần US-13 |
 | US-16 | ✗ | ✓ | ✓ | I: cần US-15, và luồng tạo khóa |
 | US-17 | ✗ | ✓ | ✓ | I: cần US-16, và WorkSim hiện thông báo |
@@ -146,6 +148,13 @@
 1. **Cho** một gói hợp lệ, **khi** xem thử, **thì** học được trọn khóa: chuyển bài, phát video, phụ đề, trả lời câu hỏi, xem giải thích, xem lại đúng cảnh, mở tài liệu và nguồn.
 2. **Cho** câu hỏi giữa video, **thì** video dừng đúng lúc và chỉ tiếp tục sau khi trả lời.
 3. **Cho** chưa trả lời, **thì** đáp án không nằm trong dữ liệu gửi xuống trình duyệt.
+
+### US-27
+1. **Cho** khóa 5 bài, mỗi bài 2 mục tiêu, **khi** sinh xong, **thì** có ít nhất 20 câu, mục tiêu nào cũng có ít nhất 2 câu, và mỗi lượt làm có 10 câu.
+2. **Cho** mỗi câu, **thì** là tình huống mới so với câu hỏi trong bài, có một đáp án, giải thích, nguồn, và bài cần học lại.
+3. **Cho** bài kiểm tra chưa duyệt, **khi** phát hành, **thì** bị chặn.
+4. **Cho** đổi mục tiêu của một bài, **thì** chỉ các câu kiểm bài đó phải kiểm lại, và bài kiểm tra phải duyệt lại.
+5. **Cho** người học không đạt, **thì** thấy bài cần học lại nhưng không thấy đáp án; lượt sau gặp câu khác khi còn câu chưa gặp.
 
 ## 5. Tiêu chí chấp nhận: Should (rút gọn)
 

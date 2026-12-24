@@ -8,7 +8,7 @@ Hai câu hỏi khác nhau: **hệ thống chạy đúng không** (mục 2, 3) v�
 |---|---|---|
 | Unit | Gộp ý, kiểm đề cương, kiểm nguồn, tính mốc, đóng gói | Không |
 | Hợp đồng | Gói theo schema và tham chiếu chéo, API theo tài liệu | Không |
-| Tích hợp | Chạy trọn 9 bước với 3 video, câu trả lời lưu sẵn | Không |
+| Tích hợp | Chạy trọn 10 bước với 3 video, câu trả lời lưu sẵn | Không |
 | Thử thật | Vài video ngắn qua dịch vụ thật, chạy bằng tay | Có |
 | Đánh giá nội dung | Mục 4 | Có |
 
@@ -56,6 +56,14 @@ Hai câu hỏi khác nhau: **hệ thống chạy đúng không** (mục 2, 3) v�
 | TC-26 | US-07a | Mỗi mẫu cảnh với chữ dài tối đa có đủ dấu: không tràn (so ảnh chụp) |
 | TC-27 | US-07a, US-07b | Video mở được, đúng số cảnh; độ dài cảnh ≥ độ dài âm thanh của cảnh |
 | TC-28 | US-07b | Từ có cách đọc riêng: âm thanh dùng cách đọc, phụ đề dùng chính tả |
+
+### Bài kiểm tra cuối khóa
+
+| ID | Story | Kiểm |
+|---|---|---|
+| TC-54 | US-27 | Mục tiêu nào của bài nào cũng có ≥ 2 câu; câu lặp ý câu hỏi trong bài: `duplicate`; đáp án không dồn một chỗ; một bài lỗi thì chạy lại chỉ sinh phần thiếu |
+| TC-55 | US-27 | Một lượt có đúng số câu, đủ mọi mục tiêu; lượt hai không lặp câu khi còn câu chưa gặp. Không đạt: dữ liệu trả về không có đáp án, bài cần học lại đúng với câu sai. Đúng bằng ngưỡng là đạt. Hỏi agent lúc đang làm: `exam_locked`; tìm kho không bao giờ ra câu của đề |
+| TC-56 | US-27 | Phát hành khi đề chưa duyệt: `exam_not_approved`. Duyệt khi có mục tiêu dưới 2 câu: `exam_incomplete`. Sửa mục tiêu bài 2: chỉ câu của bài 2 về `unchecked`, đề phải duyệt lại |
 
 ### Kiểm, duyệt, phát hành
 
@@ -113,6 +121,7 @@ Hai câu hỏi khác nhau: **hệ thống chạy đúng không** (mục 2, 3) v�
 | Nội dung sai hoặc bịa, trước khi duyệt | Số câu người chấm đánh dấu sai / tổng số câu | ≤ 5% |
 | Bỏ sót của `verify` | Số câu sai mà `verify` ghi `ok` / số câu sai | ≤ 20% |
 | Câu hỏi dùng được | Số câu người duyệt giữ nguyên / tổng số câu | ≥ 70% |
+| Câu kiểm tra cuối khóa dùng được | Số câu người duyệt giữ nguyên / tổng số câu của đề | ≥ 70% |
 | Gộp ý đúng | Số nhóm người chấm đồng ý / tổng số nhóm | ≥ 90% |
 | Đề cương dùng được | Số bài giữ lại sau khi duyệt, kể cả đổi tên / số bài đề xuất | ≥ 70% |
 | Công sức người | Phút sửa và duyệt mỗi bài | ≤ 20 phút |
@@ -128,7 +137,7 @@ Các ngưỡng đặt trước khi đo để không tự hạ chuẩn khi thấy
 
 Không đạt thì thử dịch vụ hoặc cách hỏi khác. Vẫn không đạt thì báo mentor, và trong lúc đó làm tiếp bằng video có file được phép dùng.
 
-**Quy trình 9 bước có đáng không:** so với cách một prompt, cùng video, cùng mô hình. Người chấm không biết bản nào của cách nào. Báo cả trường hợp thua. Một khóa là ít, nên kết quả chỉ đủ để quyết định hướng làm.
+**Quy trình 10 bước có đáng không:** so với cách một prompt, cùng video, cùng mô hình. Người chấm không biết bản nào của cách nào. Báo cả trường hợp thua. Một khóa là ít, nên kết quả chỉ đủ để quyết định hướng làm.
 
 **Agent gợi ý nguồn có đáng không:** 10 chủ đề, so agent với cách tìm một lần rồi lấy video đứng đầu. Ghi: số chủ đề có nguồn đúng, chi phí, thời gian.
 
@@ -138,14 +147,14 @@ Không đạt thì thử dịch vụ hoặc cách hỏi khác. Vẫn không đ�
 
 3–5 nhân viên mới hoặc thực tập sinh biết Java cơ bản, chưa biết nội dung. Không mời được thì thử với sinh viên CNTT cuối khóa và **ghi rõ trong kết quả**. Không dùng tình huống trong danh sách ví dụ cấm (BR-10).
 
-1. Hỏi một tình huống cho mỗi bài trước khi học.
+1. Làm **một lượt** bài kiểm tra cuối khóa trước khi học, không cho biết điểm và đáp án.
 2. Học cả khóa trên M8.
-3. Hỏi một tình huống **khác** cho mỗi bài, cùng mục tiêu.
+3. Làm **lượt khác** của bài kiểm tra: câu khác, cùng mục tiêu.
 4. Hỏi: bài nào khó hiểu, bài nào thừa hoặc lặp, có muốn học khóa tiếp không?
 
 Ghi: làm đúng trước và sau, thời gian học, chỗ xem lại, chỗ bỏ giữa chừng.
 
-**Đi tiếp sang mốc 6 khi (đề xuất):** hơn nửa số người thử làm đúng nhiều tình huống hơn sau khi học, **và** hơn nửa muốn học khóa tiếp. Không đạt thì dừng và xem lại vấn đề. Với 3–5 người, kết quả chỉ là dấu hiệu, chưa phải bằng chứng chung.
+**Đi tiếp sang mốc 6 khi (đề xuất):** hơn nửa số người thử đạt điểm cao hơn trước khi học và qua ngưỡng, **và** hơn nửa muốn học khóa tiếp. Không đạt thì dừng và xem lại vấn đề. Với 3–5 người, kết quả chỉ là dấu hiệu, chưa phải bằng chứng chung.
 
 ## 6. Điều kiện phát hành
 

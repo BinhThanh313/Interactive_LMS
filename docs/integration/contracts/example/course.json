@@ -36,5 +36,11 @@
         "root_cause"
       ]
     }
-  ]
+  ],
+  "exam": {
+    "file": "kiem-tra.json",
+    "exam_version": 1,
+    "pass_percent": 80,
+    "draw_count": 6
+  }
 }

@@ -12,7 +12,7 @@ flowchart TD
   R --> B["Tạo khóa mới"]
   R -.-> C["Ticket"]
   R -.-> D["Thuật ngữ"]
-  A --> A1["1. Danh sách<br/>2. Tiến độ, chạy lại<br/>3. Đề cương<br/>4. Từng bài: sửa, duyệt<br/>5. Tổng quan, phát hành<br/>6. Xem thử"]
+  A --> A1["1. Danh sách<br/>2. Tiến độ, chạy lại<br/>3. Đề cương<br/>4. Từng bài: sửa, duyệt<br/>5. Kiểm tra cuối khóa<br/>6. Tổng quan, phát hành<br/>7. Xem thử"]
   B --> B1["1. Khai báo khóa<br/>2. Nhiều link hoặc file<br/>3. Agent gợi ý video"]
   C -.-> C1["1. Danh sách theo số người hỏi<br/>2. Từ chối, gộp<br/>3. Thêm bài hoặc tạo khóa"]
   D -.-> D1["Theo phòng ban"]
@@ -34,6 +34,7 @@ flowchart TD
 | Tiến độ | `/khoa-hoc/{id}/tien-do` | M3 | Tự chuyển sang M4 hoặc M6 khi xong |
 | Đề cương | `/khoa-hoc/{id}/de-cuong` | M4 | |
 | Một bài | `/khoa-hoc/{id}/bai/{lesson_id}` | M5 | Thẻ đang mở nằm trong đường dẫn: `?the=kich-ban` |
+| Bài kiểm tra cuối khóa | `/khoa-hoc/{id}/kiem-tra` | M10 | |
 | Tổng quan khóa | `/khoa-hoc/{id}` | M6 | Danh sách bài, kết quả kiểm, phát hành, phiên bản |
 | Xem thử | `/khoa-hoc/{id}/xem-thu` | M8 | Giống người học thấy; dùng để demo |
 | Ticket | `/ticket`, `/ticket/{id}` | M7 | Should. Có số ticket đang mở |
@@ -63,7 +64,7 @@ stateDiagram-v2
 | `analyzing` | Đang đọc video | Chờ | M3 |
 | `outline_review` | Chờ duyệt đề cương | Người quản lý sửa, duyệt | M4 |
 | `generating` | Đang sinh bài | Chờ; bài nào xong thì xem được trước | M3 |
-| `content_review` | Chờ duyệt nội dung | Người quản lý duyệt từng bài, phát hành | M6 |
+| `content_review` | Chờ duyệt nội dung | Người quản lý duyệt từng bài và bài kiểm tra, phát hành | M6 |
 | `published` | Đã phát hành | Không cần làm gì | M6 |
 | `failed` | Bị lỗi | Chạy lại hoặc đổi video | M3 |
 
@@ -71,7 +72,7 @@ stateDiagram-v2
 - Bản đang phát không phụ thuộc trạng thái này. Danh sách phải ghi: "Chờ duyệt nội dung, đang phát phiên bản 1".
 - **Ẩn** là một cờ riêng, không phải trạng thái.
 
-**Trạng thái từng bài:** `planned` (mới có trong đề cương) → `generating` → `ready` (chờ duyệt) → `approved`. Lỗi thì `failed`, chạy lại thì về `generating`. Sửa bài `approved` thì về `ready`.
+**Trạng thái từng bài:** `planned` (mới có trong đề cương) → `generating` → `ready` (chờ duyệt) → `approved`. Lỗi thì `failed`, chạy lại thì về `generating`. Sửa bài `approved` thì về `ready`. **Bài kiểm tra cuối khóa** dùng cùng các trạng thái này.
 
 ## 4. Vòng đời ticket
 

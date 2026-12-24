@@ -30,6 +30,11 @@ Dùng ở giai đoạn 2. Tiền tố `/v1`, dữ liệu JSON, thời gian ISO 8
 | E19 | `POST /v1/lessons/{id}/regenerations` | Sinh lại một mục, cả bài, hoặc dựng lại video | 202 |
 | E20 | `GET /v1/courses/{id}/preview/{path}` | Gói thử của bản nháp, ví dụ `course.json`, `bai-01/video.mp4` | 200, 206 |
 | E21 | `POST /v1/lessons/{id}/reviews` | Duyệt hoặc trả lại một bài | 201 |
+| **Bài kiểm tra cuối khóa** | | | |
+| E37 | `GET /v1/courses/{id}/exam` | Ngân hàng câu hỏi, ngưỡng, trạng thái | 200 |
+| E38 | `PUT /v1/courses/{id}/exam` | Lưu câu hỏi và ngưỡng đã sửa | 200 |
+| E39 | `POST /v1/courses/{id}/exam/reviews` | Duyệt hoặc trả lại | 201 |
+| E40 | `POST /v1/courses/{id}/exam/regenerations` | Sinh lại một câu, các câu của một bài, hoặc cả đề | 202 |
 | **Phát hành** | | | |
 | E22 | `POST /v1/courses/{id}/versions` | Phát hành phiên bản mới | 201 |
 | E23 | `GET /v1/courses/{id}/versions` | Danh sách phiên bản | 200 |
@@ -72,6 +77,8 @@ Dùng ở giai đoạn 2. Tiền tố `/v1`, dữ liệu JSON, thời gian ISO 8
 | 409 | `objective_without_question` | Duyệt bài khi có mục tiêu chưa có câu hỏi |
 | 409 | `video_stale` | Duyệt bài khi video cũ hơn kịch bản, hoặc chưa dựng |
 | 409 | `lessons_not_approved` | Phát hành khi có bài chưa duyệt |
+| 409 | `exam_incomplete` | Duyệt bài kiểm tra khi có mục tiêu dưới 2 câu, câu thiếu nguồn, hoặc câu bị đánh dấu chưa xác nhận |
+| 409 | `exam_not_approved` | Phát hành khi bài kiểm tra cuối khóa chưa duyệt |
 | 409 | `check_stale` | Phát hành khi nội dung đổi sau lần kiểm cả khóa |
 | 409 | `unacknowledged_warnings` | Phát hành khi còn cảnh báo của khóa chưa xác nhận |
 | 409 | `video_in_use` | Xóa video khi có khóa đang xử lý hoặc chờ duyệt |
@@ -186,7 +193,7 @@ E11 gửi **cả** đề cương:
 { "from_step": "outline", "video_id": null, "discard_edits": false }
 ```
 
-`from_step`: `transcribe`, `extract` (cần `video_id`), `merge`, `outline`, `course_check`. Đề cương đã sửa tay mà chạy lại `merge` hoặc `outline`: 409 `would_overwrite_edits`, trừ khi `discard_edits` là `true`. Bài đã có nội dung không bao giờ bị xóa bởi E13.
+`from_step`: `transcribe`, `extract` (cần `video_id`), `merge`, `outline`, `final_exam`, `course_check`. Đề cương đã sửa tay mà chạy lại `merge` hoặc `outline`: 409 `would_overwrite_edits`, trừ khi `discard_edits` là `true`. Bài đã có nội dung không bao giờ bị xóa bởi E13.
 
 ## 5. Bài
 
@@ -233,6 +240,20 @@ Cùng cấu trúc với gói thật, dựng từ bản nháp mới nhất; dùng
 
 Trả lại: `"decision": "changes_requested"`, cần `note` hoặc ít nhất một `item_notes`.
 
+### E37–E40. Bài kiểm tra cuối khóa
+
+```json
+{
+  "revision": 3, "status": "ready", "pass_percent": 80, "draw_per_objective": 1,
+  "questions": [{ "id": "…", "lesson_id": "…", "objective_id": "o2", "prompt": "…", "options": [{ "id": "a", "text": "…" }, { "id": "b", "text": "…" }], "answer_id": "b", "explanation": "…", "review_scene_id": "…", "point_ids": ["p4"], "is_edited": false, "check_status": "ok", "check_note": null }]
+}
+```
+
+- E38 gửi `revision`, `pass_percent` và cả danh sách câu, như đề cương. Câu mới thì bỏ trống `id`.
+- `check_status` có thêm `duplicate`: gần giống một câu hỏi trong bài.
+- E39 như E21. E40: `{ "question_id": null, "lesson_id": "…", "instruction": "…", "discard_edits": false }`; bỏ trống cả hai mã thì sinh lại cả đề.
+- Đổi mục tiêu hoặc ý của một bài thì các câu kiểm bài đó về `unchecked` và bài kiểm tra `approved` về `ready`.
+
 ## 6. Phát hành
 
 ### E22. Phát hành
@@ -254,7 +275,7 @@ Trả `{ "version": 2 }`. Mọi ticket gắn với khóa phải có trong `ticke
 
 - E25 nhận `department`, `role`, `skill`; trả `course_id`, `title`, `description`, `skills`, `version`, `lesson_count`, `duration_s`, `published_at`.
 - E26 nhận `version` tùy chọn, bỏ trống là mới nhất. Nội dung theo [course.schema.json](../../integration/contracts/course.schema.json).
-- `lesson.json` theo [lesson.schema.json](../../integration/contracts/lesson.schema.json) và **có đáp án**, nên chỉ backend của WorkSim được gọi.
+- `kiem-tra.json` theo [exam.schema.json](../../integration/contracts/exam.schema.json), `lesson.json` theo [lesson.schema.json](../../integration/contracts/lesson.schema.json). Cả hai **có đáp án**, nên chỉ backend của WorkSim được gọi.
 
 ## 7. Hỏi đáp và ticket
 
@@ -263,7 +284,7 @@ Trả `{ "version": 2 }`. Mọi ticket gắn với khóa phải có trong `ticke
 ```json
 {
   "question": "Vì sao database hay bị hết kết nối?", "department": "it", "role": "backend",
-  "context": { "course_id": "…", "lesson_id": "…", "open_question_id": null },
+  "context": { "course_id": "…", "lesson_id": "…", "open_question_id": null, "is_in_exam": false },
   "allowed_course_ids": null
 }
 ```
@@ -282,13 +303,13 @@ Trả `{ "version": 2 }`. Mọi ticket gắn với khóa phải có trong `ticke
 | Trường | Giá trị |
 |---|---|
 | `match` | `full`, `partial`, `none`, `out_of_scope` |
-| `mode` | `answer`, hoặc `hint_only` khi hỏi trúng câu đang mở: `passages` chỉ còn chỗ xem lại, không có `text` |
+| `mode` | `answer`, hoặc `hint_only` khi hỏi trúng câu đang mở: `passages` chỉ còn chỗ xem lại, không có `text`. `exam_locked` khi `is_in_exam` là `true` và câu hỏi thuộc kiến thức của khóa: `passages` rỗng |
 | `scope` | `current_lesson`, `earlier_lesson`, `later_lesson`, `other_course` |
 | `kind` | `scene`, hoặc `document` (khi đó `start_s`, `end_s` là `null`) |
 
 - Tối đa 3 đoạn, khóa đang học đứng trước. `context` tùy chọn.
 - `allowed_course_ids` là `null` thì tìm mọi khóa của phòng ban và vai trò đó.
-- **Không bao giờ** trả đáp án hay giải thích của câu hỏi trắc nghiệm.
+- **Không bao giờ** trả đáp án hay giải thích của câu hỏi trắc nghiệm, và không trả bất cứ gì từ bài kiểm tra cuối khóa.
 - Endpoint này chỉ tìm. Agent của WorkSim viết câu trả lời, và chỉ được dùng `passages`.
 
 ### E29. Gửi ticket

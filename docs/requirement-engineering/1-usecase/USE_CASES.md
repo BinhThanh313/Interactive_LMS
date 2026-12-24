@@ -26,6 +26,7 @@ flowchart LR
     U7(["UC7. Lấy khóa học"])
     U8(["UC8. Hỏi agent"])
     U9(["UC9. Gửi ticket, nhận trả lời"])
+    U11(["UC11. Kiểm tra cuối khóa"])
   end
   A --- U1
   A --- U2
@@ -37,6 +38,7 @@ flowchart LR
   U7 --- C["Phòng IT ảo<br/>(agent)"]
   U8 --- C
   U9 --- C
+  U11 --- C
   C --- H["Người học"]
 ```
 
@@ -106,7 +108,7 @@ flowchart LR
 |---|---|
 | Điều kiện trước | Khóa ở `content_review` hoặc `published` |
 | Kết quả | Nội dung mới được lưu |
-| Chức năng | FR-16 đến 20, 24 |
+| Chức năng | FR-16 đến 20, 24, 40, 41 |
 
 **Luồng chính**
 1. Mở một bài, chọn thẻ Kịch bản, Video, Câu hỏi hoặc Tài liệu.
@@ -117,6 +119,7 @@ flowchart LR
 - 2a. Sinh lại sẽ mất phần đã sửa tay: hỏi trước, nêu rõ mục nào.
 - 2b. Người khác vừa sửa: không ghi đè; báo tải lại.
 - 2c. Khóa đang `published`: khóa về `content_review`, bản đang phát vẫn chạy.
+- 2d. Sửa bài kiểm tra cuối khóa: mở mục riêng, sửa hoặc sinh lại từng câu, đổi ngưỡng đạt. Sửa mục tiêu hoặc ý của một bài thì các câu kiểm bài đó phải kiểm lại.
 
 ### UC5. Duyệt và phát hành
 
@@ -124,13 +127,13 @@ flowchart LR
 |---|---|
 | Điều kiện trước | Khóa ở `content_review` |
 | Kết quả | Phiên bản mới của khóa có trong kho; người gửi ticket liên quan được báo |
-| Chức năng | FR-22 đến 29, 37 |
+| Chức năng | FR-22 đến 29, 37, 41 |
 
 **Luồng chính**
 1. Mở từng bài; mục bị đánh dấu hiện trước.
 2. Chọn một mục: thấy câu tiếng Việt, câu gốc, và video gốc mở đúng giây.
 3. Xác nhận từng mục "không khớp" hoặc sửa; bấm "Duyệt bài".
-4. Khi mọi bài đã duyệt, xem kết quả kiểm cả khóa và xem thử như người học.
+4. Khi mọi bài đã duyệt: duyệt bài kiểm tra cuối khóa, xem kết quả kiểm cả khóa, và xem thử như người học.
 5. Khóa có ticket: kiểm câu trả lời ngắn và đoạn trả lời mà hệ thống đề xuất.
 6. Bấm "Phát hành"; hệ thống đóng gói và đánh số phiên bản.
 
@@ -201,6 +204,8 @@ flowchart LR
 | 3e | Kho không có, thuộc công việc của phòng | Sang UC9 |
 | 3f | Không liên quan công việc | Nói là ngoài phạm vi |
 
+Đang làm bài kiểm tra cuối khóa thì agent nói "làm xong bài kiểm tra rồi mình giải đáp" (BR-14).
+
 Hỏi không làm đổi tiến độ của khóa A (BR-11).
 
 ### UC9. Gửi ticket, nhận trả lời
@@ -223,6 +228,24 @@ Hỏi không làm đổi tiến độ của khóa A (BR-11).
 - 1a. Đã có ticket giống vậy: người học được thêm vào ticket đó, không tạo cái mới.
 - 3a. Bị từ chối: người học nhận lý do.
 - 5a. Bấm "Chưa đúng ý" kèm ghi chú: ticket mở lại cho riêng người này; những người khác không bị báo lại.
+
+### UC11. Làm bài kiểm tra cuối khóa
+
+| | |
+|---|---|
+| Tác nhân | Người học, trong phòng IT ảo |
+| Điều kiện trước | Đã học hết các bài của khóa |
+| Kết quả | Đạt khóa, hoặc biết cần học lại bài nào |
+| Chức năng | FR-27, 40 |
+
+**Luồng chính**
+1. Mở bài kiểm tra; thấy số câu, ngưỡng đạt, và biết là làm lại được.
+2. Trả lời hết các câu rồi nộp. Câu bỏ trống được nhắc trước khi nộp.
+3. Đạt: thấy điểm, đáp án, giải thích, và các bài còn yếu nếu có. Khóa được đánh dấu hoàn thành.
+
+**Luồng khác**
+- 3a. Không đạt: thấy điểm và danh sách bài cần học lại, mở thẳng tới đúng đoạn; không thấy đáp án. Làm lại thì gặp câu khác khi còn câu chưa gặp.
+- 2a. Thoát giữa chừng: câu đã trả lời được giữ, mở lại làm tiếp.
 
 ## 5. UC10. Ẩn, thuật ngữ, xóa video (Should)
 

@@ -24,6 +24,10 @@ erDiagram
   scenes }o--o{ course_points : "dựa trên"
   questions }o--o{ course_points : "dựa trên"
   document_sections }o--o{ course_points : "dựa trên"
+  courses ||--o| exams : "kết thúc bằng"
+  exams ||--o{ exam_questions : "gồm"
+  objectives ||--o{ exam_questions : "được kiểm"
+  exam_questions }o--o{ course_points : "dựa trên"
   lessons ||--o{ reviews : "được duyệt"
   courses ||--o{ course_versions : "phát hành"
   course_versions }o--|{ lesson_versions : "chứa"
@@ -161,15 +165,24 @@ Lưu **cảnh** thay vì số giây, nên dựng lại video không làm sai m�
 ### scene_points, question_points, section_points
 Khóa chính là cặp (mã mục, `course_point_id`).
 
+### exams, exam_questions
+| Bảng | Cột | Ghi chú |
+|---|---|---|
+| exams | course_id (duy nhất), pass_percent, draw_per_objective, status, revision | `status` như của `lessons`. Mặc định 80 và 1 |
+| exam_questions | exam_id, position, objective_id, prompt, options, answer_id, explanation, review_scene_id, is_edited, check_status, check_note | Như `questions`; bài được suy ra từ `objective_id`. `check_status` có thêm `duplicate` |
+| exam_question_points | exam_question_id, course_point_id | Khóa chính cả hai cột |
+
+Xưởng **không** lưu lượt làm và điểm của người học; phần đó thuộc WorkSim.
+
 ### reviews
-`course_id`, `lesson_id?` (rỗng: duyệt đề cương), `reviewer`, `decision` (`approved`, `changes_requested`), `note?`, `item_notes`, `acknowledged` (json), `created_at`.
+`course_id`, `target` (`outline`, `lesson`, `exam`), `lesson_id?`, `reviewer`, `decision` (`approved`, `changes_requested`), `note?`, `item_notes`, `acknowledged` (json), `created_at`.
 
 ### run_steps
 | Cột | Kiểu | Ghi chú |
 |---|---|---|
 | course_id | uuid | |
 | video_id, lesson_id | uuid? | Có nhiều nhất một; rỗng cả hai là bước cấp khóa |
-| name | text | Một trong 9 bước |
+| name | text | Một trong 10 bước |
 | status | text | `pending`, `running`, `done`, `failed` |
 | error_code, error_message | text? | |
 | attempts | int | |
@@ -193,13 +206,14 @@ Checkpoint của LangGraph nằm ở bảng riêng do thư viện tạo, chỉ �
 | Cột | Kiểu | Ghi chú |
 |---|---|---|
 | course_id, version | uuid, int | Cặp duy nhất |
-| content | json | Nguyên văn `course.json`, không sửa |
+| content, exam_content | json | Nguyên văn `course.json` và `kiem-tra.json`, không sửa |
+| exam_version | int | Chỉ tăng khi đề hoặc ngưỡng đổi |
 | reviewer | text | |
 | published_at | timestamptz | |
 
 Bảng nối `course_version_lessons` (`course_version_id`, `lesson_version_id`, `position`).
 
-**Tìm trong kho chỉ đọc hai bảng này**, lấy phiên bản mới nhất và không bị ẩn. Nhờ vậy bản nháp không bao giờ lọt tới người học (BR-02).
+**Tìm trong kho chỉ đọc hai bảng này**, lấy phiên bản mới nhất và không bị ẩn, trừ `exam_content` (BR-15). Nhờ vậy bản nháp không bao giờ lọt tới người học (BR-02).
 
 ## 5. Ticket
 

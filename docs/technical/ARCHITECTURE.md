@@ -51,6 +51,7 @@ xuong approve-outline khoa/su-co --by "Tên người duyệt"
 xuong generate khoa/su-co
 xuong generate khoa/su-co --lesson bai-02 --from script
 xuong approve khoa/su-co --lesson bai-01 --by "Tên người duyệt"
+xuong approve khoa/su-co --exam --by "Tên người duyệt"
 xuong publish khoa/su-co --by "Tên người duyệt"
 xuong validate khoa/su-co/goi/v1
 xuong ask "Vì sao phải thử đúng ngay tại ngưỡng?" --kho khoa/
@@ -64,9 +65,10 @@ khoa/su-co/
   de-cuong.json           người quản lý sửa file này rồi duyệt
   bai-01/                 script.json, assess.json, verify.json, render/
   bai-02/
+  kiem-tra.json           bài kiểm tra cuối khóa
   course_check.json
   duyet.json              ai duyệt gì, lúc nào, mã băm của nội dung lúc duyệt
-  goi/v1/                 course.json, bai-01/lesson.json, video.mp4, ...
+  goi/v1/                 course.json, kiem-tra.json, bai-01/lesson.json, ...
 ```
 
 `approve` ghi mã băm của nội dung vào `duyet.json`. Sửa file sau khi duyệt thì mã không khớp và `publish` từ chối. Nhờ vậy giai đoạn 1 vẫn giữ đúng BR-02 dù chưa có giao diện.
@@ -93,8 +95,8 @@ sequenceDiagram
     W->>W: script, assess, verify, render
     W->>DB: Lưu bài
   end
-  W->>DB: course_check, khóa thành content_review
-  A->>API: Duyệt từng bài, phát hành
+  W->>DB: final_exam, course_check, khóa thành content_review
+  A->>API: Duyệt từng bài, bài kiểm tra, phát hành
   API->>DB: Gói phiên bản n, khóa thành published
 ```
 

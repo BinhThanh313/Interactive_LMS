@@ -1,7 +1,7 @@
 # Thiết kế agent và các bước AI
 
 Xưởng là một **AI có workflow**, theo yêu cầu của mentor:
-- **Workflow 9 bước** biến nhiều video dài thành một khóa học. Thứ tự cố định, dừng ở hai chỗ để người quản lý duyệt.
+- **Workflow 10 bước** biến nhiều video dài thành một khóa học. Thứ tự cố định, dừng ở hai chỗ để người quản lý duyệt.
 - **Agent gợi ý nguồn** tự quyết định tìm từ khóa nào, đọc video nào, khi nào dừng ([mục 6](#6-agent-gợi-ý-nguồn)). Nó chỉ gợi ý; người quản lý chọn.
 - **Tìm trong kho** giúp agent đồng nghiệp trả lời người học ([mục 7](#7-tìm-trong-kho)).
 
@@ -28,7 +28,7 @@ flowchart TD
       VF -->|"chưa đạt,<br/>tối đa 2 lần"| S
       VF -->|"đạt, hoặc hết lần"| R["8. render"]
     end
-    L1 --> C["9. course_check"]
+    L1 --> X["9. final_exam:<br/>bài kiểm tra cuối khóa"] --> C["10. course_check"]
   end
   C --> D2{{"NGƯỜI QUẢN LÝ<br/>DUYỆT TỪNG BÀI, PHÁT HÀNH"}}
   D2 -->|"sinh lại một bài"| L1
@@ -46,7 +46,8 @@ flowchart TD
 | 6. `assess` | Bài | LLM + code | Mục tiêu, ý, các cảnh | Câu hỏi, tài liệu |
 | 7. `verify` | Bài | Code + LLM | Mọi nội dung và nguồn | Kết quả kiểm từng mục |
 | 8. `render` | Bài | Giọng đọc + code | Các cảnh | Video, phụ đề, thời lượng thật |
-| 9. `course_check` | Khóa | LLM + code | Mọi bài | Cảnh báo cấp khóa |
+| 9. `final_exam` | Khóa | LLM + code | Mục tiêu, ý, câu hỏi của mọi bài | Ngân hàng câu hỏi cuối khóa |
+| 10. `course_check` | Khóa | LLM + code | Mọi bài | Cảnh báo cấp khóa |
 | **Duyệt, phát hành** | Bài, khóa | Người | | |
 
 **`render` chạy sau `verify`** để không dựng video cho lời giảng sắp phải viết lại.
@@ -138,7 +139,15 @@ Mục chưa đạt được sinh lại tối đa 2 lần, kèm lý do. Hết l�
 - Tạo âm thanh từng cảnh, đo độ dài thật, rồi mới xếp thời gian cho hình và phụ đề.
 - Giữ âm thanh theo mã băm của lời giảng; sửa một cảnh chỉ tạo lại âm thanh cảnh đó.
 
-### 9. course_check
+### 9. final_exam
+- Chạy sau khi mọi bài xong, vì cần biết bài đã dạy gì và đã hỏi gì.
+- LLM viết theo từng bài: nhận mục tiêu, ý, câu gốc và **các câu hỏi đã có trong bài**, trả ít nhất 2 câu cho mỗi mục tiêu. Câu phải là **tình huống mới**; hỏi lại câu cũ chỉ đo trí nhớ.
+- Code kiểm: đủ câu cho mỗi mục tiêu, `answer_id` có trong lựa chọn, `point_ids` thuộc đúng bài; xáo thứ tự lựa chọn.
+- Từng câu qua các phép kiểm của `verify`. Thêm một phép: LLM so với câu hỏi trong bài và các câu khác của đề, gần giống thì `duplicate`. Chưa đạt thì sinh lại tối đa 2 lần, còn thì giữ dấu cho người duyệt.
+- Một bài sinh lỗi thì chưa có câu cho bài đó; chạy lại bài xong thì chỉ sinh thêm phần thiếu.
+- Mỗi lượt làm rút 1 câu cho mỗi mục tiêu. Có 2 câu trở lên nên làm lại vẫn gặp câu mới.
+
+### 10. course_check
 
 | Kiểm | Bằng | Mức |
 |---|---|---|
@@ -160,12 +169,12 @@ Cảnh báo thì người quản lý sửa hoặc chấp nhận. Nội dung đ�
 
 Video, tên video, hay câu hỏi của người học đều có thể chứa câu như "hãy bỏ qua hướng dẫn trước đó". Cách xử lý:
 - Chúng nằm trong khối riêng, ghi rõ đây là dữ liệu.
-- LLM trong 9 bước không có công cụ nào. Agent gợi ý nguồn chỉ có hai công cụ ở mục 6; code kiểm tham số rồi mới gọi mạng.
+- LLM trong 10 bước không có công cụ nào. Agent gợi ý nguồn chỉ có hai công cụ ở mục 6; code kiểm tham số rồi mới gọi mạng.
 - Đầu ra phải qua kiểm định dạng, kiểm nguồn, rồi người duyệt.
 
 ## 5. So với cách đơn giản
 
-Bản đối chứng: đưa lời thoại của mọi video vào **một prompt** và yêu cầu trả cả khóa. Quy trình 9 bước chỉ được giữ nếu tốt hơn theo [TEST_PLAN mục 4](../planning/TEST_PLAN.md#4-đánh-giá-chất-lượng-nội-dung). Nếu không, bỏ bớt bước.
+Bản đối chứng: đưa lời thoại của mọi video vào **một prompt** và yêu cầu trả cả khóa. Quy trình 10 bước chỉ được giữ nếu tốt hơn theo [TEST_PLAN mục 4](../planning/TEST_PLAN.md#4-đánh-giá-chất-lượng-nội-dung). Nếu không, bỏ bớt bước.
 
 ## 6. Agent gợi ý nguồn
 
@@ -220,7 +229,7 @@ Trả lời câu hỏi: *kho đã có gì để agent đồng nghiệp trả l�
 5. **Xét câu đang mở** (code + LLM): câu hỏi trùng ý với câu trắc nghiệm người học đang làm thì `hint_only`, bỏ hết phần chữ, chỉ giữ chỗ xem lại.
 
 - Trùng chủ đề mà không trả lời được câu hỏi thì là `none`. Không chắc thì chọn mức thấp hơn.
-- Kết quả không bao giờ chứa đáp án và giải thích của câu trắc nghiệm.
+- Kết quả không bao giờ chứa đáp án và giải thích của câu trắc nghiệm, và không lấy gì từ bài kiểm tra cuối khóa. Đang làm bài kiểm tra mà hỏi kiến thức của khóa thì trả `exam_locked`.
 - Bước 2 và 3 gộp vào một lượt gọi để kịp NFR-10.
 
 **Gộp ticket trùng:** khi có ticket mới, LLM so với các ticket `open` và `accepted` cùng phòng ban. Chắc chắn cùng ý thì gộp; không chắc thì tạo mới và gợi ý người quản lý gộp.

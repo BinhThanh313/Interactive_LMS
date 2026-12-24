@@ -14,7 +14,8 @@
     "language",
     "goals",
     "skills",
-    "lessons"
+    "lessons",
+    "exam"
   ],
   "properties": {
     "schema_version": {
@@ -112,6 +113,36 @@
             "minItems": 1,
             "uniqueItems": true
           }
+        }
+      }
+    },
+    "exam": {
+      "description": "Bài kiểm tra cuối khóa. Nội dung theo exam.schema.json.",
+      "type": "object",
+      "required": [
+        "file",
+        "exam_version",
+        "pass_percent",
+        "draw_count"
+      ],
+      "properties": {
+        "file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exam_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pass_percent": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "draw_count": {
+          "description": "Số câu của mỗi lượt làm.",
+          "type": "integer",
+          "minimum": 1
         }
       }
     }

@@ -10,7 +10,7 @@ Chưa có ngày demo nên kế hoạch chia theo **mốc và điều kiện xong
 | 1 | Chốt hợp đồng | Đọc được gói mẫu `course.json` bằng trang xem thử (M8) | `TBD` |
 | 2 | Nhiều video ra một đề cương | 3–5 video tiếng Anh ra một đề cương khóa có nguồn, bằng dòng lệnh; người quản lý sửa và duyệt được | `TBD` |
 | 3 | Một bài hoàn chỉnh | Từ đề cương ra một bài có video, câu hỏi, tài liệu; đã qua `verify` | `TBD` |
-| 4 | **Một khóa hoàn chỉnh** | Ít nhất 3 bài sinh song song, đã kiểm cả khóa, duyệt, đóng gói, xem được trọn khóa ở M8. Agent gợi ý video chạy bằng dòng lệnh | `TBD` |
+| 4 | **Một khóa hoàn chỉnh** | Ít nhất 3 bài sinh song song, có bài kiểm tra cuối khóa, đã kiểm cả khóa, duyệt, đóng gói, xem được trọn khóa ở M8. Agent gợi ý video chạy bằng dòng lệnh | `TBD` |
 | 5 | Chứng minh có ích | 3–5 người học thử, có số đo trước và sau | `TBD` |
 | 6 | Người khác dùng được | Có giao diện; một người khác tự tạo, duyệt và phát hành được một khóa | `TBD` |
 | 7 | Hỏi đáp và ticket | Người học hỏi: có thì được trả lời, chưa có thì gửi ticket, và được báo khi bài phát hành | `TBD` |
@@ -43,14 +43,14 @@ Chưa có ngày demo nên kế hoạch chia theo **mốc và điều kiện xong
 - [ ] 3 mẫu cảnh đợt 1, bộ hình phòng IT; `render`
 
 **Mốc 4**
-- [ ] Sinh nhiều bài song song; `course_check`
+- [ ] Sinh nhiều bài song song; `final_exam`; `course_check`
 - [ ] Lệnh `approve`, `publish`; thử sửa file sau khi duyệt xem có bị chặn không
 - [ ] Agent gợi ý nguồn với hai công cụ và giới hạn; so với cách tìm một lần
 - [ ] Chấm kết quả theo TEST_PLAN mục 4
 
 **Mốc 6**
 - [ ] Database, API, hàng đợi
-- [ ] M2 → M3 → M4 → M5 → M6 → M1
+- [ ] M2 → M3 → M4 → M5 → M10 → M6 → M1
 
 **Mốc 7**
 - [ ] E28, thử với kho 5–10 bài và 30 câu hỏi
@@ -85,6 +85,7 @@ Chưa có câu trả lời thì **làm theo giả định tạm**, không chờ.
 | Q10 | WorkSim có chỗ cho người học xem khóa học không, làm khi nào? | Bạn cùng nhóm | Có, nhưng muộn. Demo bằng M8 | Demo |
 | Q11 | Danh sách mã kỹ năng như [đề xuất](../integration/INTEGRATION_GUIDE.md#6-kỹ-năng) được chưa? | Bạn cùng nhóm | Dùng 7 mã đang đề xuất | FR-05, FR-31 |
 | Q14 | Agent gọi E28 trước khi trả lời, và đọc E33 định kỳ, có được không? | Bạn cùng nhóm | Được | Mốc 7 |
+| Q16 | Bài kiểm tra cuối khóa: ngưỡng đạt bao nhiêu, làm lại mấy lần, có dùng kết quả để xét gì không? WorkSim có chấm và lưu điểm không? | Mentor, bạn cùng nhóm | 80%, làm lại không giới hạn, chỉ để hoàn thành khóa; WorkSim chấm và lưu | FR-40, FR-41, BR-14, BR-16 |
 | Q15 | Agent gợi ý video cho **người quản lý** (thay vì tự soạn bài khi người học hỏi) có đúng ý mentor về agent không? | Mentor | Đúng. Vẫn là agent tự quyết định cách tìm, chỉ đổi người dùng kết quả | FR-06 |
 
 ## 5. Rủi ro
@@ -94,6 +95,7 @@ Chưa có câu trả lời thì **làm theo giả định tạm**, không chờ.
 | AI đọc YouTube sai chữ hoặc lệch giây | Kết quả thử ở mốc 2 dưới ngưỡng | Đổi dịch vụ đọc; tạm dùng video có file được phép; báo mentor |
 | Gộp ý sai: mất ý hoặc gộp nhầm hai ý khác nhau | Người quản lý phải sửa nhiều ở đề cương | Code giữ mọi ý, không cho biến mất; gộp theo cụm nhỏ; sửa prompt trước khi thêm video |
 | Các bài rời rạc, lặp lại nhau | `course_check` cảnh báo nhiều; người thử nói "bài này nói rồi" | Đưa mục tiêu các bài trước vào `script`; sửa ở đề cương |
+| Người học đạt nhờ thử nhiều lần, không nhờ hiểu bài | Nhiều lượt làm sát nhau, điểm tăng dần | Lượt sau rút câu khác; không hiện đáp án khi chưa đạt; thêm câu cho mỗi mục tiêu |
 | Người quản lý duyệt cho có vì khóa dài | Duyệt rất nhanh, sau đó bị báo sai | Hiện mục cần xem trước; duyệt từng bài; đo phút duyệt mỗi bài |
 | Người học chờ ticket quá lâu | Ticket mở quá 7 ngày tăng lên | Sắp theo số người hỏi; ưu tiên thêm một bài thay vì cả khóa; từ chối sớm, có lý do |
 | Người dùng không cần khóa kiểu này | Mốc 5 dưới ngưỡng ở TEST_PLAN mục 5 | Dừng trước mốc 6, xem lại vấn đề |
@@ -109,6 +111,7 @@ Chưa có câu trả lời thì **làm theo giả định tạm**, không chờ.
 |---|---|
 | Xưởng là công cụ của **người quản lý**, người học không vào | Người học là người thật duy nhất trong phòng IT ảo; mọi điều họ hỏi đều do agent trả lời |
 | Đơn vị là **khóa học**: nhiều video dài ra nhiều bài | Đúng với cách làm một khóa đào tạo thật |
+| Khóa học kết thúc bằng **bài kiểm tra đầu ra** | Câu hỏi trong bài chỉ để luyện; cần biết người học có nắm được cả khóa không |
 | Quản lý duyệt **hai lần**: đề cương, rồi nội dung | Sửa ở đề cương rẻ hơn nhiều so với sửa video đã dựng |
 | **Bỏ** việc tự sinh bài khi người học hỏi, và bỏ nhãn "chưa duyệt" | Chạy thẳng workflow thì không có người đánh giá. Giờ mọi nội dung tới người học đều đã duyệt |
 | Kho chưa có thì gửi ticket; người quản lý thấy hợp lý mới làm bài | Con người quyết định cái gì đáng đưa vào kho |
