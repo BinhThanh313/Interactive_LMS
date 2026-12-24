@@ -6,9 +6,9 @@
 |---|---|---|
 | Người soạn bài | Người phụ trách đào tạo hoặc senior | Có bài học mà không phải dựng từ đầu |
 | Người duyệt | Người giỏi chuyên môn của phòng ban | Kiểm nhanh nội dung đúng hay sai |
-| Ứng dụng công ty ảo | Hệ thống của bạn cùng nhóm | Lấy gói bài học ổn định |
+| Ứng dụng công ty ảo (WorkSim) | Hệ thống của bạn cùng nhóm; Đức, Mentor trong Practice, là vai AI gọi xưởng | Lấy bài để giao, và hỏi bài thay cho người học |
 
-Một người có thể vừa soạn vừa duyệt ở bản đầu; có bắt buộc tách hai người hay không là Q6. Người học không vào xưởng.
+Một người có thể vừa soạn vừa duyệt ở bản đầu; có bắt buộc tách hai người hay không là Q6. Người học (nhân viên mới hoặc thực tập sinh) không vào xưởng: họ nói chuyện với Đức trong WorkSim, Đức gọi xưởng.
 
 ## 2. Sơ đồ
 
@@ -24,6 +24,8 @@ flowchart LR
     U8(["UC8. Xóa video gốc"])
     U5(["UC5. Đối chiếu và duyệt"])
     U6(["UC6. Lấy gói bài học"])
+    U9(["UC9. Hỏi để học"])
+    U10(["UC10. Xử lý bài tự hỏi"])
   end
   A --- U1
   A --- U2
@@ -32,7 +34,10 @@ flowchart LR
   A --- U7
   A --- U8
   U5 --- B["Người duyệt"]
-  U6 --- C["Ứng dụng công ty ảo"]
+  U10 --- B
+  U6 --- C["WorkSim (Đức)"]
+  U9 --- C
+  C --- H["Người học"]
 ```
 
 ## 3. Đặc tả
@@ -42,18 +47,19 @@ flowchart LR
 | | |
 |---|---|
 | Tác nhân | Người soạn bài |
-| Điều kiện trước | Có file MP4 và quyền sử dụng |
+| Điều kiện trước | Có 1–3 link YouTube công khai, hoặc file MP4 và quyền sử dụng |
 | Kết quả | Bài ở trạng thái `processing` |
-| Chức năng | FR-01, 02, 03, 04 |
+| Chức năng | FR-01, 02, 03, 04, 05, 31, 34 |
 
 **Luồng chính**
-1. Chọn file video; hệ thống kiểm định dạng và dung lượng.
-2. Nhập tên, nguồn, quyền sử dụng, ngôn ngữ của video.
-3. Chọn phòng ban, vai trò, thời lượng video mới.
+1. Dán link YouTube; hệ thống kiểm video công khai và tự điền tên, nguồn. Hoặc chọn file; hệ thống kiểm định dạng và dung lượng.
+2. Kiểm lại hoặc nhập tên, nguồn, quyền sử dụng, ngôn ngữ của video. Muốn thêm video thì lặp lại bước 1–2, tối đa 3.
+3. Chọn phòng ban, vai trò, kỹ năng, thời lượng video mới.
 4. Bấm "Tạo bài"; hệ thống lưu và chuyển sang màn hình tiến độ.
 
 **Luồng khác**
 - 1a. File không hợp lệ: nêu lý do cạnh ô tải file, giữ nguyên các ô đã nhập.
+- 1d. Link không công khai hoặc không tồn tại: nêu lý do cạnh ô link.
 - 1b. Video đã từng tải: dùng lại file cũ và lời thoại đã có, vẫn tạo bài mới.
 - 2a. Chưa chọn quyền sử dụng: không cho tạo bài.
 - 1c. Mất mạng khi tải lên: báo lỗi, không lưu file dở.
@@ -92,6 +98,7 @@ flowchart LR
 3. Nếu sửa kịch bản, hệ thống báo video đã cũ; người soạn bấm "Dựng lại video".
 
 **Luồng khác**
+- 1a. Hai video nói trái nhau: thẻ Mục tiêu hiện hai ý cạnh nhau kèm nguồn; người soạn chọn một ý, hoặc giữ cả hai và ghi rõ khi nào dùng ý nào.
 - 2a. Sửa mục tiêu: hệ thống đề nghị chọn lại ý và viết lại kịch bản, báo rõ phần nào sẽ bị thay.
 - 2b. Người khác vừa sửa: không ghi đè; báo tải lại để xem bản mới.
 - 2c. Bài đang `published`: sửa xong bài về `draft`, gói cũ vẫn phát.
@@ -107,7 +114,7 @@ flowchart LR
 
 **Luồng chính**
 1. Bấm "Gửi duyệt".
-2. Hệ thống kiểm: mọi nội dung có nguồn, video khớp kịch bản, mục tiêu nào cũng có câu hỏi.
+2. Hệ thống kiểm: mọi nội dung có nguồn, video khớp kịch bản, mục tiêu nào cũng có câu hỏi, không còn ý trái nhau chưa chọn.
 3. Bài sang `processing`; hệ thống so nội dung vừa sửa với nguồn.
 4. So xong, bài sang `in_review`, kể cả khi có mục "không khớp" (người duyệt sẽ xem các mục đó).
 
@@ -144,7 +151,7 @@ flowchart LR
 | Chức năng | FR-23, 24, 25 |
 
 **Luồng chính**
-1. Tìm bài theo phòng ban, vai trò, hoặc dùng `lesson_id` đã biết.
+1. Tìm bài đã duyệt theo phòng ban, vai trò, kỹ năng để giao, hoặc dùng `lesson_id` đã biết.
 2. Lấy `lesson.json` của phiên bản mới nhất hoặc phiên bản chỉ định.
 3. Tải video, phụ đề, tài liệu theo tên file trong gói.
 
@@ -177,3 +184,47 @@ flowchart LR
 **Luồng khác**
 - 1a. Có bài đang xử lý hoặc chờ duyệt: không cho xóa, nêu tên các bài đó.
 - 2a. Sau này cần gửi duyệt lại: tải lên đúng file cũ để dùng tiếp.
+
+### UC9. Hỏi để học (Should)
+
+| | |
+|---|---|
+| Tác nhân | Người học, qua Đức trong Practice của WorkSim |
+| Điều kiện trước | Người học đã xem và đồng ý phần mô tả sẽ gửi đi |
+| Kết quả | Người học có bài để học, hoặc biết vì sao chưa có |
+| Chức năng | FR-28, 29, 30, 32 |
+
+**Luồng chính**
+1. Người học hỏi, ví dụ "em chưa hiểu vì sao phải thử đúng ngay tại ngưỡng".
+2. Xưởng tìm trong kho. Có bài trả lời đủ: Đức mở bài, nhảy tới đúng đoạn. Hết.
+3. Chưa có: Đức báo sẽ soạn bài mới và người học làm việc khác được trong lúc chờ.
+4. Agent tìm nguồn tự tìm YouTube, đọc và chọn 1–3 video; xưởng sinh bài và tự kiểm.
+5. Bài vào kho với nhãn "AI tạo, chưa duyệt"; WorkSim báo cho người học.
+
+**Luồng khác**
+- 1a. Câu hỏi quá rộng ("dạy em về database"): Đức hỏi lại **một** câu để rõ mục đích.
+- 1b. Câu hỏi ngoài phạm vi phòng IT: Đức nói là ngoài phạm vi, không gọi xưởng.
+- 2a. Kho chỉ trả lời được một phần: đưa phần có sẵn trước, xưởng chỉ sinh phần còn thiếu thành bài bổ sung.
+- 3a. Đã có người khác hỏi điều này và bài đang được sinh: dùng chung, không sinh lần hai.
+- 4a. Không có video nào đạt tiêu chí: báo chưa tìm được nguồn tốt, không sinh bài.
+- 4b. Hai nguồn trái nhau: bài nêu cả hai ý kèm nguồn.
+- 4c. Tự kiểm không đạt sau 2 lần sinh lại: báo chưa soạn được, không đưa bài lỗi cho người học.
+- 5a. Người học bấm "Chưa đúng ý": xưởng tìm nguồn khác một lần nữa, bỏ qua các video đã dùng.
+
+### UC10. Xử lý bài tự hỏi (Should)
+
+| | |
+|---|---|
+| Tác nhân | Người duyệt |
+| Điều kiện trước | Bài ở `available` |
+| Kết quả | Bài thành bài chính thức, về bản nháp để sửa, hoặc bị ẩn |
+| Chức năng | FR-20, 24, 33 |
+
+**Luồng chính**
+1. Mở danh sách bài tự hỏi; bài bị báo sai và bài được hỏi nhiều nằm trên cùng.
+2. Gửi duyệt rồi đối chiếu như UC5.
+3. Duyệt: tạo phiên bản mới ghi `approved`. Từ đây Đức được chủ động giao bài này.
+
+**Luồng khác**
+- 1a. Không duyệt gì: bài vẫn dùng được với nhãn chưa duyệt. Không bắt buộc duyệt hết.
+- 2a. Nội dung sai: ẩn bài kèm lý do. Kho không trả bài này nữa; người đang học thấy thông báo bài đã bị gỡ.

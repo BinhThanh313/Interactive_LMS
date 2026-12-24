@@ -6,12 +6,15 @@ Nguyên tắc: mỗi màn hình có **một** nút chính; lỗi hiện cạnh c
 
 ```
 ┌ Tạo bài mới ───────────────────────────────┐
-│ Video        [ Kéo file vào đây | Chọn file ]│
+│ Video        [ Dán link YouTube          ]  │
+│              hoặc [ Chọn file MP4 ]         │
 │ Tên video    [___________________________]  │
 │ Nguồn        [ link hoặc tên người giữ   ]  │
-│ Quyền dùng   ( ) Nội bộ ( ) Được phép ( ) CC BY│
+│ Quyền dùng   (•) Link công khai ( ) Nội bộ  │
+│              ( ) Được phép ( ) CC BY        │
 │ Ngôn ngữ     [ Tiếng Anh v ]                │
 │ Phòng ban    [ IT v ]   Vai trò [ Backend ] │
+│ Kỹ năng      [ Kiểm thử giá trị biên x ] [+]│
 │ Video mới    ( ) 3  (•) 4  ( ) 5 phút       │
 │                                [ Tạo bài ]  │
 └─────────────────────────────────────────────┘
@@ -19,10 +22,16 @@ Nguyên tắc: mỗi màn hình có **một** nút chính; lỗi hiện cạnh c
 
 | Ô | Kiểm | Thông báo |
 |---|---|---|
-| Video | MP4, không rỗng, ≤ giới hạn | "File này không phải MP4. Hãy chọn file .mp4." |
+| Link YouTube | Video công khai, đọc được | "Video này không công khai. Hãy dùng video công khai hoặc tải file lên." |
+| File | MP4, không rỗng, ≤ giới hạn | "File này không phải MP4. Hãy chọn file .mp4." |
 | Quyền dùng | Bắt buộc | "Chọn quyền sử dụng để tiếp tục." |
 | Nguồn | Bắt buộc | "Ghi link hoặc tên người giữ video." |
-| Phòng ban, vai trò | Bắt buộc | "Chọn phòng ban và vai trò người học." |
+| Phòng ban, vai trò | Bắt buộc; hiện chỉ có IT, Backend và được chọn sẵn | "Chọn phòng ban và vai trò người học." |
+| Kỹ năng | Ít nhất một | "Chọn ít nhất một kỹ năng bài này dạy." |
+
+"Thêm video" (Should) mở thêm một khối Video, Tên, Nguồn, Quyền, Ngôn ngữ; tối đa 3 khối. Mỗi khối báo lỗi riêng.
+
+Dán link thì tự điền Tên, Nguồn và chọn sẵn "Link công khai"; người soạn sửa được. "Link công khai" chỉ chọn được khi dùng link YouTube.
 
 Đang tải lên: thanh phần trăm và nút Hủy. Tải lỗi: giữ nguyên các ô đã nhập.
 
@@ -71,7 +80,7 @@ Nguyên tắc: mỗi màn hình có **một** nút chính; lỗi hiện cạnh c
 
 | Thẻ | Hiện | Sửa được |
 |---|---|---|
-| Mục tiêu | Từng mục tiêu và các ý thuộc nó; ý không chọn nằm nhóm riêng | Chữ của mục tiêu, chọn hay bỏ ý |
+| Mục tiêu | Từng mục tiêu và các ý thuộc nó, mỗi ý ghi tên video nguồn; ý không chọn nằm nhóm riêng; hai ý trái nhau nằm cạnh nhau | Chữ của mục tiêu, chọn hay bỏ ý, kỹ năng, câu hỏi bài trả lời được |
 | Kịch bản | Từng cảnh theo thứ tự, thời lượng ước tính, nguồn | Lời giảng, mẫu cảnh, chữ trên hình, nguồn |
 | Video | Trình phát bản nháp, phụ đề, danh sách cảnh để nhảy tới | Dựng lại |
 | Câu hỏi | Câu, lựa chọn, đáp án, giải thích, mục tiêu | Tất cả; cảnh xem lại; thêm hoặc xóa câu |
@@ -112,6 +121,19 @@ Danh sách phiên bản: số, người duyệt, thời điểm, các file, nút
 ## M7. Thuật ngữ (Should)
 
 Bảng: từ gốc, cách viết trong bài, cách đọc, ghi chú. Ghi rõ: "Chỉ áp dụng cho bài tạo từ bây giờ."
+
+## M8. Bài tự hỏi (Should)
+
+| Phần | Nội dung |
+|---|---|
+| Mỗi dòng | Tên bài, câu hỏi đã sinh ra bài, số lần được hỏi, số lần bị báo, nguồn |
+| Thứ tự | Bị báo "nội dung sai" trước, rồi theo số lần được hỏi |
+| Hành động | "Xem bài" (mở M4), "Gửi duyệt", "Ẩn bài" (bắt buộc ghi lý do), "Hiện lại" |
+| Chưa có bài | "Chưa có bài nào từ câu hỏi của người học." |
+
+Không hiện người hỏi là ai. Đầu trang ghi: "Không cần duyệt hết. Hãy xem bài bị báo sai và bài được hỏi nhiều trước."
+
+Giao diện của người học (hỏi, chờ, học, báo sai) nằm trong WorkSim, xem [INTEGRATION_GUIDE mục 5](../../integration/INTEGRATION_GUIDE.md#5-người-học-nhìn-thấy-gì).
 
 ## Kiểm khả dụng
 

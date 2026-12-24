@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Gói bài học 0.1",
-  "description": "Trường lạ được phép có; bên đọc bỏ qua. JSON Schema không kiểm được tham chiếu chéo (answer_id, objective_id, mốc giây): bộ kiểm của xưởng phải kiểm thêm.",
+  "title": "Gói bài học 0.2",
+  "description": "Trường lạ được phép có; bên đọc bỏ qua. JSON Schema không kiểm được tham chiếu chéo (answer_id, objective_id, source_id, mốc giây): bộ kiểm của xưởng phải kiểm thêm.",
   "type": "object",
   "required": [
     "schema_version",
@@ -11,7 +11,10 @@
     "department",
     "role",
     "language",
-    "source",
+    "origin",
+    "review_status",
+    "skills",
+    "source_videos",
     "objectives",
     "video",
     "document",
@@ -19,7 +22,7 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "0.1"
+      "const": "0.2"
     },
     "lesson_id": {
       "type": "string",
@@ -44,35 +47,76 @@
     "language": {
       "const": "vi"
     },
-    "source": {
-      "type": "object",
-      "required": [
-        "title",
-        "ref",
-        "license",
-        "language"
-      ],
-      "properties": {
-        "title": {
-          "type": "string",
-          "minLength": 1
-        },
-        "ref": {
-          "type": "string",
-          "minLength": 1
-        },
-        "license": {
-          "enum": [
-            "internal",
-            "permitted",
-            "cc_by"
-          ]
-        },
-        "language": {
-          "type": "string",
-          "minLength": 1
+    "origin": {
+      "description": "assigned: bài được giao. on_demand: bài tự hỏi.",
+      "enum": [
+        "assigned",
+        "on_demand"
+      ]
+    },
+    "review_status": {
+      "description": "approved: người duyệt đã duyệt. unreviewed: mới qua máy tự kiểm, chỉ dùng trong Practice.",
+      "enum": [
+        "approved",
+        "unreviewed"
+      ]
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "source_videos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "ref",
+          "license",
+          "language"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "file",
+              "youtube"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "license": {
+            "enum": [
+              "internal",
+              "permitted",
+              "cc_by",
+              "public_link"
+            ]
+          },
+          "language": {
+            "type": "string",
+            "minLength": 1
+          }
         }
-      }
+      },
+      "minItems": 1,
+      "maxItems": 3
     },
     "objectives": {
       "type": "array",
@@ -146,15 +190,34 @@
       "minItems": 3
     }
   },
+  "if": {
+    "properties": {
+      "origin": {
+        "const": "assigned"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "review_status": {
+        "const": "approved"
+      }
+    }
+  },
   "$defs": {
     "source": {
       "type": "object",
       "required": [
+        "source_id",
         "start_s",
         "end_s",
         "quote"
       ],
       "properties": {
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
         "start_s": {
           "type": "number",
           "minimum": 0
