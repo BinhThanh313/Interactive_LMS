@@ -1,0 +1,2110 @@
+openapi: "3.0.3"
+info:
+  title: "WorkSim API"
+  version: "0.3.0-draft"
+  description: "Hợp đồng đề xuất cho v0.3. Mọi API riêng kiểm tra chủ sở hữu. Kiểm Origin khi ghi. Không chạy mã nộp. Xem api-specification.md để đối chiếu quy tắc nghiệp vụ."
+servers: [{"url":"/api/v1"}]
+security: [{"sessionCookie":[]}]
+tags: [{"name":"Tài khoản"},{"name":"Phiên"},{"name":"Dự án"},{"name":"Trao đổi"},{"name":"Tài liệu"},{"name":"Sự kiện"},{"name":"Đánh giá"},{"name":"Practice"},{"name":"Tiến bộ"},{"name":"Tác vụ"}]
+paths:
+  /auth/register:
+    post:
+      tags: ["Tài khoản"]
+      summary: "Đăng ký tài khoản"
+      operationId: "register"
+      security: []
+      requestBody:
+        required: true
+        content: {"application/json":{"schema":{"$ref":"#/components/schemas/Credentials"}}}
+      responses:
+        '201':
+          description: "Đã tạo"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/User"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /auth/login:
+    post:
+      tags: ["Tài khoản"]
+      summary: "Đăng nhập và cấp cookie"
+      operationId: "login"
+      security: []
+      requestBody:
+        required: true
+        content: {"application/json":{"schema":{"$ref":"#/components/schemas/Credentials"}}}
+      responses:
+        '200':
+          description: "Thành công"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Login"}}}
+          headers:
+            Set-Cookie:
+              description: "Cookie phiên HttpOnly, SameSite=Lax và Secure khi HTTPS. Đăng xuất đặt hết hạn."
+              schema: {"type":"string","minLength":1}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /auth/logout:
+    post:
+      tags: ["Tài khoản"]
+      summary: "Thu hồi cookie đăng nhập"
+      operationId: "logout"
+      parameters: [{"$ref":"#/components/parameters/CSRF"}]
+      responses:
+        '204':
+          description: "Đã đăng xuất"
+          headers:
+            Set-Cookie:
+              description: "Cookie phiên HttpOnly, SameSite=Lax và Secure khi HTTPS. Đăng xuất đặt hết hạn."
+              schema: {"type":"string","minLength":1}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /me:
+    get:
+      tags: ["Tài khoản"]
+      summary: "Đọc danh tính và CSRF token"
+      operationId: "currentUser"
+      responses:
+        '200':
+          description: "Thành công"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Login"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /me/profile:
+    get:
+      tags: ["Tài khoản"]
+      summary: "Xem hồ sơ cá nhân"
+      operationId: "profile"
+      responses:
+        '200':
+          description: "Thành công"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Profile"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+    patch:
+      tags: ["Tài khoản"]
+      summary: "Cập nhật hồ sơ cá nhân"
+      operationId: "editProfile"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"},{"$ref":"#/components/parameters/Match"}]
+      requestBody:
+        required: true
+        content: {"application/json":{"schema":{"$ref":"#/components/schemas/EditProfile"}}}
+      responses:
+        '200':
+          description: "Thành công"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Profile"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '412': {"$ref":"#/components/responses/E412"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /me/intake:
+    post:
+      tags: ["Tài khoản"]
+      summary: "Làm bài đầu vào tự nguyện"
+      operationId: "intake"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"},{"$ref":"#/components/parameters/Match"}]
+      requestBody:
+        required: true
+        content: {"application/json":{"schema":{"$ref":"#/components/schemas/Intake"}}}
+      responses:
+        '201':
+          description: "Đã tạo"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/IntakeResult"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '412': {"$ref":"#/components/responses/E412"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /simulations:
+    get:
+      tags: ["Phiên"]
+      summary: "Liệt kê đề có thể mở độc lập"
+      operationId: "simulations"
+      responses:
+        '200':
+          description: "Thành công"
+          content:
+            application/json: {"schema":{"type":"array","items":{"$ref":"#/components/schemas/Template"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /sessions:
+    post:
+      tags: ["Phiên"]
+      summary: "Tạo phiên BE-101"
+      operationId: "createSession"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"}]
+      requestBody:
+        required: true
+        content: {"application/json":{"schema":{"$ref":"#/components/schemas/NewSession"}}}
+      responses:
+        '201':
+          description: "Đã tạo"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Session"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+    get:
+      tags: ["Phiên"]
+      summary: "Xem lịch sử theo con trỏ"
+      operationId: "sessions"
+      parameters: [{"name":"cursor","in":"query","schema":{"type":"string","minLength":1}}]
+      responses:
+        '200':
+          description: "Thành công"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/History"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /sessions/{id}:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    get:
+      tags: ["Phiên"]
+      summary: "Khôi phục phiên của chủ sở hữu"
+      operationId: "session"
+      responses:
+        '200':
+          description: "Thành công"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/SessionDetail"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /sessions/{id}/start:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    post:
+      tags: ["Phiên"]
+      summary: "Bắt đầu làm việc"
+      operationId: "startSession"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"},{"$ref":"#/components/parameters/Match"}]
+      responses:
+        '200':
+          description: "Thành công"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Started"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '412': {"$ref":"#/components/responses/E412"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /sessions/{id}/messages:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    get:
+      tags: ["Phiên"]
+      summary: "Xem trao đổi đã công bố"
+      operationId: "messages"
+      responses:
+        '200':
+          description: "Thành công"
+          content:
+            application/json: {"schema":{"type":"array","items":{"$ref":"#/components/schemas/Message"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+    post:
+      tags: ["Phiên"]
+      summary: "Gửi câu hỏi cho BA"
+      operationId: "askBA"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"},{"$ref":"#/components/parameters/Match"}]
+      requestBody:
+        required: true
+        content: {"application/json":{"schema":{"$ref":"#/components/schemas/Text"}}}
+      responses:
+        '202':
+          description: "Đã tiếp nhận, theo dõi tác vụ"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Question"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '412': {"$ref":"#/components/responses/E412"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /sessions/{id}/submissions:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    post:
+      tags: ["Phiên"]
+      summary: "Nộp một phiên bản Java"
+      operationId: "submit"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"},{"$ref":"#/components/parameters/Match"}]
+      requestBody:
+        required: true
+        content: {"application/json":{"schema":{"$ref":"#/components/schemas/SubmissionInput"}}}
+      responses:
+        '202':
+          description: "Đã tiếp nhận, theo dõi tác vụ"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Submitted"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '412': {"$ref":"#/components/responses/E412"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /sessions/{id}/submissions/{version}:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}},{"name":"version","in":"path","required":true,"schema":{"type":"integer","minimum":1,"nullable":true}}]
+    get:
+      tags: ["Phiên"]
+      summary: "Xem bản nộp và phản biện"
+      operationId: "submission"
+      responses:
+        '200':
+          description: "Thành công"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Submission"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /sessions/{id}/submissions/{version}/defenses:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}},{"name":"version","in":"path","required":true,"schema":{"type":"integer","minimum":1,"nullable":true}}]
+    post:
+      tags: ["Phiên"]
+      summary: "Giải thích trên đúng phiên bản"
+      operationId: "defend"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"},{"$ref":"#/components/parameters/Match"}]
+      requestBody:
+        required: true
+        content: {"application/json":{"schema":{"$ref":"#/components/schemas/Answer"}}}
+      responses:
+        '202':
+          description: "Đã tiếp nhận, theo dõi tác vụ"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Defense"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '412': {"$ref":"#/components/responses/E412"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /sessions/{id}/operations/{op}:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}},{"name":"op","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    get:
+      tags: ["Phiên"]
+      summary: "Đọc tác vụ của phiên"
+      operationId: "sessionOperation"
+      responses:
+        '200':
+          description: "Thành công"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Operation"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /sessions/{id}/operations/{op}/retry:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}},{"name":"op","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    post:
+      tags: ["Phiên"]
+      summary: "Thử lại tác vụ phiên"
+      operationId: "retrySessionOperation"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"},{"$ref":"#/components/parameters/Match"}]
+      requestBody:
+        required: true
+        content: {"application/json":{"schema":{"$ref":"#/components/schemas/Retry"}}}
+      responses:
+        '202':
+          description: "Đã tiếp nhận, theo dõi tác vụ"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Accepted"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '412': {"$ref":"#/components/responses/E412"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /sessions/{id}/report:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    get:
+      tags: ["Phiên"]
+      summary: "Đọc báo cáo task đã hoàn thành"
+      operationId: "report"
+      responses:
+        '200':
+          description: "Thành công"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Report"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /projects/{version}:
+    parameters: [{"name":"version","in":"path","required":true,"schema":{"type":"string","minLength":1}}]
+    get:
+      tags: ["Dự án"]
+      summary: "Xem bối cảnh và nhóm"
+      operationId: "project"
+      responses:
+        '200':
+          description: "Thành công"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Project"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /internships:
+    get:
+      tags: ["Dự án"]
+      summary: "Liệt kê kỳ cá nhân"
+      operationId: "internships"
+      responses:
+        '200':
+          description: "Thành công"
+          content:
+            application/json: {"schema":{"type":"array","items":{"$ref":"#/components/schemas/Internship"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+    post:
+      tags: ["Dự án"]
+      summary: "Tạo kỳ theo mẫu đã duyệt"
+      operationId: "createInternship"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"}]
+      requestBody:
+        required: true
+        content: {"application/json":{"schema":{"$ref":"#/components/schemas/NewInternship"}}}
+      responses:
+        '201':
+          description: "Đã tạo"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Internship"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /internships/{id}:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    get:
+      tags: ["Dự án"]
+      summary: "Xem kỳ và tiến độ tiếp nhận"
+      operationId: "internship"
+      responses:
+        '200':
+          description: "Thành công"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Internship"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /internships/{id}/onboarding:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    post:
+      tags: ["Dự án"]
+      summary: "Xác nhận một mục tiếp nhận"
+      operationId: "onboarding"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"},{"$ref":"#/components/parameters/Match"}]
+      requestBody:
+        required: true
+        content: {"application/json":{"schema":{"$ref":"#/components/schemas/ChecklistItem"}}}
+      responses:
+        '200':
+          description: "Thành công"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Internship"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '412': {"$ref":"#/components/responses/E412"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /internships/{id}/dashboard:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    get:
+      tags: ["Dự án"]
+      summary: "Xem tiến độ và hạn"
+      operationId: "dashboard"
+      responses:
+        '200':
+          description: "Thành công"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Dashboard"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /internships/{id}/clock:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    post:
+      tags: ["Dự án"]
+      summary: "Xác nhận hoạt động hoặc đổi ngày"
+      operationId: "clock"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"},{"$ref":"#/components/parameters/Match"}]
+      requestBody:
+        required: true
+        content: {"application/json":{"schema":{"$ref":"#/components/schemas/ClockInput"}}}
+      responses:
+        '200':
+          description: "Thành công"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Clock"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '412': {"$ref":"#/components/responses/E412"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /internships/{id}/sprints:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    get:
+      tags: ["Dự án"]
+      summary: "Xem danh sách sprint"
+      operationId: "sprints"
+      responses:
+        '200':
+          description: "Thành công"
+          content:
+            application/json: {"schema":{"type":"array","items":{"$ref":"#/components/schemas/Sprint"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /internships/{id}/tasks:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    get:
+      tags: ["Dự án"]
+      summary: "Xem bảng công việc"
+      operationId: "tasks"
+      responses:
+        '200':
+          description: "Thành công"
+          content: {"application/json":{"schema":{"type":"array","items":{"$ref":"#/components/schemas/Task"}}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /internships/{id}/tasks/{task_id}:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}},{"name":"task_id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    get:
+      tags: ["Dự án"]
+      summary: "Xem chi tiết task"
+      operationId: "task"
+      responses:
+        '200':
+          description: "Thành công"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Task"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /internships/{id}/tasks/{task_id}/assign:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}},{"name":"task_id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    post:
+      tags: ["Dự án"]
+      summary: "Xác nhận phân công đủ điều kiện"
+      operationId: "assign"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"},{"$ref":"#/components/parameters/Match"}]
+      responses:
+        '201':
+          description: "Đã tạo"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Assignment"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '412': {"$ref":"#/components/responses/E412"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /internships/{id}/tasks/{task_id}/estimates:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}},{"name":"task_id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    post:
+      tags: ["Dự án"]
+      summary: "Gửi ước lượng"
+      operationId: "estimate"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"},{"$ref":"#/components/parameters/Match"}]
+      requestBody:
+        required: true
+        content: {"application/json":{"schema":{"$ref":"#/components/schemas/Estimate"}}}
+      responses:
+        '200':
+          description: "Thành công"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Task"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '412': {"$ref":"#/components/responses/E412"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /internships/{id}/tasks/{task_id}/blockers:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}},{"name":"task_id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    post:
+      tags: ["Dự án"]
+      summary: "Báo trở ngại cho PM"
+      operationId: "blocker"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"},{"$ref":"#/components/parameters/Match"}]
+      requestBody:
+        required: true
+        content: {"application/json":{"schema":{"$ref":"#/components/schemas/Blocker"}}}
+      responses:
+        '202':
+          description: "Đã tiếp nhận, theo dõi tác vụ"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Accepted"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '412': {"$ref":"#/components/responses/E412"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /internships/{id}/channels:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    get:
+      tags: ["Trao đổi"]
+      summary: "Xem các kênh được phép"
+      operationId: "channels"
+      responses:
+        '200':
+          description: "Thành công"
+          content:
+            application/json: {"schema":{"type":"array","items":{"$ref":"#/components/schemas/Channel"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /internships/{id}/channels/{channel_id}/posts:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}},{"name":"channel_id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    get:
+      tags: ["Trao đổi"]
+      summary: "Đọc tin nhắn theo quyền"
+      operationId: "posts"
+      responses:
+        '200':
+          description: "Thành công"
+          content:
+            application/json: {"schema":{"type":"array","items":{"$ref":"#/components/schemas/Message"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+    post:
+      tags: ["Trao đổi"]
+      summary: "Trao đổi theo kênh"
+      operationId: "post"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"},{"$ref":"#/components/parameters/Match"}]
+      requestBody:
+        required: true
+        content: {"application/json":{"schema":{"$ref":"#/components/schemas/PostInput"}}}
+      responses:
+        '202':
+          description: "Đã tiếp nhận, theo dõi tác vụ"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Accepted"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '412': {"$ref":"#/components/responses/E412"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /internships/{id}/channels/{channel_id}/read:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}},{"name":"channel_id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    post:
+      tags: ["Trao đổi"]
+      summary: "Cập nhật vị trí đã đọc"
+      operationId: "markChannelRead"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"},{"$ref":"#/components/parameters/Match"}]
+      requestBody:
+        required: true
+        content: {"application/json":{"schema":{"$ref":"#/components/schemas/ReadPost"}}}
+      responses:
+        '200':
+          description: "Thành công"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Channel"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '412': {"$ref":"#/components/responses/E412"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /internships/{id}/meetings:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    get:
+      tags: ["Trao đổi"]
+      summary: "Xem các cuộc họp"
+      operationId: "meetings"
+      responses:
+        '200':
+          description: "Thành công"
+          content:
+            application/json: {"schema":{"type":"array","items":{"$ref":"#/components/schemas/Meeting"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+    post:
+      tags: ["Trao đổi"]
+      summary: "Tổ chức cuộc họp bằng văn bản"
+      operationId: "startMeeting"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"},{"$ref":"#/components/parameters/Match"}]
+      requestBody:
+        required: true
+        content: {"application/json":{"schema":{"$ref":"#/components/schemas/MeetingInput"}}}
+      responses:
+        '202':
+          description: "Đã tiếp nhận, theo dõi tác vụ"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Accepted"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '412': {"$ref":"#/components/responses/E412"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /internships/{id}/meetings/{meeting_id}:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}},{"name":"meeting_id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    get:
+      tags: ["Trao đổi"]
+      summary: "Xem biên bản đã công bố"
+      operationId: "meeting"
+      responses:
+        '200':
+          description: "Thành công"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Meeting"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /internships/{id}/assets:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    get:
+      tags: ["Tài liệu"]
+      summary: "Liệt kê tài liệu và tệp được phép"
+      operationId: "assets"
+      responses:
+        '200':
+          description: "Thành công"
+          content: {"application/json":{"schema":{"type":"array","items":{"$ref":"#/components/schemas/Asset"}}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /internships/{id}/assets/{asset_id}:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}},{"name":"asset_id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    get:
+      tags: ["Tài liệu"]
+      summary: "Đọc tệp công khai theo phiên bản"
+      operationId: "asset"
+      responses:
+        '200':
+          description: "Thành công"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/AssetContent"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /sessions/{id}/imports/preview:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    post:
+      tags: ["Tài liệu"]
+      summary: "Xem trước tệp tại commit đã chọn"
+      operationId: "preview"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"},{"$ref":"#/components/parameters/Match"}]
+      requestBody:
+        required: true
+        content: {"application/json":{"schema":{"$ref":"#/components/schemas/ImportInput"}}}
+      responses:
+        '200':
+          description: "Thành công"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Preview"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '412': {"$ref":"#/components/responses/E412"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /sessions/{id}/imports/{import_id}/confirm:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}},{"name":"import_id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    post:
+      tags: ["Tài liệu"]
+      summary: "Xác nhận quyền và nội dung nhập"
+      operationId: "confirmImport"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"},{"$ref":"#/components/parameters/Match"}]
+      responses:
+        '201':
+          description: "Đã tạo"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/ImportRef"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '412': {"$ref":"#/components/responses/E412"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /internships/{id}/events:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    get:
+      tags: ["Sự kiện"]
+      summary: "Xem sự kiện đã công bố"
+      operationId: "events"
+      responses:
+        '200':
+          description: "Thành công"
+          content: {"application/json":{"schema":{"type":"array","items":{"$ref":"#/components/schemas/Event"}}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /internships/{id}/notifications:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    get:
+      tags: ["Sự kiện"]
+      summary: "Liệt kê thông báo theo quyền"
+      operationId: "notifications"
+      responses:
+        '200':
+          description: "Thành công"
+          content:
+            application/json: {"schema":{"type":"array","items":{"$ref":"#/components/schemas/Notification"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /internships/{id}/notifications/{notification_id}/read:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}},{"name":"notification_id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    post:
+      tags: ["Sự kiện"]
+      summary: "Đánh dấu đã đọc"
+      operationId: "markRead"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"},{"$ref":"#/components/parameters/Match"}]
+      responses:
+        '200':
+          description: "Thành công"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Notification"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '412': {"$ref":"#/components/responses/E412"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /internships/{id}/changes:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    get:
+      tags: ["Sự kiện"]
+      summary: "Xem các yêu cầu thay đổi"
+      operationId: "changes"
+      responses:
+        '200':
+          description: "Thành công"
+          content:
+            application/json: {"schema":{"type":"array","items":{"$ref":"#/components/schemas/Change"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /internships/{id}/tasks/{task_id}/changes:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}},{"name":"task_id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    post:
+      tags: ["Sự kiện"]
+      summary: "Ghi nhận nhu cầu thay đổi"
+      operationId: "requestChange"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"},{"$ref":"#/components/parameters/Match"}]
+      requestBody:
+        required: true
+        content: {"application/json":{"schema":{"$ref":"#/components/schemas/ChangeInput"}}}
+      responses:
+        '201':
+          description: "Đã tạo"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Change"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '412': {"$ref":"#/components/responses/E412"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /internships/{id}/changes/{change_id}/impact:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}},{"name":"change_id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    post:
+      tags: ["Sự kiện"]
+      summary: "Gửi phân tích ảnh hưởng"
+      operationId: "impact"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"},{"$ref":"#/components/parameters/Match"}]
+      requestBody:
+        required: true
+        content: {"application/json":{"schema":{"$ref":"#/components/schemas/Impact"}}}
+      responses:
+        '200':
+          description: "Thành công"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Change"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '412': {"$ref":"#/components/responses/E412"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /internships/{id}/changes/{change_id}/respond:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}},{"name":"change_id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    post:
+      tags: ["Sự kiện"]
+      summary: "Đề nghị xử lý theo nhánh duyệt"
+      operationId: "respondToChange"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"},{"$ref":"#/components/parameters/Match"}]
+      requestBody:
+        required: true
+        content: {"application/json":{"schema":{"$ref":"#/components/schemas/Choice"}}}
+      responses:
+        '202':
+          description: "Đã tiếp nhận, theo dõi tác vụ"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Accepted"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '412': {"$ref":"#/components/responses/E412"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /internships/{id}/issues:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    get:
+      tags: ["Sự kiện"]
+      summary: "Liệt kê phiếu có bằng chứng"
+      operationId: "issues"
+      responses:
+        '200':
+          description: "Thành công"
+          content: {"application/json":{"schema":{"type":"array","items":{"$ref":"#/components/schemas/Issue"}}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /internships/{id}/issues/{issue_id}:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}},{"name":"issue_id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    get:
+      tags: ["Sự kiện"]
+      summary: "Đọc phiếu và nguồn sai lệch"
+      operationId: "issue"
+      responses:
+        '200':
+          description: "Thành công"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Issue"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /internships/{id}/issues/{issue_id}/fixes:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}},{"name":"issue_id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    post:
+      tags: ["Sự kiện"]
+      summary: "Gắn bản sửa vào phiếu"
+      operationId: "fix"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"},{"$ref":"#/components/parameters/Match"}]
+      requestBody:
+        required: true
+        content: {"application/json":{"schema":{"$ref":"#/components/schemas/Fix"}}}
+      responses:
+        '201':
+          description: "Đã tạo"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Issue"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '412': {"$ref":"#/components/responses/E412"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /internships/{id}/issues/{issue_id}/recheck:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}},{"name":"issue_id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    post:
+      tags: ["Sự kiện"]
+      summary: "Yêu cầu Tester đối chiếu lại"
+      operationId: "recheck"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"},{"$ref":"#/components/parameters/Match"}]
+      responses:
+        '202':
+          description: "Đã tiếp nhận, theo dõi tác vụ"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Accepted"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '412': {"$ref":"#/components/responses/E412"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /internships/{id}/sprints/{sprint_id}/summary:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}},{"name":"sprint_id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    get:
+      tags: ["Đánh giá"]
+      summary: "Xem tổng kết sprint"
+      operationId: "sprintSummary"
+      responses:
+        '200':
+          description: "Thành công"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Summary"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+    post:
+      tags: ["Đánh giá"]
+      summary: "Đề nghị tổng kết sprint"
+      operationId: "summarize"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"},{"$ref":"#/components/parameters/Match"}]
+      requestBody:
+        required: true
+        content: {"application/json":{"schema":{"$ref":"#/components/schemas/SummaryInput"}}}
+      responses:
+        '202':
+          description: "Đã tiếp nhận, theo dõi tác vụ"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Accepted"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '412': {"$ref":"#/components/responses/E412"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /internships/{id}/check-ins:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    post:
+      tags: ["Đánh giá"]
+      summary: "Trao đổi riêng với Supervisor"
+      operationId: "checkIn"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"},{"$ref":"#/components/parameters/Match"}]
+      requestBody:
+        required: true
+        content: {"application/json":{"schema":{"$ref":"#/components/schemas/Text"}}}
+      responses:
+        '202':
+          description: "Đã tiếp nhận, theo dõi tác vụ"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Accepted"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '412': {"$ref":"#/components/responses/E412"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /internships/{id}/evaluations:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    get:
+      tags: ["Đánh giá"]
+      summary: "Xem các đánh giá trong kỳ"
+      operationId: "evaluations"
+      responses:
+        '200':
+          description: "Thành công"
+          content:
+            application/json: {"schema":{"type":"array","items":{"$ref":"#/components/schemas/Evaluation"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+    post:
+      tags: ["Đánh giá"]
+      summary: "Yêu cầu nháp hoặc chốt sau giải trình"
+      operationId: "evaluate"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"},{"$ref":"#/components/parameters/Match"}]
+      requestBody:
+        required: true
+        content: {"application/json":{"schema":{"$ref":"#/components/schemas/EvaluationInput"}}}
+      responses:
+        '202':
+          description: "Đã tiếp nhận, theo dõi tác vụ"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Accepted"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '412': {"$ref":"#/components/responses/E412"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /internships/{id}/evaluations/{evaluation_id}:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}},{"name":"evaluation_id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    get:
+      tags: ["Đánh giá"]
+      summary: "Xem căn cứ được phép"
+      operationId: "evaluation"
+      responses:
+        '200':
+          description: "Thành công"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Evaluation"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /internships/{id}/evaluations/{evaluation_id}/responses:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}},{"name":"evaluation_id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    post:
+      tags: ["Đánh giá"]
+      summary: "Gửi giải trình"
+      operationId: "respondToEvaluation"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"},{"$ref":"#/components/parameters/Match"}]
+      requestBody:
+        required: true
+        content: {"application/json":{"schema":{"$ref":"#/components/schemas/ResponseInput"}}}
+      responses:
+        '201':
+          description: "Đã tạo"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Response"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '412': {"$ref":"#/components/responses/E412"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /practice/exercises:
+    get:
+      tags: ["Practice"]
+      summary: "Xem danh sách bài tập"
+      operationId: "exercises"
+      responses:
+        '200':
+          description: "Thành công"
+          content:
+            application/json: {"schema":{"type":"array","items":{"$ref":"#/components/schemas/Exercise"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /practice:
+    get:
+      tags: ["Practice"]
+      summary: "Xem lịch sử luyện riêng"
+      operationId: "practiceRuns"
+      responses:
+        '200':
+          description: "Thành công"
+          content: {"application/json":{"schema":{"type":"array","items":{"$ref":"#/components/schemas/Run"}}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+    post:
+      tags: ["Practice"]
+      summary: "Mở buổi luyện riêng"
+      operationId: "createPractice"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"}]
+      requestBody:
+        required: true
+        content: {"application/json":{"schema":{"$ref":"#/components/schemas/NewPractice"}}}
+      responses:
+        '201':
+          description: "Đã tạo"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Run"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /practice/{run_id}:
+    parameters: [{"name":"run_id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    get:
+      tags: ["Practice"]
+      summary: "Mở lại buổi luyện"
+      operationId: "practice"
+      responses:
+        '200':
+          description: "Thành công"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Run"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /practice/{run_id}/turns:
+    parameters: [{"name":"run_id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    post:
+      tags: ["Practice"]
+      summary: "Gửi câu trả lời cho Mentor"
+      operationId: "practiceTurn"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"},{"$ref":"#/components/parameters/Match"}]
+      requestBody:
+        required: true
+        content: {"application/json":{"schema":{"$ref":"#/components/schemas/Answer"}}}
+      responses:
+        '202':
+          description: "Đã tiếp nhận, theo dõi tác vụ"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Accepted"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '412': {"$ref":"#/components/responses/E412"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /practice/{run_id}/finish:
+    parameters: [{"name":"run_id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    post:
+      tags: ["Practice"]
+      summary: "Kết thúc buổi luyện"
+      operationId: "finishPractice"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"},{"$ref":"#/components/parameters/Match"}]
+      responses:
+        '202':
+          description: "Đã tiếp nhận, theo dõi tác vụ"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Accepted"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '412': {"$ref":"#/components/responses/E412"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /internships/{id}/checkpoints:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    get:
+      tags: ["Practice"]
+      summary: "Liệt kê mốc ổn định của chủ"
+      operationId: "checkpoints"
+      responses:
+        '200':
+          description: "Thành công"
+          content:
+            application/json: {"schema":{"type":"array","items":{"$ref":"#/components/schemas/Checkpoint"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+    post:
+      tags: ["Practice"]
+      summary: "Tạo mốc tại sự kiện hợp lệ"
+      operationId: "createCheckpoint"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"},{"$ref":"#/components/parameters/Match"}]
+      requestBody:
+        required: true
+        content: {"application/json":{"schema":{"$ref":"#/components/schemas/CheckpointInput"}}}
+      responses:
+        '201':
+          description: "Đã tạo"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Checkpoint"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '412': {"$ref":"#/components/responses/E412"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /practice/replay:
+    post:
+      tags: ["Practice"]
+      summary: "Mở nhánh thử quyết định"
+      operationId: "replay"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"}]
+      requestBody:
+        required: true
+        content: {"application/json":{"schema":{"$ref":"#/components/schemas/ReplayInput"}}}
+      responses:
+        '201':
+          description: "Đã tạo"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Branch"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /practice/{run_id}/comparison:
+    parameters: [{"name":"run_id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    get:
+      tags: ["Practice"]
+      summary: "So sánh hệ quả công khai"
+      operationId: "comparison"
+      responses:
+        '200':
+          description: "Thành công"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Comparison"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /me/consents:
+    get:
+      tags: ["Tiến bộ"]
+      summary: "Xem mục đích đã đồng ý"
+      operationId: "consents"
+      responses:
+        '200':
+          description: "Thành công"
+          content:
+            application/json: {"schema":{"type":"array","items":{"$ref":"#/components/schemas/Consent"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+    post:
+      tags: ["Tiến bộ"]
+      summary: "Ghi đồng ý theo nguồn"
+      operationId: "consent"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"},{"$ref":"#/components/parameters/Match"}]
+      requestBody:
+        required: true
+        content: {"application/json":{"schema":{"$ref":"#/components/schemas/ConsentInput"}}}
+      responses:
+        '201':
+          description: "Đã tạo"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Consent"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '412': {"$ref":"#/components/responses/E412"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /me/consents/{consent_id}:
+    parameters: [{"name":"consent_id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    delete:
+      tags: ["Tiến bộ"]
+      summary: "Chặn truy xuất và xử lý thu hồi"
+      operationId: "revokeConsent"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"},{"$ref":"#/components/parameters/Match"}]
+      responses:
+        '202':
+          description: "Đã tiếp nhận, theo dõi tác vụ"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Accepted"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '412': {"$ref":"#/components/responses/E412"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /me/memory:
+    delete:
+      tags: ["Tiến bộ"]
+      summary: "Chặn đọc và xóa bản sao ghi nhớ"
+      operationId: "clearMemory"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"},{"$ref":"#/components/parameters/Match"}]
+      responses:
+        '202':
+          description: "Đã tiếp nhận, theo dõi tác vụ"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Accepted"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '412': {"$ref":"#/components/responses/E412"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /me/skills:
+    get:
+      tags: ["Tiến bộ"]
+      summary: "Xem kỹ năng theo nguồn"
+      operationId: "skills"
+      responses:
+        '200':
+          description: "Thành công"
+          content: {"application/json":{"schema":{"type":"array","items":{"$ref":"#/components/schemas/Skill"}}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /me/progress:
+    get:
+      tags: ["Tiến bộ"]
+      summary: "Xem tiến bộ theo tiêu chí tương thích"
+      operationId: "progress"
+      responses:
+        '200':
+          description: "Thành công"
+          content:
+            application/json: {"schema":{"type":"array","items":{"$ref":"#/components/schemas/Progress"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /me/recommendations:
+    get:
+      tags: ["Tiến bộ"]
+      summary: "Xem gợi ý có căn cứ"
+      operationId: "recommendations"
+      responses:
+        '200':
+          description: "Thành công"
+          content:
+            application/json: {"schema":{"type":"array","items":{"$ref":"#/components/schemas/Recommendation"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /me/recommendations/{id}/respond:
+    parameters: [{"name":"id","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    post:
+      tags: ["Tiến bộ"]
+      summary: "Chọn hoặc bỏ qua gợi ý"
+      operationId: "respondToRecommendation"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"},{"$ref":"#/components/parameters/Match"}]
+      requestBody:
+        required: true
+        content: {"application/json":{"schema":{"$ref":"#/components/schemas/Decision"}}}
+      responses:
+        '200':
+          description: "Thành công"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Recommendation"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '412': {"$ref":"#/components/responses/E412"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /operations/{op}:
+    parameters: [{"name":"op","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    get:
+      tags: ["Tác vụ"]
+      summary: "Theo dõi tác vụ được phép"
+      operationId: "operation"
+      responses:
+        '200':
+          description: "Thành công"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Operation"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+  /operations/{op}/retry:
+    parameters: [{"name":"op","in":"path","required":true,"schema":{"type":"string","format":"uuid"}}]
+    post:
+      tags: ["Tác vụ"]
+      summary: "Thử lại đúng lượt đã lỗi"
+      operationId: "retryOperation"
+      parameters: [{"$ref":"#/components/parameters/CSRF"},{"$ref":"#/components/parameters/Key"},{"$ref":"#/components/parameters/Match"}]
+      requestBody:
+        required: true
+        content: {"application/json":{"schema":{"$ref":"#/components/schemas/Retry"}}}
+      responses:
+        '202':
+          description: "Đã tiếp nhận, theo dõi tác vụ"
+          content: {"application/json":{"schema":{"$ref":"#/components/schemas/Accepted"}}}
+        '401': {"$ref":"#/components/responses/E401"}
+        '403': {"$ref":"#/components/responses/E403"}
+        '404': {"$ref":"#/components/responses/E404"}
+        '409': {"$ref":"#/components/responses/E409"}
+        '412': {"$ref":"#/components/responses/E412"}
+        '422': {"$ref":"#/components/responses/E422"}
+        '503': {"$ref":"#/components/responses/E503"}
+components:
+  securitySchemes: {"sessionCookie":{"type":"apiKey","in":"cookie","name":"worksim_session"}}
+  parameters:
+    CSRF:
+      name: "X-CSRF-Token"
+      in: "header"
+      description: "Token nhận từ phiên đăng nhập."
+      required: true
+      schema: {"type":"string","minLength":1}
+    Key:
+      name: "Idempotency-Key"
+      in: "header"
+      description: "Khóa cho một ý định ghi. Retry dùng retry_key của tác vụ."
+      required: true
+      schema: {"type":"string","minLength":1}
+    Match:
+      name: "If-Match"
+      in: "header"
+      description: "Revision hiện tại của đối tượng cha, trong dấu ngoặc kép."
+      required: true
+      schema: {"type":"string","pattern":"^\"[0-9]+\"$"}
+  responses:
+    E401:
+      description: "Cần đăng nhập"
+      content: {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+    E403:
+      description: "Origin hoặc CSRF không hợp lệ"
+      content: {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+    E404:
+      description: "Không tìm thấy hoặc không thuộc chủ"
+      content: {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+    E409:
+      description: "Xung đột trạng thái hoặc khóa"
+      content: {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+    E412:
+      description: "Revision cũ"
+      content: {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+    E422:
+      description: "Đầu vào không hợp lệ"
+      content: {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+    E503:
+      description: "Dịch vụ tạm thời không sẵn sàng"
+      content: {"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}
+  schemas:
+    Credentials:
+      type: "object"
+      additionalProperties: false
+      required: ["username","password"]
+      properties:
+        username: {"type":"string","minLength":1}
+        password: {"type":"string","minLength":1,"format":"password","writeOnly":true}
+    User:
+      type: "object"
+      additionalProperties: false
+      required: ["id","username"]
+      properties:
+        id: {"type":"string","format":"uuid"}
+        username: {"type":"string","minLength":1}
+    Login:
+      type: "object"
+      additionalProperties: false
+      required: ["user","csrf_token","revision"]
+      properties:
+        user: {"$ref":"#/components/schemas/User"}
+        csrf_token: {"type":"string","minLength":1}
+        revision: {"type":"integer","minimum":0}
+    Profile:
+      type: "object"
+      additionalProperties: false
+      required: ["goals","experience","revision"]
+      properties:
+        goals: {"type":"array","items":{"type":"string","minLength":1}}
+        experience: {"type":"string","minLength":1}
+        revision: {"type":"integer","minimum":0}
+    EditProfile:
+      type: "object"
+      additionalProperties: false
+      properties:
+        goals: {"type":"array","items":{"type":"string","minLength":1}}
+        experience: {"type":"string","minLength":1}
+      minProperties: 1
+    Intake:
+      type: "object"
+      additionalProperties: false
+      required: ["answers"]
+      properties:
+        answers: {"type":"array","items":{"type":"string","minLength":1}}
+    IntakeResult:
+      type: "object"
+      additionalProperties: false
+      required: ["id","support_level","reason"]
+      properties:
+        id: {"type":"string","format":"uuid"}
+        support_level: {"type":"string","minLength":1}
+        reason: {"type":"string","minLength":1}
+    Template:
+      type: "object"
+      additionalProperties: false
+      required: ["code","version","title","duration_minutes"]
+      properties:
+        code: {"type":"string","minLength":1}
+        version: {"type":"integer","minimum":1,"nullable":true}
+        title: {"type":"string","minLength":1}
+        duration_minutes: {"type":"integer","minimum":1,"nullable":true}
+    NewSession:
+      type: "object"
+      additionalProperties: false
+      required: ["template_code","template_version"]
+      properties:
+        template_code: {"type":"string","enum":["BE-101"]}
+        template_version: {"type":"integer","minimum":1,"nullable":true}
+    Session:
+      type: "object"
+      additionalProperties: false
+      required: ["id","state","revision","ticket"]
+      properties:
+        id: {"type":"string","format":"uuid"}
+        state: {"$ref":"#/components/schemas/SessionState"}
+        revision: {"type":"integer","minimum":0}
+        ticket: {"type":"string","minLength":1}
+        cases_schema: {"type":"object"}
+        active_operation: {"$ref":"#/components/schemas/Operation"}
+        latest_version: {"type":"integer","minimum":1,"nullable":true}
+        next_actions: {"type":"array","items":{"type":"string","minLength":1}}
+      description: "Phiên độc lập hoặc một task đã giao. Khi còn tác vụ, active_operation chứa operation_id để tiếp tục theo dõi sau khi tải lại."
+    History:
+      type: "object"
+      additionalProperties: false
+      required: ["items"]
+      properties:
+        items: {"type":"array","items":{"$ref":"#/components/schemas/Session"}}
+        next_cursor: {"type":"string","nullable":true}
+    Started:
+      type: "object"
+      additionalProperties: false
+      required: ["state","revision"]
+      properties:
+        state: {"type":"string","enum":["IN_PROGRESS"]}
+        revision: {"type":"integer","minimum":0}
+    Message:
+      type: "object"
+      additionalProperties: false
+      required: ["id","author","text"]
+      properties:
+        id: {"type":"string","format":"uuid"}
+        author: {"type":"string","minLength":1}
+        text: {"type":"string","minLength":1}
+        task_id: {"type":"string","format":"uuid"}
+    Text:
+      type: "object"
+      additionalProperties: false
+      required: ["text"]
+      properties:
+        text: {"type":"string","minLength":1}
+    Question:
+      type: "object"
+      additionalProperties: false
+      required: ["operation_id","message_id"]
+      properties:
+        operation_id: {"type":"string","format":"uuid"}
+        message_id: {"type":"string","format":"uuid"}
+    Submitted:
+      type: "object"
+      additionalProperties: false
+      required: ["operation_id","version","state","revision"]
+      properties:
+        operation_id: {"type":"string","format":"uuid"}
+        version: {"type":"integer","minimum":1,"nullable":true}
+        state: {"type":"string","enum":["IN_REVIEW"]}
+        revision: {"type":"integer","minimum":0}
+    Submission:
+      type: "object"
+      additionalProperties: false
+      required: ["version","code","cases","defenses"]
+      properties:
+        version: {"type":"integer","minimum":1,"nullable":true}
+        code: {"type":"string","minLength":1}
+        cases: {"type":"array","items":{"$ref":"#/components/schemas/Case"}}
+        review: {"$ref":"#/components/schemas/Review"}
+        defenses: {"type":"array","items":{"$ref":"#/components/schemas/Explanation"}}
+    Review:
+      type: "object"
+      additionalProperties: false
+      required: ["findings","question"]
+      properties:
+        findings: {"type":"array","items":{"$ref":"#/components/schemas/Evidence"}}
+        question: {"type":"string","minLength":1}
+    Explanation:
+      type: "object"
+      additionalProperties: false
+      required: ["answer"]
+      properties:
+        answer: {"type":"string","minLength":1}
+        decision: {"type":"string","minLength":1}
+    Answer:
+      type: "object"
+      additionalProperties: false
+      required: ["answer"]
+      properties:
+        answer: {"type":"string","minLength":1}
+    Defense:
+      type: "object"
+      additionalProperties: false
+      required: ["operation_id","defense_id"]
+      properties:
+        operation_id: {"type":"string","format":"uuid"}
+        defense_id: {"type":"string","format":"uuid"}
+    Retry:
+      type: "object"
+      additionalProperties: false
+      required: ["attempt"]
+      properties:
+        attempt: {"type":"integer","minimum":1,"nullable":true}
+    Accepted:
+      type: "object"
+      additionalProperties: false
+      required: ["operation_id"]
+      properties:
+        operation_id: {"type":"string","format":"uuid"}
+    Operation:
+      type: "object"
+      additionalProperties: false
+      required: ["operation_id","status","attempt","deadline","revision"]
+      properties:
+        operation_id: {"type":"string","format":"uuid"}
+        status: {"type":"string","enum":["PENDING","SUCCEEDED","RETRYABLE","SUPERSEDED"]}
+        attempt: {"type":"integer","minimum":1,"nullable":true}
+        deadline: {"type":"string","format":"date-time"}
+        retry_key: {"type":"string","minLength":1}
+        error_code: {"type":"string","minLength":1}
+        result_ref: {"type":"string","minLength":1}
+        revision: {"type":"integer","minimum":0}
+      description: "Chỉ trả retry_key cho chủ khi RETRYABLE. revision dùng cho If-Match khi thử lại."
+    Report:
+      type: "object"
+      additionalProperties: false
+      required: ["evidence","changes","next_step"]
+      properties:
+        evidence: {"type":"array","items":{"$ref":"#/components/schemas/Evidence"}}
+        changes: {"type":"array","items":{"type":"string","minLength":1}}
+        next_step: {"type":"string","minLength":1}
+    Evidence:
+      type: "object"
+      additionalProperties: false
+      required: ["rule","source_ref","version","finding"]
+      properties:
+        rule: {"type":"string","minLength":1}
+        source_ref: {"type":"string","minLength":1}
+        version: {"type":"integer","minimum":1,"nullable":true}
+        finding: {"type":"string","minLength":1}
+    Project:
+      type: "object"
+      additionalProperties: false
+      required: ["version","company","project","roster"]
+      properties:
+        version: {"type":"string","minLength":1}
+        company: {"type":"string","minLength":1}
+        project: {"type":"string","minLength":1}
+        roster: {"type":"array","items":{"$ref":"#/components/schemas/Member"}}
+    Member:
+      type: "object"
+      additionalProperties: false
+      required: ["name","role"]
+      properties:
+        name: {"type":"string","minLength":1}
+        role: {"type":"string","minLength":1}
+    NewInternship:
+      type: "object"
+      additionalProperties: false
+      required: ["project_version","days","support_level","goal"]
+      properties:
+        project_version: {"type":"string","minLength":1}
+        days: {"type":"integer","minimum":3,"maximum":7}
+        support_level: {"type":"string","minLength":1}
+        goal: {"type":"string","minLength":1}
+    Internship:
+      type: "object"
+      additionalProperties: false
+      required: ["id","state","revision","roster","checklist","clock","next_actions"]
+      properties:
+        id: {"type":"string","format":"uuid"}
+        state: {"type":"string","enum":["ONBOARDING","ACTIVE","FINAL_REVIEW","CLOSED"]}
+        revision: {"type":"integer","minimum":0}
+        roster: {"type":"array","items":{"$ref":"#/components/schemas/Member"}}
+        checklist: {"type":"array","items":{"type":"string","minLength":1}}
+        clock: {"$ref":"#/components/schemas/Clock"}
+        next_actions: {"type":"array","items":{"type":"string","minLength":1}}
+        active_operation: {"$ref":"#/components/schemas/Operation"}
+    ChecklistItem:
+      type: "object"
+      additionalProperties: false
+      required: ["item_code"]
+      properties:
+        item_code: {"type":"string","minLength":1}
+    Dashboard:
+      type: "object"
+      additionalProperties: false
+      required: ["tasks","clock","unread","blockers"]
+      properties:
+        sprint_id: {"type":"string","format":"uuid"}
+        tasks: {"type":"array","items":{"$ref":"#/components/schemas/Task"}}
+        clock: {"$ref":"#/components/schemas/Clock"}
+        unread: {"type":"integer","minimum":0}
+        blockers: {"type":"array","items":{"type":"string","minLength":1}}
+    ClockInput:
+      type: "object"
+      additionalProperties: false
+      required: ["action"]
+      properties:
+        action: {"type":"string","enum":["heartbeat","advance_day"]}
+        confirmed: {"type":"boolean"}
+      description: "Chỉ advance_day với confirmed=true mới đổi ngày. Không nhận thời gian do client tự tính."
+    Clock:
+      type: "object"
+      additionalProperties: false
+      required: ["tick","day"]
+      properties:
+        tick: {"type":"integer","minimum":0}
+        day: {"type":"integer","minimum":1,"nullable":true}
+    Sprint:
+      type: "object"
+      additionalProperties: false
+      required: ["id","state","ordinal","revision"]
+      properties:
+        id: {"type":"string","format":"uuid"}
+        state: {"type":"string","enum":["PLANNED","ACTIVE","REVIEW","CLOSED"]}
+        ordinal: {"type":"integer","minimum":1,"nullable":true}
+        revision: {"type":"integer","minimum":0}
+    Task:
+      type: "object"
+      additionalProperties: false
+      required: ["id","code","priority","dependencies","state","due_tick","revision"]
+      properties:
+        id: {"type":"string","format":"uuid"}
+        code: {"type":"string","minLength":1}
+        priority: {"type":"integer","minimum":0}
+        dependencies: {"type":"array","items":{"type":"string","format":"uuid"}}
+        state: {"type":"string","minLength":1}
+        due_tick: {"type":"integer","minimum":0}
+        estimate: {"type":"integer","minimum":0}
+        revision: {"type":"integer","minimum":0}
+        session_id: {"type":"string","format":"uuid"}
+    Assignment:
+      type: "object"
+      additionalProperties: false
+      required: ["session_id"]
+      properties:
+        session_id: {"type":"string","format":"uuid"}
+    Estimate:
+      type: "object"
+      additionalProperties: false
+      required: ["estimate"]
+      properties:
+        estimate: {"type":"integer","minimum":0}
+        impact: {"type":"string","minLength":1}
+    Blocker:
+      type: "object"
+      additionalProperties: false
+      required: ["text"]
+      properties:
+        text: {"type":"string","minLength":1}
+        resolved: {"type":"boolean"}
+    Channel:
+      type: "object"
+      additionalProperties: false
+      required: ["id","name","unread","revision"]
+      properties:
+        id: {"type":"string","format":"uuid"}
+        name: {"type":"string","minLength":1}
+        unread: {"type":"integer","minimum":0}
+        revision: {"type":"integer","minimum":0}
+    PostInput:
+      type: "object"
+      additionalProperties: false
+      required: ["text"]
+      properties:
+        text: {"type":"string","minLength":1}
+        task_id: {"type":"string","format":"uuid"}
+    ReadPost:
+      type: "object"
+      additionalProperties: false
+      required: ["last_read_post_id"]
+      properties:
+        last_read_post_id: {"type":"string","format":"uuid"}
+    Meeting:
+      type: "object"
+      additionalProperties: false
+      required: ["id","kind","channel_id"]
+      properties:
+        id: {"type":"string","format":"uuid"}
+        kind: {"type":"string","minLength":1}
+        channel_id: {"type":"string","format":"uuid"}
+        minutes: {"type":"array","items":{"$ref":"#/components/schemas/Message"}}
+    MeetingInput:
+      type: "object"
+      additionalProperties: false
+      required: ["kind","channel_id","text"]
+      properties:
+        kind: {"type":"string","minLength":1}
+        channel_id: {"type":"string","format":"uuid"}
+        text: {"type":"string","minLength":1}
+    Asset:
+      type: "object"
+      additionalProperties: false
+      required: ["id","name","version"]
+      properties:
+        id: {"type":"string","format":"uuid"}
+        name: {"type":"string","minLength":1}
+        version: {"type":"string","minLength":1}
+    AssetContent:
+      type: "object"
+      additionalProperties: false
+      required: ["id","name","version","content"]
+      properties:
+        id: {"type":"string","format":"uuid"}
+        name: {"type":"string","minLength":1}
+        version: {"type":"string","minLength":1}
+        content: {"type":"string"}
+    ImportInput:
+      type: "object"
+      additionalProperties: false
+      required: ["repo_ref","commit_sha","paths"]
+      properties:
+        repo_ref: {"type":"string","minLength":1}
+        commit_sha: {"type":"string","minLength":1}
+        paths:
+          type: "array"
+          items: {"type":"string","minLength":1}
+          minItems: 1
+    Preview:
+      type: "object"
+      additionalProperties: false
+      required: ["import_id","commit_sha","files"]
+      properties:
+        import_id: {"type":"string","format":"uuid"}
+        commit_sha: {"type":"string","minLength":1}
+        files: {"type":"array","items":{"$ref":"#/components/schemas/File"},"minItems":1}
+    File:
+      type: "object"
+      additionalProperties: false
+      required: ["path","content"]
+      properties:
+        path: {"type":"string","minLength":1}
+        content: {"type":"string"}
+    ImportRef:
+      type: "object"
+      additionalProperties: false
+      required: ["import_id"]
+      properties:
+        import_id: {"type":"string","format":"uuid"}
+    Event:
+      type: "object"
+      additionalProperties: false
+      required: ["id","kind","description"]
+      properties:
+        id: {"type":"string","format":"uuid"}
+        kind: {"type":"string","minLength":1}
+        description: {"type":"string","minLength":1}
+        task_id: {"type":"string","format":"uuid"}
+    Notification:
+      type: "object"
+      additionalProperties: false
+      required: ["id","event_id","read"]
+      properties:
+        id: {"type":"string","format":"uuid"}
+        event_id: {"type":"string","format":"uuid"}
+        read: {"type":"boolean"}
+    Change:
+      type: "object"
+      additionalProperties: false
+      required: ["id","task_id","revision","state","proposal"]
+      properties:
+        id: {"type":"string","format":"uuid"}
+        task_id: {"type":"string","format":"uuid"}
+        revision: {"type":"integer","minimum":0}
+        state: {"type":"string","enum":["PROPOSED","ASSESSED","APPROVED","DEFERRED"]}
+        proposal: {"type":"string","minLength":1}
+        impact: {"type":"string","minLength":1}
+        reason: {"type":"string","minLength":1}
+    ChangeInput:
+      type: "object"
+      additionalProperties: false
+      required: ["proposal"]
+      properties:
+        proposal: {"type":"string","minLength":1}
+    Impact:
+      type: "object"
+      additionalProperties: false
+      required: ["impact"]
+      properties:
+        impact: {"type":"string","minLength":1}
+    Choice:
+      type: "object"
+      additionalProperties: false
+      required: ["choice"]
+      properties:
+        choice: {"type":"string","minLength":1}
+    Issue:
+      type: "object"
+      additionalProperties: false
+      required: ["id","task_id","state","revision","source_ref","description"]
+      properties:
+        id: {"type":"string","format":"uuid"}
+        task_id: {"type":"string","format":"uuid"}
+        state: {"type":"string","enum":["OPEN","FIX_PROPOSED","VERIFIED"]}
+        revision: {"type":"integer","minimum":0}
+        source_ref: {"type":"string","minLength":1}
+        description: {"type":"string","minLength":1}
+    Fix:
+      type: "object"
+      additionalProperties: false
+      required: ["submission_version","explanation"]
+      properties:
+        submission_version: {"type":"integer","minimum":1,"nullable":true}
+        explanation: {"type":"string","minLength":1}
+      description: "Test thuộc bản nộp bất biến được chọn."
+    Summary:
+      type: "object"
+      additionalProperties: false
+      required: ["id","revision","summary","unfinished"]
+      properties:
+        id: {"type":"string","format":"uuid"}
+        revision: {"type":"integer","minimum":0}
+        summary: {"type":"string","minLength":1}
+        unfinished: {"type":"array","items":{"type":"string","format":"uuid"}}
+    SummaryInput:
+      type: "object"
+      additionalProperties: false
+      required: ["self_review","confirm_unfinished"]
+      properties:
+        self_review: {"type":"string","minLength":1}
+        confirm_unfinished: {"type":"boolean"}
+    Evaluation:
+      type: "object"
+      additionalProperties: false
+      required: ["id","stage","status","revision","evidence"]
+      properties:
+        id: {"type":"string","format":"uuid"}
+        stage: {"type":"string","minLength":1}
+        status: {"type":"string","enum":["DRAFT","NEEDS_EVIDENCE","PUBLISHED"]}
+        revision: {"type":"integer","minimum":0}
+        evidence: {"type":"array","items":{"$ref":"#/components/schemas/Evidence"}}
+        outcome: {"type":"string","enum":["PASSED","NOT_PASSED"]}
+      description: "Chỉ trả outcome khi công bố kết quả cuối kỳ. Chỉ dùng bằng chứng Simulation."
+    EvaluationInput:
+      type: "object"
+      additionalProperties: false
+      required: ["stage","intent","self_review","source_refs"]
+      properties:
+        stage: {"type":"string","minLength":1}
+        intent: {"type":"string","enum":["draft","finalize"]}
+        self_review: {"type":"string","minLength":1}
+        source_refs: {"type":"array","items":{"type":"string","minLength":1}}
+    ResponseInput:
+      type: "object"
+      additionalProperties: false
+      required: ["text"]
+      properties:
+        text: {"type":"string","minLength":1}
+        source_refs: {"type":"array","items":{"type":"string","minLength":1}}
+    Response:
+      type: "object"
+      additionalProperties: false
+      required: ["id","text"]
+      properties:
+        id: {"type":"string","format":"uuid"}
+        text: {"type":"string","minLength":1}
+    Exercise:
+      type: "object"
+      additionalProperties: false
+      required: ["id","topic"]
+      properties:
+        id: {"type":"string","format":"uuid"}
+        topic: {"type":"string","minLength":1}
+    NewPractice:
+      type: "object"
+      additionalProperties: false
+      required: ["kind","topic"]
+      properties:
+        kind: {"type":"string","enum":["guided","exercise","interview"]}
+        topic: {"type":"string","minLength":1}
+        description: {"type":"string","minLength":1}
+        exercise_id: {"type":"string","format":"uuid"}
+    Run:
+      type: "object"
+      additionalProperties: false
+      required: ["id","kind","state","revision","turns"]
+      properties:
+        id: {"type":"string","format":"uuid"}
+        kind: {"type":"string","minLength":1}
+        state: {"type":"string","enum":["OPEN","FINISHED"]}
+        revision: {"type":"integer","minimum":0}
+        turns: {"type":"array","items":{"$ref":"#/components/schemas/Message"}}
+        report: {"type":"string","minLength":1}
+        active_operation: {"$ref":"#/components/schemas/Operation"}
+    Checkpoint:
+      type: "object"
+      additionalProperties: false
+      required: ["id","event_id"]
+      properties:
+        id: {"type":"string","format":"uuid"}
+        event_id: {"type":"string","format":"uuid"}
+    CheckpointInput:
+      type: "object"
+      additionalProperties: false
+      required: ["event_id"]
+      properties:
+        event_id: {"type":"string","format":"uuid"}
+    ReplayInput:
+      type: "object"
+      additionalProperties: false
+      required: ["checkpoint_id","choice"]
+      properties:
+        checkpoint_id: {"type":"string","format":"uuid"}
+        choice: {"type":"string","minLength":1}
+    Branch:
+      type: "object"
+      additionalProperties: false
+      required: ["run_id","branch_id"]
+      properties:
+        run_id: {"type":"string","format":"uuid"}
+        branch_id: {"type":"string","format":"uuid"}
+    Comparison:
+      type: "object"
+      additionalProperties: false
+      required: ["original","alternative"]
+      properties:
+        original: {"type":"string","minLength":1}
+        alternative: {"type":"string","minLength":1}
+    Consent:
+      type: "object"
+      additionalProperties: false
+      required: ["id","purpose","sources","revision"]
+      properties:
+        id: {"type":"string","format":"uuid"}
+        purpose: {"type":"string","minLength":1}
+        sources: {"type":"array","items":{"type":"string","minLength":1},"minItems":1}
+        revision: {"type":"integer","minimum":0}
+    ConsentInput:
+      type: "object"
+      additionalProperties: false
+      required: ["purpose","sources"]
+      properties:
+        purpose: {"type":"string","minLength":1}
+        sources: {"type":"array","items":{"type":"string","minLength":1},"minItems":1}
+    Skill:
+      type: "object"
+      additionalProperties: false
+      required: ["id","name","sources"]
+      properties:
+        id: {"type":"string","format":"uuid"}
+        name: {"type":"string","minLength":1}
+        sources: {"type":"array","items":{"type":"string","minLength":1}}
+    Progress:
+      type: "object"
+      additionalProperties: false
+      required: ["skill_id","source_scope","rubric_version","summary"]
+      properties:
+        skill_id: {"type":"string","format":"uuid"}
+        source_scope: {"type":"string","minLength":1}
+        rubric_version: {"type":"string","minLength":1}
+        summary: {"type":"string","minLength":1}
+    Recommendation:
+      type: "object"
+      additionalProperties: false
+      required: ["id","reason","topic","revision"]
+      properties:
+        id: {"type":"string","format":"uuid"}
+        reason: {"type":"string","minLength":1}
+        topic: {"type":"string","minLength":1}
+        revision: {"type":"integer","minimum":0}
+    Decision:
+      type: "object"
+      additionalProperties: false
+      required: ["accepted"]
+      properties:
+        accepted: {"type":"boolean"}
+    Error:
+      type: "object"
+      additionalProperties: false
+      required: ["error"]
+      properties:
+        error: {"$ref":"#/components/schemas/ErrorDetail"}
+    ErrorDetail:
+      type: "object"
+      additionalProperties: false
+      required: ["code","message","request_id"]
+      properties:
+        code: {"type":"string","minLength":1}
+        message: {"type":"string","minLength":1}
+        request_id: {"type":"string","minLength":1}
+        field: {"type":"string","minLength":1}
+    SessionState:
+      type: "string"
+      enum: ["ASSIGNED","IN_PROGRESS","IN_REVIEW","AWAITING_DEFENSE","CHANGES_REQUESTED","COMPLETED"]
+    Case:
+      type: "object"
+      description: "Mỗi phiên công bố cases_schema riêng. BE-101 yêu cầu status dạng chuỗi, minutes và expected dạng số nguyên. BE-106 dùng allowed và amount trong expected."
+      required: ["expected"]
+      properties:
+        status: {"type":"string","minLength":1}
+        minutes: {"type":"integer"}
+        expected:
+          oneOf: [{"type":"integer"},{"type":"object","additionalProperties":false,"required":["allowed","amount"],"properties":{"allowed":{"type":"boolean"},"amount":{"type":"integer","minimum":0,"nullable":true}}}]
+    SubmissionInput:
+      description: "Chọn đúng một nguồn code. Backend kiểm thêm cases_schema của phiên."
+      oneOf: [{"type":"object","additionalProperties":false,"required":["code","cases"],"properties":{"code":{"type":"string","minLength":1,"pattern":"\\S"},"cases":{"type":"array","items":{"$ref":"#/components/schemas/Case"},"minItems":1}}},{"type":"object","additionalProperties":false,"required":["import_id","cases"],"properties":{"import_id":{"type":"string","format":"uuid"},"cases":{"type":"array","items":{"$ref":"#/components/schemas/Case"},"minItems":1}}}]
+    SessionDetail:
+      allOf: [{"$ref":"#/components/schemas/Session"},{"type":"object","required":["cases_schema","next_actions"],"properties":{"cases_schema":{"type":"object"},"next_actions":{"type":"array","items":{"type":"string","minLength":1}}}}]
