@@ -8,7 +8,7 @@
 | Senior | Phải giảng lại những điều đã có trong video | Chỉ cần duyệt, không phải soạn | Phút người soạn và người duyệt bỏ ra cho một bài |
 | Quản lý | Không biết bài đào tạo có đúng và có ích không | Nội dung có nguồn, có người duyệt | Tỉ lệ nội dung có nguồn |
 
-Đối tượng người học **đã chốt**. Các vấn đề trên vẫn là **giả định**, phải phỏng vấn người dùng để xác nhận (xem [PLANNING](../../planning/PLANNING.md)).
+Đối tượng người học **đã chốt**. Các vấn đề trên vẫn là **giả định**: nhóm không phỏng vấn được người dùng, nên chúng chỉ được kiểm khi có người thử ở mốc 5 (xem [PLANNING](../../planning/PLANNING.md)). Nghiên cứu WorkSim dẫn ([01-problem](../../../WorkSim_docs/research/worksim/01-problem.md)) nói về khó khăn giao tiếp và làm quen môi trường của người mới, **không** nói về video đào tạo.
 
 ### Hai luồng bài học
 
@@ -124,7 +124,7 @@ F1–F6 ứng với các nhánh 2–7 của [mind map](../../mindmap/xuong-tao-b
 |---|---|
 | BR-01 | Không có quyền sử dụng thì không xử lý. Quyền "link công khai" **tắt mặc định** cho tới khi mentor chốt Q2; lúc đó mới bật bằng cấu hình |
 | BR-02 | Bài được giao không phát hành khi chưa được người duyệt. Bài tự hỏi được dùng khi máy tự kiểm đạt, gói ghi rõ `unreviewed` |
-| BR-03 | Không gửi duyệt khi còn nội dung thiếu nguồn hoặc video cũ hơn kịch bản |
+| BR-03 | Không gửi duyệt khi còn nội dung thiếu nguồn, còn ý trái nhau chưa chọn, hoặc video cũ hơn kịch bản |
 | BR-04 | Sửa bài đã phát hành thì bài quay về bản nháp; gói cũ vẫn dùng được |
 | BR-05 | Chạy lại một bước không được âm thầm ghi đè phần người đã sửa |
 | BR-06 | Câu gốc phải trích nguyên văn, không được diễn giải, và ghi rõ lấy từ video nào |

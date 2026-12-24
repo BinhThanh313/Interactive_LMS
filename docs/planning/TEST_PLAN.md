@@ -33,12 +33,12 @@ Hai câu hỏi khác nhau: **hệ thống chạy đúng không** (mục 2, 3) v�
 | TC-15 | US-05b | Từ có cách đọc riêng: âm thanh dùng cách đọc, phụ đề dùng chính tả |
 | TC-16 | US-06 | Mục tiêu nào cũng có câu hỏi; `answer_id` nằm trong lựa chọn |
 | TC-17 | US-06 | Vị trí đáp án đúng không dồn vào một chỗ trên nhiều câu |
-| TC-18 | US-07 | Gửi duyệt khi thiếu nguồn, video cũ, thiếu câu hỏi: đúng mã 409 |
+| TC-18 | US-07 | Gửi duyệt khi thiếu nguồn, video cũ, thiếu câu hỏi, còn ý trái nhau: đúng mã 409 |
 | TC-19 | US-07 | Duyệt khi còn mục không khớp chưa xác nhận: bị chặn |
 | TC-20 | US-07 | Trả lại không ghi chú: bị từ chối; sửa khi `in_review`: bị từ chối |
 | TC-21 | US-08 | Gói hợp lệ theo schema; mọi file trong gói tồn tại |
 | TC-22 | US-08 | Sửa và duyệt lại: phiên bản 2 mới, phiên bản 1 không đổi một byte |
-| TC-23 | US-08 | Bài chưa duyệt: 409, không lộ nội dung |
+| TC-23 | US-08 | Bài được giao chưa duyệt: 409, không lộ nội dung |
 | TC-24 | US-09 | Sinh lại một cảnh: cảnh khác giữ nguyên |
 | TC-25 | US-10 | Từ "giữ nguyên" không bị dịch |
 | TC-26 | US-11 | Phụ đề hỏng: báo đúng dòng |
@@ -87,8 +87,8 @@ Video 1 phút; video dài hơn 1 giờ; hai ngôn ngữ trộn lẫn; nhiều ng
 
 | Số đo | Cách tính | Ngưỡng để làm tiếp |
 |---|---|---|
-| Câu trích đúng | Số câu khớp lời nói / số câu kiểm | `TBD` |
-| Mốc giây đúng | Số câu lệch không quá 3 giây / số câu kiểm | `TBD` |
+| Câu trích đúng | Số câu khớp lời nói / số câu kiểm | ≥ 90% (đề xuất) |
+| Mốc giây đúng | Số câu lệch không quá 3 giây / số câu kiểm | ≥ 90% (đề xuất) |
 
 Không đạt thì luồng bài tự hỏi chỉ dùng video có file được phép dùng, không đọc qua link.
 
@@ -98,7 +98,7 @@ Không đạt thì luồng bài tự hỏi chỉ dùng video có file được p
 
 ## 5. Thử với người học
 
-3–5 nhân viên mới hoặc thực tập sinh biết Java cơ bản, chưa biết nội dung. Không dùng phí giao hàng làm tình huống thử, vì WorkSim dùng bài đó để đo riêng.
+3–5 nhân viên mới hoặc thực tập sinh biết Java cơ bản, chưa biết nội dung. Không mời được thì thử với sinh viên CNTT cuối khóa (cũng là đối tượng của WorkSim) và **ghi rõ trong kết quả**. Không dùng phí giao hàng làm tình huống thử, vì WorkSim dùng bài đó để đo riêng.
 
 1. Hỏi một tình huống trước khi học.
 2. Học bài.

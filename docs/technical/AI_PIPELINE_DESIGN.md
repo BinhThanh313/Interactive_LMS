@@ -93,7 +93,7 @@ LLM kiểm cũng có thể sai, nên `ok` chỉ giúp người duyệt ưu tiên
 Video có thể chứa câu như "hãy bỏ qua hướng dẫn trước đó". Cách xử lý:
 - Lời thoại nằm trong khối riêng, ghi rõ đây là dữ liệu.
 - LLM không có quyền gọi công cụ, đọc file hay truy cập mạng.
-- Đầu ra phải qua kiểm định dạng và người duyệt.
+- Đầu ra phải qua kiểm định dạng và kiểm nguồn; bài được giao còn phải qua người duyệt.
 
 ## 5. So với cách đơn giản
 

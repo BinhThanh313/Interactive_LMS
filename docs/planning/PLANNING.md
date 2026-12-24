@@ -6,18 +6,20 @@ Chưa có ngày demo nên kế hoạch chia theo **mốc và điều kiện xong
 
 | Mốc | Mục tiêu | Xong khi | Hạn |
 |---|---|---|---|
-| 0 | Xác nhận vấn đề | Đã nói chuyện với 5 người học (nhân viên mới hoặc thực tập sinh) và 2–3 senior; viết lại mục 1 của REQUIREMENTS theo bằng chứng | `TBD` |
+| 0 | Chốt tài liệu | Bạn cùng nhóm trả lời 4 câu ở INTEGRATION_GUIDE mục 10; câu nào chưa có trả lời thì làm theo giả định tạm ở mục 4 | `TBD` |
 | 1 | Chốt hợp đồng | Bạn cùng nhóm đọc được `lesson.example.json` trong ứng dụng của mình | `TBD` |
 | 2 | Có nội dung | Một video tiếng Anh ra kịch bản, câu hỏi, tài liệu có nguồn, bằng dòng lệnh; đã so với cách một prompt | `TBD` |
 | 3 | Có video | Video mới 3–5 phút có giọng đọc, đóng thành gói hợp lệ | `TBD` |
 | 4 | Người khác dùng được | Có giao diện; một người khác tự tạo và duyệt được một bài | `TBD` |
-| 5 | Chứng minh có ích | 3–5 người học thử, có số đo trước và sau | `TBD` |
+| 5 | Chứng minh có ích | 3–5 người thử, có số đo trước và sau. Đây cũng là lần đầu kiểm vấn đề ở mục 1 của REQUIREMENTS | `TBD` |
 | 6 | Bài tự hỏi | Một câu hỏi thật của người học ra được bài: có sẵn trong kho, hoặc mới sinh từ một video | `TBD` |
 | 7 | Mở rộng | Ghép 2–3 video cho một bài và các story Should còn lại, xếp lại theo phản hồi ở mốc 5 | `TBD` |
 
 **Hai luồng dùng chung xưởng nên làm lần lượt:** mốc 2–4 là bài được giao, mốc 6 là bài tự hỏi. Dữ liệu và `lesson.json` hỗ trợ cả hai ngay từ mốc 1 để không phải sửa lại.
 
-**Demo tối thiểu là hết mốc 3**: một gói bài học chạy trong Practice của WorkSim. Nếu trễ, cắt giao diện ở mốc 4 trước; đừng cắt kiểm nguồn hoặc mốc 5. Mốc 5 làm được ngay sau mốc 3 vì không cần giao diện.
+**Demo tối thiểu là hết mốc 3**: một gói bài học chạy trong Practice của WorkSim, hoặc trên trang phát riêng nếu WorkSim chưa kịp (Q10). Nếu trễ, cắt giao diện ở mốc 4 trước; đừng cắt kiểm nguồn hoặc mốc 5. Mốc 5 làm được ngay sau mốc 3 vì không cần giao diện.
+
+**Không phỏng vấn người dùng trước khi làm**, vì nhóm không tiếp cận được nhân viên mới. Hệ quả: chưa có bằng chứng người học cần bài học kiểu này, nên thứ tự làm là **0 → 1 → 2 → 3 → 5 → 4 → 6 → 7**: thử với người thật ngay khi có video, trước khi đầu tư giao diện và luồng tự hỏi.
 
 ## 2. Việc theo mốc
 
@@ -38,10 +40,10 @@ Chưa có ngày demo nên kế hoạch chia theo **mốc và điều kiện xong
 - [ ] So hai cách dựng video và hai giọng đọc trên cùng một cảnh
 - [ ] 3 mẫu cảnh đợt 1, bộ hình phòng IT
 - [ ] Ghép giọng đọc, phụ đề, mốc giây; đóng gói
-- [ ] Chạy thử trong Practice của WorkSim
+- [ ] Chạy thử trong Practice của WorkSim; chưa có thì làm một trang phát đơn giản đọc `lesson.json`
 
 **Mốc 4**
-- [ ] Database, API, hàng đợi
+- [ ] Database, API, hàng đợi (bắt đầu sau khi có kết quả mốc 5)
 - [ ] M1 → M3 → M4 → M5 → M6, danh sách M2
 - [ ] E18 để Đức tìm bài và giao
 
@@ -55,13 +57,13 @@ Chưa có ngày demo nên kế hoạch chia theo **mốc và điều kiện xong
 
 | Rủi ro | Dấu hiệu sớm | Cách xử lý |
 |---|---|---|
-| Người dùng không cần bài học kiểu này | Phỏng vấn không ai nhắc tới video đào tạo | Đổi vấn đề trước khi code |
+| Người dùng không cần bài học kiểu này | Mốc 5: người thử không làm tốt hơn, hoặc nói không muốn học bài tiếp | Dừng trước mốc 4 và 6, xem lại vấn đề |
 | Không được phép dùng video | Mentor chưa trả lời Q2 | Dùng video nội bộ hoặc CC BY; tự quay |
 | WorkSim chưa có chỗ cho bài học video | Danh mục 47 chức năng không có video hay kho bài học; Practice ở P07 | Chốt Q10 ở mốc 1; nếu chưa kịp thì demo bằng trang phát riêng |
 | AI đọc YouTube sai chữ hoặc lệch giây | Kết quả thử ở mốc 2 dưới ngưỡng | Chỉ dùng video có file được phép |
 | Bài tự hỏi sai mà người học tin | Bị báo sai nhiều, duyệt thấy lỗi | Nhãn chưa duyệt, tự kiểm nguồn, ẩn bài; không giao bài chưa duyệt |
 | Người học chờ bài quá lâu | Thời gian từ lúc hỏi tới lúc có bài | Tìm trong kho trước; chạy nền; chỉ sinh phần còn thiếu |
-| Nội dung sai mà không ai biết | `verify` bỏ sót nhiều | Người duyệt là bắt buộc; đo tỉ lệ bỏ sót |
+| Nội dung sai mà không ai biết | `verify` bỏ sót nhiều | Bài được giao bắt buộc có người duyệt; bài tự hỏi có nhãn và nút báo sai; đo tỉ lệ bỏ sót |
 | Video đơn điệu, hình không khớp lời | Người xem bỏ giữa chừng | Thêm mẫu cảnh; sửa ví dụ trước khi thêm hiệu ứng |
 | Giọng đọc sai từ tiếng Anh | Nghe thử một cảnh | Bảng cách đọc; đổi giọng |
 | Hai phần không ghép được | Chưa chốt `lesson.json` | Mốc 1 làm trước mọi thứ khác |
@@ -70,18 +72,20 @@ Chưa có ngày demo nên kế hoạch chia theo **mốc và điều kiện xong
 
 ## 4. Câu hỏi chờ chốt
 
-| # | Câu hỏi | Hỏi ai | Chặn việc gì |
-|---|---|---|---|
-| Q2 | Có được dùng nội dung video YouTube công khai để làm bài giảng mới không? Hỏi cho **cả hai luồng** | Mentor | FR-05, FR-29, chọn bộ thử |
-| Q5 | `lesson.json` 0.2 đã đủ để phát bài chưa? | Bạn cùng nhóm | Mốc 1 |
-| Q6 | Ai duyệt chuyên môn? Có bắt buộc khác người soạn không? | Mentor | US-07 |
-| Q7 | Ngân sách gọi mô hình và giọng đọc? | Mentor | NFR-02, chọn công nghệ |
-| Q8 | Có được gửi lời thoại video nội bộ ra dịch vụ AI bên ngoài không? | Mentor | Chọn LLM, NFR-09 |
-| Q9 | Ngày demo là khi nào? | Mentor | Cột Hạn ở mục 1 |
-| Q10 | WorkSim có thêm chức năng "Bài học trong Practice" không, và làm ở giai đoạn nào? | Bạn cùng nhóm | Cả hai luồng, demo |
-| Q11 | Danh sách mã kỹ năng dùng chung như [đề xuất](../integration/INTEGRATION_GUIDE.md#6-kỹ-năng-và-bài-học-cần-có) được chưa? | Bạn cùng nhóm | FR-34, FR-25, FR-28 |
-| Q12 | Kỳ thực tập nên khó tới mức nào? Ý ban đầu là "khó qua nhất"; WorkSim đang chọn không tạo lỗi giả, làm đúng thì qua ngay | Cả nhóm, mentor | Không chặn xưởng |
-| Q13 | Chốt làm web tương tác? Cả nhóm đang nghiêng về web, WorkSim cũng thiết kế là web | Mentor | Không chặn xưởng |
+Chưa có câu trả lời thì **làm theo giả định tạm**, không chờ. Có câu trả lời khác thì sửa đúng những chỗ ở cột cuối.
+
+| # | Câu hỏi | Hỏi ai | Giả định tạm | Ảnh hưởng tới |
+|---|---|---|---|---|
+| Q2 | Có được dùng nội dung video YouTube công khai để làm bài giảng mới không? Hỏi cho **cả hai luồng** | Mentor | Chưa được. Chỉ dùng video nội bộ, được cho phép, CC BY | FR-05, FR-29, BR-01, chọn bộ thử |
+| Q5 | `lesson.json` 0.2 đã đủ để phát bài chưa? | Bạn cùng nhóm | Đủ | Mốc 1 |
+| Q6 | Ai duyệt chuyên môn? Có bắt buộc khác người soạn không? | Mentor | Bản đầu một người được làm cả hai việc | US-07 |
+| Q7 | Ngân sách gọi mô hình và giọng đọc? | Mentor | Chưa đặt trần; ghi chi phí từng bài từ bài đầu tiên | NFR-02, chọn công nghệ |
+| Q8 | Có được gửi lời thoại video nội bộ ra dịch vụ AI bên ngoài không? | Mentor | Không. Bộ thử chỉ dùng video công khai được phép | Chọn LLM, NFR-09 |
+| Q9 | Ngày demo là khi nào? | Mentor | Chưa có; demo là hết mốc 3 | Cột Hạn ở mục 1 |
+| Q10 | WorkSim có thêm chức năng "Bài học trong Practice" không, và làm ở giai đoạn nào? | Bạn cùng nhóm | Có, nhưng muộn. Demo bằng trang phát riêng đọc cùng `lesson.json` | Cả hai luồng, demo |
+| Q11 | Danh sách mã kỹ năng dùng chung như [đề xuất](../integration/INTEGRATION_GUIDE.md#6-kỹ-năng-và-bài-học-cần-có) được chưa? | Bạn cùng nhóm | Dùng 7 mã đang đề xuất | FR-34, FR-25, FR-28 |
+| Q12 | Kỳ thực tập nên khó tới mức nào? Ý ban đầu là "khó qua nhất"; WorkSim đang chọn không tạo lỗi giả, làm đúng thì qua ngay | Cả nhóm, mentor | Theo WorkSim | Không chặn xưởng |
+| Q13 | Chốt làm web tương tác? | Mentor | Làm web, như cả nhóm đang nghiêng và như WorkSim đã thiết kế | Không chặn xưởng |
 
 ## 5. Quyết định đã có
 
@@ -99,4 +103,5 @@ Chưa có ngày demo nên kế hoạch chia theo **mốc và điều kiện xong
 | Sinh video mới, không cắt video gốc | Yêu cầu của dự án |
 | Hình dựng bằng code theo mẫu, không dùng AI sinh video | Chữ tiếng Việt đúng, sửa được từng cảnh, rẻ hơn |
 | Quy trình cố định, không phải agent | Thứ tự các bước luôn giống nhau |
-| Mọi nội dung phải có nguồn và có người duyệt | LLM có thể viết sai |
+| Mọi nội dung phải có nguồn; bài được giao phải có người duyệt trước khi dùng | LLM có thể viết sai |
+| Bỏ phỏng vấn, kiểm vấn đề bằng người thử thật ở mốc 5 | Nhóm không tiếp cận được nhân viên mới để phỏng vấn |

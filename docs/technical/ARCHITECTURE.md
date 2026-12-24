@@ -39,14 +39,14 @@ flowchart LR
 **Không dựng giai đoạn 2 trước khi giai đoạn 1 cho ra một bài được người duyệt chấp nhận.** Lõi dùng chung nên không phải viết lại.
 
 ```
-xuong run video.mp4 --license internal --department it --role backend --minutes 4 --out bai/su-co
+xuong run video.mp4 --license internal --department it --role backend --skill root_cause --minutes 4 --out bai/su-co
 xuong run --resume bai/su-co --from script
 xuong validate bai/su-co/goi
 ```
 
 ```
 bai/su-co/
-  input.json          thông tin nguồn, phòng ban, vai trò
+  input.json          thông tin nguồn, phòng ban, vai trò, kỹ năng
   transcribe.json     kết quả từng bước, bước sau đọc file của bước trước
   extract.json
   design.json

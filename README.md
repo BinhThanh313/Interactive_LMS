@@ -2,8 +2,9 @@
 
 Từ 1–3 video dài, tạo ra **gói bài học tiếng Việt**: video mới 3–5 phút, tài liệu một trang, câu hỏi có đáp án. Mọi nội dung truy được về video gốc. WorkSim, ứng dụng công ty ảo của bạn cùng nhóm, lấy gói này để dạy người học.
 
-> **Trạng thái: bản nháp 0.2, chưa có code.** Đây là phần của tôi trong dự án nhóm mới.
-> **[chờ chốt]** nghĩa là đề xuất chưa được mentor hoặc bạn cùng nhóm xác nhận. `TBD` chỉ được thay bằng số đo thật.
+> **Trạng thái: bản 0.3, chờ bạn cùng nhóm xác nhận để chốt. Chưa có code.** Đây là phần của tôi trong dự án nhóm mới.
+> Câu hỏi chưa có trả lời thì làm theo giả định tạm ở [PLANNING mục 4](docs/planning/PLANNING.md#4-câu-hỏi-chờ-chốt).
+> **[chờ chốt]** nghĩa là đề xuất chưa được mentor hoặc bạn cùng nhóm xác nhận. `TBD` chỉ được thay bằng số đo thật; ngưỡng đặt trước khi đo thì ghi "(đề xuất)".
 
 ## Bức tranh chung
 
