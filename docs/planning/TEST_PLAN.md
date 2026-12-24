@@ -75,7 +75,7 @@ Video 1 phút; video dài hơn 1 giờ; hai ngôn ngữ trộn lẫn; nhiều ng
 
 ## 5. Thử với người học
 
-3–5 người đúng vai trò, chưa biết nội dung.
+3–5 nhân viên mới hoặc thực tập sinh đúng vai trò, chưa biết nội dung.
 
 1. Hỏi một tình huống trước khi học.
 2. Học bài.

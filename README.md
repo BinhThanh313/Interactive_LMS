@@ -7,7 +7,7 @@ Từ một video dài, tạo ra **gói bài học tiếng Việt**: video mới 
 
 ## Bức tranh chung
 
-Sản phẩm của cả nhóm là một **công ty ảo 3D để đào tạo nhân viên**. Người học vào từng phòng ban, gặp agent đóng vai PO, PM, Senior..., học bài rồi làm thử việc thật, thay vì chỉ chat qua lại. Repo này chỉ là **một phần**: xưởng làm ra bài học cho công ty ảo dùng.
+Sản phẩm của cả nhóm là một **công ty ảo 3D để đào tạo nhân viên mới và thực tập sinh**. Người học vào từng phòng ban, gặp agent đóng vai PO, PM, Senior..., học bài rồi làm thử việc thật, thay vì chỉ chat qua lại. Repo này chỉ là **một phần**: xưởng làm ra bài học cho công ty ảo dùng.
 
 ```mermaid
 flowchart LR
@@ -106,6 +106,7 @@ Hợp đồng máy đọc được: [lesson.schema.json](docs/integration/contra
 
 | Từ | Nghĩa |
 |---|---|
+| Người học | Nhân viên mới hoặc thực tập sinh, học trong công ty ảo, không vào xưởng |
 | Video gốc | Video dài đưa vào |
 | Video mới | Video 3–5 phút do xưởng dựng, không cắt từ video gốc |
 | Ý chính | Một điều video gốc có nói, kèm câu gốc và mốc giây |

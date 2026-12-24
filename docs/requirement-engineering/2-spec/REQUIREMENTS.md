@@ -4,11 +4,11 @@
 
 | Ai | Đang vướng gì | Xưởng giúp gì | Đo bằng |
 |---|---|---|---|
-| Nhân viên mới **[chờ chốt]** | Video đào tạo dài, nhiều khi bằng tiếng nước ngoài | Bài ngắn tiếng Việt, đúng vai trò | Tỉ lệ làm đúng tình huống sau khi học |
+| Người học: nhân viên mới hoặc thực tập sinh | Video đào tạo dài, nhiều khi bằng tiếng nước ngoài | Bài ngắn tiếng Việt, đúng vai trò | Tỉ lệ làm đúng tình huống sau khi học |
 | Senior | Phải giảng lại những điều đã có trong video | Chỉ cần duyệt, không phải soạn | Phút người soạn và người duyệt bỏ ra cho một bài |
 | Quản lý | Không biết bài đào tạo có đúng và có ích không | Nội dung có nguồn, có người duyệt | Tỉ lệ nội dung có nguồn |
 
-Các vấn đề trên là **giả định**, phải phỏng vấn người dùng để xác nhận (xem [PLANNING](../../planning/PLANNING.md)).
+Đối tượng người học **đã chốt**. Các vấn đề trên vẫn là **giả định**, phải phỏng vấn người dùng để xác nhận (xem [PLANNING](../../planning/PLANNING.md)).
 
 **Không làm:** cắt ghép lại hình của video gốc; quản lý người học; phát bài; dịch nguyên văn cả video.
 

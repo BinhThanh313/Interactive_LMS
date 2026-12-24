@@ -8,7 +8,7 @@
 | Người duyệt | Người giỏi chuyên môn của phòng ban | Kiểm nhanh nội dung đúng hay sai |
 | Ứng dụng công ty ảo | Hệ thống của bạn cùng nhóm | Lấy gói bài học ổn định |
 
-Một người có thể vừa soạn vừa duyệt ở bản đầu; có bắt buộc tách hai người hay không là Q6. Người học không vào xưởng.
+Một người có thể vừa soạn vừa duyệt ở bản đầu; có bắt buộc tách hai người hay không là Q6. Người học (nhân viên mới hoặc thực tập sinh) không vào xưởng, chỉ học trong công ty ảo.
 
 ## 2. Sơ đồ
 

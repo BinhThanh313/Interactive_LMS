@@ -6,7 +6,7 @@ Chưa có ngày demo nên kế hoạch chia theo **mốc và điều kiện xong
 
 | Mốc | Mục tiêu | Xong khi | Hạn |
 |---|---|---|---|
-| 0 | Xác nhận vấn đề | Đã nói chuyện với 5 nhân viên mới và 2–3 senior; viết lại mục 1 của REQUIREMENTS theo bằng chứng | `TBD` |
+| 0 | Xác nhận vấn đề | Đã nói chuyện với 5 người học (nhân viên mới hoặc thực tập sinh) và 2–3 senior; viết lại mục 1 của REQUIREMENTS theo bằng chứng | `TBD` |
 | 1 | Chốt hợp đồng | Bạn cùng nhóm đọc được `lesson.example.json` trong ứng dụng của mình | `TBD` |
 | 2 | Có nội dung | Một video tiếng Anh ra kịch bản, câu hỏi, tài liệu có nguồn, bằng dòng lệnh; đã so với cách một prompt | `TBD` |
 | 3 | Có video | Video mới 3–5 phút có giọng đọc, đóng thành gói hợp lệ | `TBD` |
@@ -57,7 +57,6 @@ Chưa có ngày demo nên kế hoạch chia theo **mốc và điều kiện xong
 
 | # | Câu hỏi | Hỏi ai | Chặn việc gì |
 |---|---|---|---|
-| Q1 | Người học là nhân viên mới trong công ty, hay đối tượng khác? | Mentor, người dùng | Toàn bộ mục tiêu bài học |
 | Q2 | Được dùng video nào, có lấy thẳng từ link YouTube không? | Mentor | FR-05, chọn bộ thử |
 | Q3 | Tình huống thực hành do ai soạn và ai chấm? | Bạn cùng nhóm | FR-18 |
 | Q4 | Chấm bài, điểm, tiến độ thuộc công ty ảo đúng không? | Bạn cùng nhóm | Phạm vi |
@@ -71,6 +70,7 @@ Chưa có ngày demo nên kế hoạch chia theo **mốc và điều kiện xong
 
 | Quyết định | Lý do |
 |---|---|
+| Người học là nhân viên mới hoặc thực tập sinh (trả lời Q1) | Đã chốt; mục tiêu, ví dụ và người thử bài đều chọn theo nhóm này |
 | Không dùng submodular làm lõi | Cần viết nội dung mới theo mục tiêu học, không chỉ chọn đoạn có sẵn |
 | Sinh video mới, không cắt video gốc | Yêu cầu của dự án |
 | Hình dựng bằng code theo mẫu, không dùng AI sinh video | Chữ tiếng Việt đúng, sửa được từng cảnh, rẻ hơn |
