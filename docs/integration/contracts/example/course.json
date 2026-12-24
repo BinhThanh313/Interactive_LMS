@@ -1,0 +1,40 @@
+{
+  "schema_version": "0.3",
+  "course_id": "5d0f7a34-9c21-4e6b-8f42-6a1b7c3d9e05",
+  "version": 1,
+  "title": "Những thói quen đầu tiên của Backend",
+  "description": "Hai bài mẫu viết tay để minh họa định dạng, không lấy từ video thật.",
+  "department": "it",
+  "role": "backend",
+  "language": "vi",
+  "goals": [
+    "Thử đúng chỗ dễ sai trước khi nộp bài",
+    "Xử lý sự cố mà không làm mất dấu vết"
+  ],
+  "skills": [
+    "boundary_testing",
+    "root_cause"
+  ],
+  "lessons": [
+    {
+      "lesson_id": "e2a4c6d8-1b3f-4c5d-8e7a-9f0b1c2d3e4f",
+      "lesson_version": 1,
+      "title": "Kiểm thử giá trị biên: thử đúng ngay tại ngưỡng",
+      "path": "bai-01",
+      "duration_s": 58,
+      "skills": [
+        "boundary_testing"
+      ]
+    },
+    {
+      "lesson_id": "7c1d9b52-3f0e-4a57-9d0b-2f6c1a8e4b10",
+      "lesson_version": 1,
+      "title": "Khi production gặp sự cố",
+      "path": "bai-02",
+      "duration_s": 62,
+      "skills": [
+        "root_cause"
+      ]
+    }
+  ]
+}

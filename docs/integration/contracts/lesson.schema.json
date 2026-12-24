@@ -1,18 +1,14 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Gói bài học 0.2",
-  "description": "Trường lạ được phép có; bên đọc bỏ qua. JSON Schema không kiểm được tham chiếu chéo (answer_id, objective_id, source_id, mốc giây): bộ kiểm của xưởng phải kiểm thêm.",
+  "title": "Bài học trong gói khóa học, 0.3",
+  "description": "Một bài trong khóa. Trường lạ được phép có; bên đọc bỏ qua. JSON Schema không kiểm được tham chiếu chéo (answer_id, objective_id, source_id, mốc giây): bộ kiểm của xưởng phải kiểm thêm.",
   "type": "object",
   "required": [
     "schema_version",
     "lesson_id",
-    "version",
+    "lesson_version",
     "title",
-    "department",
-    "role",
     "language",
-    "origin",
-    "review_status",
     "skills",
     "source_videos",
     "objectives",
@@ -22,13 +18,14 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "0.2"
+      "const": "0.3"
     },
     "lesson_id": {
       "type": "string",
       "minLength": 1
     },
-    "version": {
+    "lesson_version": {
+      "description": "Chỉ tăng khi nội dung bài này đổi, không tăng theo phiên bản khóa.",
       "type": "integer",
       "minimum": 1
     },
@@ -36,30 +33,8 @@
       "type": "string",
       "minLength": 1
     },
-    "department": {
-      "type": "string",
-      "minLength": 1
-    },
-    "role": {
-      "type": "string",
-      "minLength": 1
-    },
     "language": {
       "const": "vi"
-    },
-    "origin": {
-      "description": "assigned: bài được giao. on_demand: bài tự hỏi.",
-      "enum": [
-        "assigned",
-        "on_demand"
-      ]
-    },
-    "review_status": {
-      "description": "approved: người duyệt đã duyệt. unreviewed: mới qua máy tự kiểm, chỉ dùng trong Practice.",
-      "enum": [
-        "approved",
-        "unreviewed"
-      ]
     },
     "skills": {
       "type": "array",
@@ -78,6 +53,7 @@
           "id",
           "kind",
           "title",
+          "author",
           "ref",
           "license",
           "language"
@@ -97,6 +73,11 @@
             "type": "string",
             "minLength": 1
           },
+          "author": {
+            "description": "Tên kênh hoặc tác giả, để ghi nguồn.",
+            "type": "string",
+            "minLength": 1
+          },
           "ref": {
             "type": "string",
             "minLength": 1
@@ -113,10 +94,23 @@
             "type": "string",
             "minLength": 1
           }
+        },
+        "if": {
+          "properties": {
+            "license": {
+              "const": "public_link"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "kind": {
+              "const": "youtube"
+            }
+          }
         }
       },
-      "minItems": 1,
-      "maxItems": 3
+      "minItems": 1
     },
     "objectives": {
       "type": "array",
@@ -137,8 +131,8 @@
           }
         }
       },
-      "minItems": 3,
-      "maxItems": 5
+      "minItems": 1,
+      "maxItems": 3
     },
     "video": {
       "type": "object",
@@ -187,21 +181,7 @@
       "items": {
         "$ref": "#/$defs/question"
       },
-      "minItems": 3
-    }
-  },
-  "if": {
-    "properties": {
-      "origin": {
-        "const": "assigned"
-      }
-    }
-  },
-  "then": {
-    "properties": {
-      "review_status": {
-        "const": "approved"
-      }
+      "minItems": 1
     }
   },
   "$defs": {

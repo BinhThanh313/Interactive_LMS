@@ -1,42 +1,47 @@
 # Ma trận chức năng
 
-Nhìn một dòng là biết chức năng nằm ở đâu và đã làm tới đâu. Mốc theo [PLANNING](../../planning/PLANNING.md). Trạng thái: chưa làm, đang làm, xong, cắt.
+Nhìn một dòng là biết chức năng nằm ở đâu và đã làm tới đâu. Mốc theo [PLANNING](../../planning/PLANNING.md). Trạng thái: chưa làm, đang làm, xong, cắt. **Hiện tất cả đều chưa làm.**
 
-| Chức năng | Ưu tiên | Story | Use case | Màn hình | API | Bảng chính | Test | Mốc | Trạng thái |
-|---|---|---|---|---|---|---|---|---|---|
-| FR-01 Tải video | Must | US-01 | UC1 | M1 | E01 | videos | TC-01, 02, 03 | 4 | Chưa làm |
-| FR-02 Nguồn, quyền | Must | US-01 | UC1 | M1 | E01 | videos | TC-02 | 2 | Chưa làm |
-| FR-03 Phòng ban, vai trò, thời lượng | Must | US-01 | UC1 | M1 | E03 | lessons | TC-01 | 2 | Chưa làm |
-| FR-04 Phụ đề có sẵn | Should | US-11 | UC1 | M1 | E01 | transcript_segments | TC-26 | 7 | Chưa làm |
-| FR-05 Đọc YouTube qua link | Must | US-01 | UC1, UC9 | M1 | E01 | videos | TC-41, 51 | 2 | Chưa làm |
-| FR-06 Lời thoại | Must | US-02 | UC2 | M3, M4 | E06 | transcript_segments | TC-04, 05, 38 | 2 | Chưa làm |
-| FR-07 Ý chính | Must | US-03 | UC2 | M4 | E05, E09 | key_points | TC-07 | 2 | Chưa làm |
-| FR-08 Tiến độ, chạy lại | Must | US-02 | UC2 | M3 | E05, E07 | lesson_steps | TC-06, 32 | 2 | Chưa làm |
-| FR-09 Hình từ video gốc | Should | US-15 | UC2 | M4 | E05 | slides | TC-30 | 7 | Chưa làm |
-| FR-10 Mục tiêu | Must | US-03 | UC3 | M4 | E08 | objectives | TC-08, 09 | 2 | Chưa làm |
-| FR-11 Chọn ý | Must | US-03 | UC3 | M4 | E09, E07 | key_points | TC-08 | 2 | Chưa làm |
-| FR-12 Kịch bản | Must | US-04 | UC3 | M4 | E10, E07 | scenes, scene_sources | TC-10, 11 | 2 | Chưa làm |
-| FR-13 Thuật ngữ | Should | US-10 | UC7 | M7 | E19 | glossary_terms | TC-25 | 7 | Chưa làm |
-| FR-14 Video mới | Must | US-05a, US-05b | UC3 | M4 | E07, E20 | scenes, lessons | TC-12, 13, 14, 15, 34 | 3 | Chưa làm |
-| FR-15 Câu hỏi | Must | US-06 | UC3 | M4 | E11, E22, E23 | questions, question_sources | TC-16, 17, 36 | 2 | Chưa làm |
-| FR-16 Tài liệu | Must | US-06 | UC3 | M4 | E12 | document_sections, section_sources | TC-21 | 2 | Chưa làm |
-| FR-17 Câu hỏi giữa video | Should | US-12 | UC3 | M4 | E11 | questions | TC-27 | 7 | Chưa làm |
-| FR-18 Tình huống | Cắt | Không có | Không có | Không có | Không có | Không có | Không có | Không có | Cắt: WorkSim làm |
-| FR-19 Kiểm nguồn | Must | US-07 | UC4, UC5 | M4, M5 | E05, E14 | scenes, questions, document_sections | TC-18, 19 | 2 | Chưa làm |
-| FR-20 Duyệt, trả lại | Must | US-07, US-21 | UC5, UC10 | M5 | E02, E15 | reviews | TC-19, 20 | 4 | Chưa làm |
-| FR-21 Sinh lại một mục | Should | US-09 | UC3 | M4 | E13 | scenes, questions | TC-24 | 7 | Chưa làm |
-| FR-22 Số đo | Should | US-13 | UC3 | M4 | E05 | lessons | TC-28 | 7 | Chưa làm |
-| FR-23 Đóng gói | Must | US-08 | UC5, UC6 | M6 | E16, E17 | lesson_packages | TC-21, 23 | 3 | Chưa làm |
-| FR-24 Phiên bản | Must | US-08 | UC5, UC6 | M6 | E16, E21 | lesson_packages, reviews | TC-22, 35 | 4 | Chưa làm |
-| FR-25 Tìm bài để giao | Should | US-14 | UC6 | Không có | E18 | lessons, lesson_skills, lesson_packages | TC-29 | 4 | Chưa làm |
-| FR-26 Gửi duyệt | Must | US-07 | UC4 | M4 | E14 | lessons | TC-18, 20, 33 | 4 | Chưa làm |
-| FR-27 Xóa video gốc | Should | US-16 | UC8 | M4, M6 | E24 | videos, transcript_segments | TC-37 | 7 | Chưa làm |
-| FR-28 Tìm trong kho | Should | US-17 | UC9 | Trong WorkSim | E25 | lesson_answers, lesson_skills | TC-39, 40 | 6 | Chưa làm |
-| FR-29 Agent tìm nguồn | Must | US-18a | UC9 | Trong WorkSim | E26, E27 | lesson_requests | TC-42, 43, 52, 53 | 3 (dòng lệnh), 6 (API) | Chưa làm |
-| FR-30 Sinh bài theo yêu cầu | Should | US-18b | UC9 | Trong WorkSim | E26, E27 | lesson_requests, lesson_steps | TC-44, 45 | 6 | Chưa làm |
-| FR-31 Nhiều video một bài | Should | US-19 | UC1, UC3 | M1, M4 | E03, E09 | lesson_videos, key_points | TC-46, 47 | 7 | Chưa làm |
-| FR-32 Lưu bài tự hỏi | Should | US-18b | UC9 | M8 | E27 | lessons, lesson_packages | TC-44, 45 | 6 | Chưa làm |
-| FR-33 Báo sai, ẩn bài | Should | US-20, US-21 | UC9, UC10 | M8 | E28, E29 | lesson_reports, lessons | TC-48, 49 | 6 | Chưa làm |
-| FR-34 Kỹ năng, câu hỏi trả lời được | Must | US-01 | UC1, UC3 | M1, M4 | E03, E05 | lesson_skills, lesson_answers | TC-50 | 2 | Chưa làm |
+| Chức năng | Ưu tiên | Story | Use case | Màn hình | API | Bảng chính | Test | Mốc |
+|---|---|---|---|---|---|---|---|---|
+| FR-01 Nhiều video một khóa | Must | US-01 | UC1 | M2 | E07, E10 | course_videos | TC-01, 02 | 2 |
+| FR-02 Đọc YouTube qua link | Must | US-01 | UC1 | M2 | E01 | videos | TC-03, 04 | 2 |
+| FR-03 File MP4 | Must | US-01 | UC1 | M2 | E01 | videos | TC-05 | 6 |
+| FR-04 Nguồn, quyền | Must | US-01 | UC1 | M2 | E01 | videos | TC-02, 04 | 2 |
+| FR-05 Khai báo khóa | Must | US-01 | UC1 | M2 | E07, E10 | courses | TC-02 | 2 |
+| FR-06 Agent gợi ý video | Must | US-02 | UC1, UC6 | M2, M7 | E05, E06 | source_suggestions | TC-06, 07, 08 | 4 (dòng lệnh), 6 |
+| FR-07 Phụ đề có sẵn | Should | US-22 | UC1 | M2 | E01 | transcript_segments | TC-45 | 8 |
+| FR-08 Xóa video gốc | Should | US-26 | UC10 | M3 | E04 | videos | TC-46 | 8 |
+| FR-09 Lời thoại | Must | US-03 | UC2 | M3 | E03 | transcript_segments | TC-09, 10 | 2 |
+| FR-10 Ý chính từng video | Must | US-03 | UC2 | M4 | E09 | key_points | TC-11 | 2 |
+| FR-11 Hình từ video gốc | Should | US-25 | UC2 | M4 | E09 | slides | TC-47 | 8 |
+| FR-12 Tiến độ, chạy lại | Must | US-03 | UC2 | M3 | E09, E13 | run_steps | TC-10, 12, 13 | 2 |
+| FR-13 Gộp ý | Must | US-04a | UC3 | M4 | E09 | course_points | TC-14, 15 | 2 |
+| FR-14 Lập đề cương | Must | US-04a | UC3 | M4 | E09, E13 | lessons, objectives | TC-16, 17 | 2 |
+| FR-15 Duyệt đề cương | Must | US-04b | UC3 | M4 | E11, E12 | courses, lessons | TC-18, 19, 20 | 2 (dòng lệnh), 6 |
+| FR-16 Kịch bản | Must | US-05 | UC4 | M5 | E14, E16 | scenes | TC-21, 22 | 3 |
+| FR-17 Câu hỏi | Must | US-06 | UC4 | M5 | E16, E17, E18 | questions | TC-23, 24 | 3 |
+| FR-18 Tài liệu | Must | US-06 | UC4 | M5 | E16 | document_sections | TC-25 | 3 |
+| FR-19 Video ngắn | Must | US-07a, US-07b | UC4 | M5 | E19, E20 | scenes, lessons | TC-26, 27, 28 | 3 |
+| FR-20 Câu hỏi giữa video | Should | US-23 | UC4 | M5, M8 | E16 | questions | TC-34, 48 | 8 |
+| FR-21 Thuật ngữ | Should | US-21 | UC10 | M9 | E36 | glossary_terms | TC-49 | 8 |
+| FR-22 Kiểm từng mục | Must | US-09 | UC5 | M5 | E14, E19 | scenes, questions, document_sections | TC-29, 30 | 3 |
+| FR-23 Kiểm cả khóa | Must | US-10 | UC5 | M6 | E09, E13 | courses | TC-31 | 4 |
+| FR-24 Sửa, sinh lại | Must | US-08 | UC4 | M5 | E15–E19 | scenes, questions | TC-12, 24, 32 | 3 (dòng lệnh), 6 |
+| FR-25 Duyệt, phát hành | Must | US-09, US-11 | UC5 | M5, M6 | E21, E22 | reviews | TC-29, 30, 33 | 4 (dòng lệnh), 6 |
+| FR-26 Số đo | Should | US-24 | UC5 | M6 | E09 | courses | TC-50 | 8 |
+| FR-27 Đóng gói | Must | US-11 | UC5, UC7 | M6 | E22, E26, E27 | course_versions, lesson_versions | TC-33, 35 | 4 |
+| FR-28 Phiên bản | Must | US-11 | UC5, UC7 | M6 | E22, E23, E26 | course_versions, lesson_versions | TC-35 | 4 |
+| FR-29 Xem thử | Must | US-12 | UC5 | M8 | E20, E26, E27 | Đọc từ gói | TC-34 | 4 |
+| FR-30 Ẩn | Should | US-19 | UC10 | M6 | E24 | courses, lessons | TC-44 | 7 |
+| FR-31 Tìm khóa để giao | Should | US-20 | UC7 | Không có | E25 | courses, course_versions | TC-44 | 7 |
+| FR-32 Tìm trong kho | Should | US-13 | UC8 | Trong WorkSim | E28 | lesson_versions | TC-36, 37 | 7 |
+| FR-33 Ngữ cảnh đang học | Should | US-14 | UC8 | Trong WorkSim | E28 | lesson_versions | TC-37, 38 | 7 |
+| FR-34 Nhận ticket | Should | US-15 | UC9 | Trong WorkSim | E29 | tickets | TC-39 | 7 |
+| FR-35 Gộp ticket | Should | US-15 | UC6, UC9 | M7 | E29, E32 | tickets, ticket_requesters | TC-40 | 7 |
+| FR-36 Xử lý ticket | Should | US-16 | UC6 | M7 | E30, E31, E32 | tickets | TC-41 | 7 |
+| FR-37 Đoạn trả lời | Should | US-17 | UC5, UC9 | M6 | E22, E33 | tickets | TC-42 | 7 |
+| FR-38 Thông báo | Should | US-17 | UC9 | Trong WorkSim | E33 | ticket_events | TC-42 | 7 |
+| FR-39 Phản hồi | Should | US-18 | UC9, UC10 | M7 | E34, E35 | ticket_requesters, lesson_reports | TC-43 | 7 |
 
-M2 và E04 (danh sách bài) phục vụ mọi chức năng, làm ở mốc 4.
+TC-51, 52, 53 kiểm yêu cầu phi chức năng nên không gắn với chức năng nào. M1 và E08 (danh sách khóa) phục vụ mọi chức năng, làm ở mốc 6. E02 (phát video gốc) phục vụ việc đối chiếu ở M5.
