@@ -43,8 +43,6 @@ Kết quả trong Practice chỉ để luyện tập. Đạt hay trượt do tas
 
 Toàn cảnh phần xưởng tạo bài học, 8 nhánh. File gốc để sửa: [xuong-tao-bai-hoc.xmind](mindmap/xuong-tao-bai-hoc.xmind). Sửa xong thì xuất lại ảnh PNG cùng tên.
 
-> Ảnh dưới đây **cũ hơn** file `.xmind`: chưa có luồng bài tự hỏi và phần ghép với WorkSim. Xuất lại ảnh rồi thì xóa dòng này.
-
 ![Mind map xưởng tạo bài học](mindmap/xuong-tao-bai-hoc.png)
 
 ## Bộ tài liệu
