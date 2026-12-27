@@ -269,6 +269,4 @@ Phân quyền và bảo vệ dữ liệu được làm dần từ giai đoạn 1
 
 Chưa đặt con số mục tiêu. Giai đoạn 1 dùng để đo mức ban đầu, sau đó mới đặt mục tiêu cho từng chỉ số.
 
-## Tài liệu liên quan
 
-- [Phân tích sản phẩm](https://github.com/BinhThanh313/Knowledge-Skills/blob/main/08-interactive-lms/phan-tich-san-pham.md): Duolingo, Attensi, Articulate 360, 360Learning, LearnHouse.
