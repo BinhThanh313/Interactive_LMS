@@ -1,46 +1,64 @@
 # Interactive LMS
 
+**Nền tảng học tương tác cho bất kỳ ai, học bất kỳ điều gì.**
+
 ## 1. Tổng quan sản phẩm
 
 ### Vấn đề
 
 Nội dung học trực tuyến chủ yếu là tài liệu, video, slide và câu hỏi kiểm tra. Người học ít được thực hành, ít được tự quyết định và thấy hệ quả của quyết định đó.
 
-Giáo viên muốn làm bài học tương tác thì phải tự nghĩ kịch bản và dựng bài, rất tốn thời gian.
+Ai muốn làm bài học tương tác thì phải tự nghĩ kịch bản và dựng bài, rất tốn thời gian.
 
-> Đây là giả định ban đầu, cần hỏi giáo viên và người học để xác nhận.
+> Đây là giả định ban đầu, cần hỏi người soạn bài và người học để xác nhận.
 
 ### Giải pháp
 
-Interactive LMS nhận nội dung có sẵn ở nhiều định dạng, dùng AI giúp giáo viên chuyển thành bài học tương tác, tình huống mô phỏng và trò chơi học tập.
+Interactive LMS nhận nội dung có sẵn ở nhiều định dạng, dùng AI giúp người soạn chuyển thành bài học tương tác, tình huống mô phỏng và trò chơi học tập.
 
-- **Dùng cho mọi lĩnh vực:** kỹ năng mềm, ngoại ngữ, nghiệp vụ, y tế, kỹ thuật, tuân thủ, sở thích, kiến thức phổ thông. Không cố định môn học, cấp học hay ngành nghề.
+- **Ai cũng học được:** không giới hạn tuổi, trình độ, nghề nghiệp hay nơi học. Có thể học một mình, học theo nhóm hoặc học trong một tổ chức.
+- **Học gì cũng được:** kỹ năng mềm, ngoại ngữ, nghiệp vụ, y tế, kỹ thuật, tuân thủ, sở thích, kiến thức phổ thông và các chủ đề khác. Không cố định môn học, cấp học hay ngành nghề.
 - **Có hai cách dùng:** kết nối với LMS (hệ thống quản lý học tập) đang có, hoặc chạy độc lập như một LMS riêng.
 
 ### Giá trị cốt lõi
 
-- **Với giáo viên:** có bài tương tác từ nội dung sẵn có, không phải dựng từ đầu.
 - **Với người học:** được thử, được sai và biết vì sao sai.
-- **Với đơn vị đào tạo:** biết người học hay quyết định sai ở đâu để sửa nội dung.
+- **Với người soạn bài:** có bài tương tác từ nội dung sẵn có, không phải dựng từ đầu.
+- **Với đơn vị tổ chức việc học:** biết người học hay quyết định sai ở đâu để sửa nội dung.
 
 ### Mục tiêu
 
 - Giảm thời gian xây dựng bài học tương tác.
 - Tăng cơ hội thực hành và vận dụng kiến thức.
 - Giúp người học nhận ra và cải thiện phần kiến thức còn yếu.
-- Giúp giáo viên đánh giá và cải thiện nội dung giảng dạy.
+- Giúp người soạn đánh giá và cải thiện nội dung.
 
 ## 2. Đối tượng sử dụng
 
-| Đối tượng | Nhu cầu chính |
+**Người học là bất kỳ ai muốn học một điều gì đó.** Sản phẩm không thiết kế riêng cho học sinh, nhân viên hay một ngành nào. Vài ví dụ:
+
+| Người học | Muốn học |
 | --- | --- |
-| Giáo viên | Soạn, xuất bản và giao bài; dẫn buổi học trực tiếp; chấm và phản hồi |
-| Người thiết kế game | Tạo, cấu hình và xuất bản trò chơi học tập |
+| Người đi làm | Xử lý tình huống với khách hàng |
+| Học sinh, sinh viên | Ôn một phần kiến thức còn yếu |
+| Người sắp đi du lịch | Giao tiếp cơ bản bằng ngoại ngữ |
+| Người lớn tuổi | Dùng điện thoại thông minh |
+| Người có sở thích riêng | Nấu ăn, chụp ảnh, chơi nhạc |
+
+Đây chỉ là ví dụ, không phải danh sách giới hạn.
+
+### Các vai trò trong hệ thống
+
+| Vai trò | Nhu cầu chính |
+| --- | --- |
 | Người học | Học, thực hành, chơi và ôn tập |
-| Quản lý đào tạo | Theo dõi và đánh giá hiệu quả đào tạo |
+| Người soạn bài | Tạo, chỉnh sửa và xuất bản bài học tương tác |
+| Người thiết kế game | Tạo, cấu hình và xuất bản trò chơi học tập |
+| Người hướng dẫn | Giao bài, dẫn buổi học trực tiếp, chấm và phản hồi |
+| Người quản lý | Theo dõi và đánh giá hiệu quả học tập |
 | Quản trị viên | Quản lý hệ thống, phân quyền, dữ liệu và các loại nội dung |
 
-Trong tài liệu này, "giáo viên" chỉ chung người soạn bài và người dạy, ở trường học hay doanh nghiệp. Một người có thể giữ nhiều vai trò.
+Vai trò chỉ cho biết một người đang làm gì trong hệ thống, không gắn với nghề nghiệp. Một người có thể giữ nhiều vai trò. Trong tài liệu này, "lớp" là một nhóm người học cùng nhau, không nhất thiết là lớp ở trường.
 
 ## 3. Mô hình hoạt động tổng thể
 
@@ -81,7 +99,7 @@ Mỗi lựa chọn của người học dẫn tới một kết quả riêng. Tr
 | Điểm | Cộng hoặc trừ điểm |
 | Màn tiếp theo | Tình huống được chuyển tới |
 
-**Ví dụ:** khách báo hàng giao tới bị vỡ, bạn làm gì?
+Cách này dùng được cho mọi chủ đề, từ giao tiếp, sơ cứu đến nấu ăn. **Ví dụ** với chủ đề bán hàng: khách báo hàng giao tới bị vỡ, bạn làm gì?
 
 | Lựa chọn | Phản hồi | Hậu quả | Điểm | Màn tiếp theo |
 | --- | --- | --- | --- | --- |
@@ -91,18 +109,18 @@ Mỗi lựa chọn của người học dẫn tới một kết quả riêng. Tr
 
 ## 4. Luồng sử dụng chính
 
-### Giáo viên tạo bài học
+### Tạo bài học
 
 1. Đưa nội dung vào: tải file lên, dán link hoặc lấy từ LMS.
 2. Chọn mẫu và kiểu bài. AI gợi ý kiểu bài phù hợp.
 3. AI tạo bản nháp gồm tình huống, lựa chọn và kết quả của từng lựa chọn.
-4. Giáo viên chỉnh sửa trong Editor. AI báo nhánh cụt và lựa chọn chưa có kết quả.
+4. Người soạn chỉnh sửa trong Editor. AI báo nhánh cụt và lựa chọn chưa có kết quả.
 5. Xem thử dưới vai người học, duyệt và xuất bản.
-6. Đưa bài vào khóa học, giao cho người, lớp hoặc nhóm.
+6. Mở bài cho mọi người học, hoặc đưa vào khóa học rồi giao cho người, lớp hoặc nhóm.
 
-Khi soạn bài, AI chỉ tạo bản nháp. **Người học chỉ thấy bài đã được giáo viên duyệt.** Bản dịch và bài mở do AI chấm cũng cần giáo viên duyệt lại.
+Khi soạn bài, AI chỉ tạo bản nháp. **Người học chỉ thấy bài đã được người soạn duyệt.** Bản dịch cần người soạn duyệt lại, bài mở do AI chấm cần người hướng dẫn duyệt lại.
 
-### Người học tham gia bài học
+### Tham gia bài học
 
 1. Mở bài từ LMS (không phải đăng nhập lại), từ link hoặc từ không gian người học.
 2. Đọc tình huống, xem video hoặc slide, rồi chọn cách xử lý.
@@ -110,14 +128,14 @@ Khi soạn bài, AI chỉ tạo bản nháp. **Người học chỉ thấy bài 
 4. Quay lại điểm đã chọn để thử hướng khác. Nếu dừng giữa chừng, lần sau học tiếp đúng chỗ đó.
 5. Ôn phần còn yếu bằng bài ôn hoặc game.
 
-### Giáo viên dạy trực tiếp
+### Dẫn buổi học trực tiếp
 
-1. Mở bài đã soạn ở chế độ buổi học trực tiếp. Màn hình người học đi theo nhịp của giáo viên.
+1. Mở bài đã soạn ở chế độ buổi học trực tiếp. Màn hình người học đi theo nhịp của người hướng dẫn.
 2. Cả lớp trả lời, bình chọn hoặc bỏ phiếu chọn nhánh tiếp theo của tình huống.
 3. Xem câu trả lời ngay trong buổi, hiện hoặc ẩn tên người trả lời.
 4. Sau buổi học, người học có thể tự học lại chính bài đó.
 
-### Giáo viên đánh giá và cải thiện nội dung
+### Đánh giá và cải thiện nội dung
 
 1. Xem báo cáo về lựa chọn hay sai, câu hỏi gây nhầm và đoạn video hay bị bỏ dở.
 2. Mở nội dung đó trong Editor để sửa.
@@ -140,7 +158,7 @@ Trong các bảng dưới đây, tính năng **in đậm** là tính năng ưu t
 
 #### Loại nội dung
 
-Những gì có thể đưa vào hệ thống và dùng để dạy.
+Những gì có thể đưa vào hệ thống để học.
 
 | Tính năng | Mô tả |
 | --- | --- |
@@ -161,21 +179,21 @@ Biến nội dung có sẵn thành nguyên liệu để soạn bài.
 | Tính năng | Mô tả | AI hỗ trợ |
 | --- | --- | --- |
 | **Chuẩn hóa câu hỏi** | Định dạng chung, báo câu trùng, báo câu thiếu đáp án; nhập hàng loạt từ CSV, xem trước lỗi trước khi lưu | |
-| Gắn thẻ | Chủ đề, kỹ năng, độ khó, loại kiến thức | Gợi ý thẻ, giáo viên xác nhận |
+| Gắn thẻ | Chủ đề, kỹ năng, độ khó, loại kiến thức | Gợi ý thẻ, người soạn xác nhận |
 | Tách nội dung thành khối | Chia video, slide, tài liệu thành đoạn nhỏ để gắn tương tác | Tách đoạn theo chủ đề, tóm tắt từng đoạn |
 | Lời thoại và phụ đề | Tạo transcript (bản ghi lời thoại), xuất/nhập VTT, SRT | Chuyển lời nói thành văn bản |
-| Dịch nội dung | Nhiều phiên bản ngôn ngữ cho cùng một bài | Dịch bài, giáo viên duyệt lại |
+| Dịch nội dung | Nhiều phiên bản ngôn ngữ cho cùng một bài | Dịch bài, người soạn duyệt lại |
 | Chuyển nội dung tĩnh thành tương tác | Từ slide, tài liệu, video sang bài tương tác bản nháp | Sinh khóa học nháp từ tài liệu gốc |
 
 #### Editor soạn bài
 
-Nơi giáo viên tạo, chỉnh sửa và xuất bản bài học.
+Nơi người soạn tạo, chỉnh sửa và xuất bản bài học.
 
 **Các trình soạn bài**
 
-| Tính năng | Giáo viên thực hiện | AI hỗ trợ |
+| Tính năng | Người soạn thực hiện | AI hỗ trợ |
 | --- | --- | --- |
-| **Tạo bài từ mẫu** | Chọn câu hỏi, chọn kiểu bài, xem trước; dùng mẫu của hệ thống, mẫu riêng của tổ chức hoặc nhân bản bài có sẵn | Gợi ý kiểu bài phù hợp với bài giảng |
+| **Tạo bài từ mẫu** | Chọn câu hỏi, chọn kiểu bài, xem trước; dùng mẫu của hệ thống, mẫu riêng của tổ chức hoặc nhân bản bài có sẵn | Gợi ý kiểu bài phù hợp với nội dung |
 | **Editor tình huống rẽ nhánh** | Kéo thả sơ đồ nhánh, nhập kết quả cho từng lựa chọn, nối sang màn tiếp theo; chọn nhân vật, bối cảnh, lồng tiếng; đặt thanh đo mức thành công, điểm theo từng kết thúc | Sinh tình huống, sinh lựa chọn, sinh kết quả cho từng lựa chọn |
 | **Editor video tương tác** | Đặt mốc dừng, gắn lựa chọn, chọn đoạn phát tiếp; thêm nút, hotspot (điểm bấm), hình, chữ, nét vẽ, clip; chia chương, chặn tua, đặt câu hỏi chấm điểm giữa video | Gợi ý mốc dừng và câu hỏi từ lời thoại |
 | Editor slide tương tác | Gắn nút chọn lên slide, nối sang slide khác; dùng lớp nội dung ẩn/hiện, trạng thái đối tượng, slide phủ | Gợi ý điểm tương tác theo nội dung slide |
@@ -237,12 +255,12 @@ Người học đưa ra lựa chọn và thấy kết quả ngay trong bài.
 
 #### Lớp học trực tiếp
 
-Dùng chính bài đã soạn để dạy cả lớp cùng lúc.
+Dùng chính bài đã soạn để cả lớp cùng học một lúc.
 
 | Tính năng | Mô tả |
 | --- | --- |
 | Buổi học đồng bộ | Người dẫn điều khiển nhịp, màn hình người học đi theo |
-| Tự học theo nhịp riêng | Cùng một bài, chuyển qua lại giữa dạy trực tiếp và tự học |
+| Tự học theo nhịp riêng | Cùng một bài, chuyển qua lại giữa học trực tiếp và tự học |
 | Tương tác cả lớp | Bình chọn, câu hỏi mở, bảng cộng tác, vẽ trả lời |
 | Bỏ phiếu chọn nhánh | Cả lớp bình chọn, kịch bản đi theo phương án nhiều phiếu nhất |
 | Kết quả tức thì | Xem câu trả lời ngay trong buổi, hiện hoặc ẩn tên người trả lời |
@@ -271,11 +289,11 @@ Người học luyện tập trực tiếp với AI và nhận góp ý.
 
 | Tính năng | Mô tả |
 | --- | --- |
-| Giải thích lỗi sai | Trả lời dựa trên bài giảng gốc |
+| Giải thích lỗi sai | Trả lời dựa trên nội dung gốc của bài |
 | Role-play (đóng vai) văn bản | Nhân vật phản ứng theo từng câu trả lời, kịch bản, chấm theo tiêu chí |
 | Role-play giọng nói | Hội thoại nói, xem lại lượt tập |
 | Trợ lý trong bài | Hỏi đáp dựa trên nội dung đang học, dẫn nguồn đoạn liên quan |
-| Chấm bài mở | Bài viết, bài nói; chấm theo tiêu chí, giáo viên duyệt lại |
+| Chấm bài mở | Bài viết, bài nói; chấm theo tiêu chí, người hướng dẫn duyệt lại |
 
 #### Trải nghiệm và tiếp cận
 
@@ -376,10 +394,10 @@ Giai đoạn 1 và 2 gồm đúng 22 tính năng in đậm trên sơ đồ. Sơ 
 
 | Giai đoạn | Phạm vi | Tiêu chí hoàn thành |
 | --- | --- | --- |
-| **1. Kiểm chứng giá trị cốt lõi** | **Soạn:** mọi định dạng, tạo bài từ mẫu, Editor tình huống rẽ nhánh, duyệt và xuất bản<br>**Học:** tình huống rẽ nhánh, kết quả theo lựa chọn, ghi nhớ trạng thái học, nhiều thiết bị<br>**Vận hành:** ghi nhận hoạt động, phân quyền, bảo vệ dữ liệu | Giáo viên tự tạo và xuất bản được một bài từ nội dung của mình. Người học hoàn thành bài và hệ thống ghi lại từng lựa chọn |
+| **1. Kiểm chứng giá trị cốt lõi** | **Soạn:** mọi định dạng, tạo bài từ mẫu, Editor tình huống rẽ nhánh, duyệt và xuất bản<br>**Học:** tình huống rẽ nhánh, kết quả theo lựa chọn, ghi nhớ trạng thái học, nhiều thiết bị<br>**Vận hành:** ghi nhận hoạt động, phân quyền, bảo vệ dữ liệu | Người soạn tự tạo và xuất bản được một bài từ nội dung của mình. Người học hoàn thành bài và hệ thống ghi lại từng lựa chọn |
 | **2. Dùng với khóa học thật** | **Soạn:** chuẩn hóa câu hỏi, Editor video tương tác, Editor quiz và game, khối tương tác có sẵn<br>**Học:** video tương tác, quiz trong bài học, dạng câu hỏi<br>**Vận hành:** lấy dữ liệu, trả kết quả, hiển thị trong LMS, báo cáo học viên | Nhập được nội dung từ LMS, xuất bản bài tương tác và đồng bộ kết quả về LMS |
 | **3. Duy trì việc học** | Khóa học và lộ trình, Game Center, Tạo động lực, Ôn tập cá nhân hóa, cấu hình luật, quản lý AI; phần còn lại của Chuyển đổi nội dung, Editor soạn bài, Học tương tác và Báo cáo | Đo được tỷ lệ người học tự nguyện quay lại ôn trong 7 ngày |
-| **4. Mở rộng** | Thực hành với AI, Lớp học trực tiếp, giải đấu, lộ trình thích ứng; phần còn lại của Loại nội dung, Kết nối LMS, Quản trị, Trải nghiệm và tiếp cận; Thương mại nếu cần | Người học hoàn thành phiên thực hành với AI và nhận đánh giá theo tiêu chí xác định. Giáo viên dẫn được một buổi học trực tiếp bằng bài đã soạn |
+| **4. Mở rộng** | Thực hành với AI, Lớp học trực tiếp, giải đấu, lộ trình thích ứng; phần còn lại của Loại nội dung, Kết nối LMS, Quản trị, Trải nghiệm và tiếp cận; Thương mại nếu cần | Người học hoàn thành phiên thực hành với AI và nhận đánh giá theo tiêu chí xác định. Người hướng dẫn tổ chức được một buổi học trực tiếp bằng bài đã soạn |
 
 "Mọi lĩnh vực" là nguyên tắc chung, áp dụng ngay từ giai đoạn 1.
 
@@ -387,11 +405,11 @@ Giai đoạn 1 và 2 gồm đúng 22 tính năng in đậm trên sơ đồ. Sơ 
 
 | Mục tiêu | Chỉ số | Cách đo |
 | --- | --- | --- |
-| Giảm thời gian soạn bài | Thời gian từ lúc chọn tài liệu đến lúc xuất bản | So với cách làm hiện tại của giáo viên |
+| Giảm thời gian soạn bài | Thời gian từ lúc chọn tài liệu đến lúc xuất bản | So với cách làm hiện tại của người soạn |
 | AI hỗ trợ hiệu quả | Tỷ lệ nội dung AI được giữ lại sau khi duyệt | So bản nháp với bản xuất bản |
 | Tăng thực hành | Tỷ lệ hoàn thành bài, số lần thử lại lựa chọn | Dữ liệu ghi nhận hoạt động |
 | Cải thiện kiến thức yếu | Tỷ lệ làm đúng khi gặp lại câu từng sai, điểm kiểm tra trước và sau | So trên cùng người học, cùng phần kiến thức |
-| Cải thiện nội dung | Tỷ lệ chọn sai trước và sau khi giáo viên sửa | So hai phiên bản của cùng nội dung |
+| Cải thiện nội dung | Tỷ lệ chọn sai trước và sau khi người soạn sửa | So hai phiên bản của cùng nội dung |
 | Duy trì việc học | Tỷ lệ tự nguyện quay lại ôn trong 7 ngày | Chỉ tính lượt không bắt buộc |
 
 Chưa đặt con số mục tiêu. Giai đoạn 1 dùng để đo mức ban đầu, sau đó mới đặt mục tiêu cho từng chỉ số.
