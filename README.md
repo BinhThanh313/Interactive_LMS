@@ -2,6 +2,8 @@
 
 **Nền tảng học tương tác cho bất kỳ ai, học bất kỳ điều gì.**
 
+> **Trạng thái:** đang ở bước ý tưởng và thiết kế, **chưa có bản chạy được**. Mọi tính năng, luồng sử dụng và lộ trình dưới đây là kế hoạch. Những điểm chưa quyết định nằm ở [mục 8](#8-những-điểm-chưa-chốt).
+
 ## 1. Tổng quan sản phẩm
 
 ### Vấn đề
@@ -14,12 +16,12 @@ Ai muốn làm bài học tương tác thì phải tự nghĩ kịch bản và d
 
 ### Giải pháp
 
-Interactive LMS giúp người soạn tạo bài học tương tác, tình huống mô phỏng và trò chơi học tập theo hai cách:
+Interactive LMS sẽ giúp người soạn tạo bài học tương tác, tình huống mô phỏng và trò chơi học tập theo hai cách:
 
 - **Từ nội dung có sẵn:** lấy video, slide, tài liệu, câu hỏi rồi chuyển thành bài tương tác.
 - **Từ một yêu cầu:** nêu chủ đề và mục tiêu, AI dựng trọn bài nháp để người soạn sửa và duyệt.
 
-Ba đặc điểm chính:
+Ba đặc điểm chính mà sản phẩm hướng tới:
 
 - **Ai cũng học được:** không giới hạn tuổi, trình độ hay nghề nghiệp. Có thể học một mình hoặc học theo nhóm.
 - **Học gì cũng được:** kỹ năng mềm, ngoại ngữ, nghiệp vụ, y tế, kỹ thuật, tuân thủ, sở thích, kiến thức phổ thông và các chủ đề khác. Không cố định môn học, cấp học hay ngành nghề.
@@ -113,6 +115,8 @@ Cách này dùng được cho mọi chủ đề, từ giao tiếp, sơ cứu đ�
 
 ## 4. Luồng sử dụng chính
 
+Các luồng dưới đây là khi sản phẩm đã đủ tính năng. Phần nào làm ở giai đoạn nào thì xem [lộ trình](#6-lộ-trình-triển-khai).
+
 ### Tạo bài học cùng AI
 
 1. Nhập yêu cầu: chủ đề, mục tiêu, người học, thời lượng. Tài liệu gốc không bắt buộc. AI hỏi lại nếu thiếu thông tin quan trọng.
@@ -147,7 +151,7 @@ Dù soạn cách nào, AI chỉ tạo bản nháp. **Người học chỉ thấy
 
 ## 5. Các nhóm chức năng
 
-Sản phẩm có 11 nhóm chức năng, chia thành bốn mảng:
+Sản phẩm dự kiến có 11 nhóm chức năng, chia thành bốn mảng:
 
 | Mảng | Nhóm chức năng |
 | --- | --- |
@@ -355,13 +359,37 @@ Giai đoạn 1 và 2 gồm đúng 24 tính năng in đậm trên sơ đồ. Sơ 
 
 ## 7. Chỉ số đánh giá hiệu quả
 
-| Mục tiêu | Chỉ số | Cách đo |
-| --- | --- | --- |
-| Giảm thời gian soạn bài | Thời gian từ lúc bắt đầu soạn đến lúc xuất bản | So với cách làm hiện tại của người soạn |
-| AI hỗ trợ hiệu quả | Tỷ lệ nội dung AI được giữ lại sau khi duyệt | So bản nháp với bản xuất bản |
-| Tăng thực hành | Tỷ lệ hoàn thành bài, số lần thử lại lựa chọn | Dữ liệu ghi nhận hoạt động |
-| Cải thiện kiến thức yếu | Tỷ lệ làm đúng khi gặp lại câu từng sai, điểm kiểm tra trước và sau | So trên cùng người học, cùng phần kiến thức |
-| Cải thiện nội dung | Tỷ lệ chọn sai trước và sau khi người soạn sửa | So hai phiên bản của cùng nội dung |
-| Duy trì việc học | Tỷ lệ tự nguyện quay lại ôn trong 7 ngày | Chỉ tính lượt không bắt buộc |
+| Mục tiêu | Chỉ số | Cách đo | Đo được từ |
+| --- | --- | --- | --- |
+| Giảm thời gian soạn bài | Thời gian từ lúc bắt đầu soạn đến lúc xuất bản | So với cách làm hiện tại của người soạn | Giai đoạn 1 |
+| AI hỗ trợ hiệu quả | Tỷ lệ nội dung AI được giữ lại sau khi duyệt | So bản nháp với bản xuất bản | Giai đoạn 1 |
+| Tăng thực hành | Tỷ lệ hoàn thành bài | Dữ liệu ghi nhận hoạt động | Giai đoạn 1 |
+| Tăng thực hành | Số lần thử lại lựa chọn | Dữ liệu ghi nhận hoạt động | Giai đoạn 3 |
+| Cải thiện kiến thức yếu | Tỷ lệ làm đúng khi gặp lại câu từng sai | So trên cùng người học, cùng phần kiến thức | Giai đoạn 2 |
+| Cải thiện kiến thức yếu | Điểm kiểm tra trước và sau | So trên cùng người học, cùng phần kiến thức | Giai đoạn 3 |
+| Cải thiện nội dung | Tỷ lệ chọn sai trước và sau khi người soạn sửa | So hai phiên bản của cùng nội dung | Giai đoạn 3 |
+| Duy trì việc học | Tỷ lệ tự nguyện quay lại ôn trong 7 ngày | Chỉ tính lượt không bắt buộc | Giai đoạn 3 |
 
-Chưa đặt con số mục tiêu. Giai đoạn 1 dùng để đo mức ban đầu, sau đó mới đặt mục tiêu cho từng chỉ số.
+Chưa đặt con số mục tiêu. Mỗi chỉ số cần đo mức ban đầu ở giai đoạn đầu tiên đo được, sau đó mới đặt mục tiêu.
+
+## 8. Những điểm chưa chốt
+
+| Điểm chưa chốt | Vì sao cần chốt |
+| --- | --- |
+| Giai đoạn 1 đăng nhập và tạo khóa bằng cách nào? | Tài khoản và khóa học lấy từ LMS, nhưng giai đoạn 2 mới kết nối LMS |
+| Có đưa "Phân tích lựa chọn" và "Thử lại lựa chọn" lên giai đoạn 1 không? | Hai phần này gắn với giá trị cốt lõi, nhưng đang ở giai đoạn 3 |
+| Giai đoạn 1 AI dựng những phần nào của bài? | AI dựng cả quiz, trigger, giọng đọc, nhưng công cụ sửa các phần đó làm ở giai đoạn sau |
+| Ai duyệt bài trước khi xuất bản? | Người soạn tự duyệt, nhưng "bài chờ duyệt" lại nằm ở trang của quản trị viên |
+| Ai chấm bài? | Người hướng dẫn chấm, nhưng "bài chờ chấm" lại nằm ở trang của người soạn |
+| Thử với nhóm người dùng nào trước? | "Bất kỳ ai" là tầm nhìn, còn giai đoạn 1 cần một nhóm cụ thể để kiểm chứng |
+| Người học là trẻ em thì ai đồng ý cho lưu dữ liệu? | Người học có cả học sinh |
+
+## 9. Trong repo có gì
+
+| Mục | Nội dung |
+| --- | --- |
+| `README.md` | Tài liệu mô tả sản phẩm |
+| `Interactive_LMS.xmind`, `so-do-interactive-lms.png` | Sơ đồ tính năng, bản gốc và bản ảnh |
+| `zip/` | Ảnh cắt từ các video hướng dẫn trên YouTube, dùng để tham khảo tính năng. Nặng khoảng 1,6 GB nên tải repo về sẽ lâu |
+
+Chưa có mã nguồn.
