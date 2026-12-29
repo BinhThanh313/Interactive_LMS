@@ -16,20 +16,6 @@ Interactive LMS sẽ giúp tạo ra những bài học mà người học đư�
 - **Người soạn bài:** tạo bài cùng AI, xem người học hay sai ở đâu để sửa bài.
 - **Quản trị viên:** quản lý tài khoản và kết nối với hệ thống học (LMS) đang dùng.
 
-## Cách hoạt động
+## Sơ đồ tính năng
 
-1. Người soạn nhập chủ đề, hoặc đưa video, slide có sẵn vào.
-2. AI làm bài nháp, người soạn sửa và duyệt.
-3. Người học vào học, tự chọn và thấy kết quả.
-4. Người soạn xem báo cáo rồi sửa bài cho tốt hơn.
-
-## Làm gì trước?
-
-1. Bài học tình huống, mỗi lựa chọn dẫn tới một kết quả khác nhau.
-2. Video tương tác, câu hỏi, game và kết nối LMS.
-3. Ôn tập hằng ngày, nhắc học, bảng xếp hạng.
-4. Luyện nói chuyện với nhân vật AI.
-
-## Xem thêm
-
-Toàn bộ tính năng nằm trong sơ đồ: [xem ảnh](so-do-interactive-lms.png) hoặc mở [file XMind](Interactive_LMS.xmind).
+![Sơ đồ tính năng Interactive LMS](so-do-interactive-lms.png)
