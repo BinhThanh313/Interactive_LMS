@@ -10,16 +10,6 @@ Học online bây giờ chủ yếu là xem video, đọc slide rồi làm trắ
 
 Interactive LMS sẽ giúp tạo ra những bài học mà người học được tự quyết định, được thử, được sai và biết vì sao sai. AI làm bản nháp, người soạn chỉ cần sửa và duyệt.
 
-## Ví dụ một bài học
-
-Khách báo hàng giao tới bị vỡ. Bạn làm gì?
-
-- **Xin lỗi, hỏi mã đơn** → khách bình tĩnh lại, bạn đi kiểm tra đơn.
-- **Bảo khách tự gọi bên giao hàng** → khách bực hơn, đòi gặp quản lý.
-- **Hứa đổi hàng ngay** → khách vui, nhưng đơn đã quá hạn đổi.
-
-Mỗi lựa chọn dẫn tới một chuyện khác nhau. Chủ đề nào cũng làm được: bán hàng, ngoại ngữ, sơ cứu, nấu ăn…
-
 ## Ai dùng?
 
 - **Người học:** học, chơi game và ôn lại phần còn yếu.
@@ -35,7 +25,7 @@ Mỗi lựa chọn dẫn tới một chuyện khác nhau. Chủ đề nào cũng
 
 ## Làm gì trước?
 
-1. Bài học tình huống như ví dụ trên.
+1. Bài học tình huống, mỗi lựa chọn dẫn tới một kết quả khác nhau.
 2. Video tương tác, câu hỏi, game và kết nối LMS.
 3. Ôn tập hằng ngày, nhắc học, bảng xếp hạng.
 4. Luyện nói chuyện với nhân vật AI.
@@ -43,5 +33,3 @@ Mỗi lựa chọn dẫn tới một chuyện khác nhau. Chủ đề nào cũng
 ## Xem thêm
 
 Toàn bộ tính năng nằm trong sơ đồ: [xem ảnh](so-do-interactive-lms.png) hoặc mở [file XMind](Interactive_LMS.xmind).
-
-Thư mục `zip` chứa ảnh cắt từ video hướng dẫn để tham khảo, nặng khoảng 1,6 GB.
