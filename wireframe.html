@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wireframe – Editor bài học</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:13px/1.4 system-ui,sans-serif;color:#222;background:#fff}
+button{font:inherit;color:inherit;background:#fff;border:1px solid #777;border-radius:4px;padding:5px 10px;cursor:pointer}
+button:hover{background:#eee}button:focus-visible{outline:2px solid #1d5fd1;outline-offset:1px}
+.app{height:100vh;min-width:900px;display:grid;grid-template-rows:42px 1fr 30px}
+.top,.foot{display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid #777}.foot{border:0;border-top:1px solid #777;font-size:12px}
+.sp{flex:1}.hd{position:absolute;left:0;top:45%;padding:12px 2px;border-left:0}.menuitem{border:0;padding:4px 6px}.link{border:0;padding:4px;text-decoration:underline}.main{background:#222;color:#fff}.main:hover{background:#444}
+.body{display:flex;min-height:0}.rail{width:76px;flex:none;border-right:1px solid #777;padding:4px;display:flex;flex-direction:column;gap:3px;overflow:auto}.rail.r{border:0;border-left:1px solid #777}.map{position:absolute;right:12px;bottom:12px;width:150px;background:#fff;border:1px solid #777}
+.rail button{padding:4px 0;font-size:12px;flex:none}.list{width:180px;flex:none;border-right:1px solid #777;padding:10px;overflow:auto}
+.item{display:block;width:100%;text-align:left;min-height:44px}.on{border:2px solid #1d5fd1!important}
+.ins{display:block;width:100%;border:0;color:#666;padding:1px;font-size:12px}.menu{display:grid;gap:3px;border:1px dashed #777;padding:5px;margin:3px 0}
+.mid{position:relative;flex:1;min-width:0;background:#f3f3f3;padding:14px;overflow:auto}.right{width:240px;flex:none;border-left:1px solid #777;padding:10px;display:flex;flex-direction:column;gap:9px;overflow:auto}
+.tabs{display:flex;gap:4px}.tabs{align-items:center}.box{border:1px solid #999;border-radius:4px;padding:7px;background:#fff}.mut{color:#666;font-size:12px}
+.err{color:#b3151b}label{display:grid;gap:3px;font-size:12px}select,textarea,input{font:inherit;width:100%;padding:5px;border:1px solid #999;border-radius:4px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:50px}.flow button{width:120px;height:70px}.flow .plus{width:28px;height:28px;padding:0}
+.stage{max-width:760px;aspect-ratio:16/9;margin:auto;background:#fff;border:1px solid #777;padding:18px;display:grid;grid-template-columns:1fr 1.4fr;gap:14px;align-items:center}
+.ph{height:75%;border:1px dashed #777;display:grid;place-items:center;color:#666}svg{width:100%;max-height:calc(100% - 30px)}g.n{cursor:pointer}svg text{font-size:11px}
+</style></head><body><div class="app" id="app"></div>
+<script>
+let items=[['Slide','1. Mở đầu'],['Slide','2. Vì sao khách chê đắt'],['Game','Khách chê đắt'],['Slide','3. Tổng kết'],['Quiz','Ôn tập']];
+let view='game',right='',sel='s1',ins=-1,list_=false;
+const LT=['Trang','Chọn','Cảnh','Nối','Buttons','Hotspots','Chữ','Hình','Drawing','Clip','Khối','Câu hỏi','Kéo thả','Mô phỏng','Âm thanh','Nhân vật','AI'];
+const RT={p:'Thuộc tính',Lớp:'Nhân vật, lời thoại, nền: kéo để đổi thứ tự',Triggers:'Khi bấm lựa chọn → chuyển cảnh',Biến:'diem = 0 (giới hạn 0–100)','Phụ đề':'Phụ đề theo lời thoại','Thư viện':'Ảnh, âm thanh, nhân vật dùng lại','Giao diện':'Màu và phông chữ của bài',Thẻ:'Gắn thẻ kỹ năng','Góp ý':'Bình luận của A và B',Snapshots:'Các phiên bản đã lưu','Kiểm tra':''};
+let tool='Chọn';const useTool=t=>{if(t=='Trang')list_=!list_;else if(t=='AI')right='ai';else tool=t;draw()},panel=k=>{right=right==k?'':k;draw()};
+const N={s1:['1. Khách chê đắt','Cảnh mở đầu',10,170,'s'],a:['A. Hỏi thêm','+10 điểm',160,75],b:['B. Giảm giá','⚠ Chưa nối cảnh',160,180,'x'],c:['C. Cãi lại','−5 điểm',160,290],
+s2:['2. Kể nhu cầu','3 lựa chọn',310,65,'s'],d:['A. Tư vấn gói','+90 điểm',460,10],e:['B. Hẹn gọi lại','+50 điểm',460,80],f:['C. Gửi báo giá','+10 điểm',460,150],
+w:['■ Chốt đơn','Kết thúc: Đạt',610,10,'k'],h:['■ Hẹn lại','Kết thúc: Chưa đạt',610,115,'k'],l:['■ Mất khách','Kết thúc: Chưa đạt',310,290,'k']};
+const E=['s1a','s1b','s1c','as2','s2d','s2e','s2f','dw','eh','fh','cl'].map(k=>{for(const i in N)if(k.startsWith(i)&&N[k.slice(i.length)])return[i,k.slice(i.length)]});
+const H=k=>N[k][4]=='s'?66:46,B=(t,a,c='')=>`<button class="${c}" onclick="${a}">${t}</button>`;
+let last=0;const go=(v,r)=>{const was=view;view=v;list_=v=='scene'||(v=='game'&&was=='scene'&&list_);right=r??right;ins=-1;draw()},pick=k=>{sel=k;list_=true;last=Date.now();draw()};
+const open_=k=>{if(N[k][4]=='s'){sel=k;go('scene')}},add=(t,i)=>{items.splice(i,0,[t,t+' mới']);ins=-1;draw()};
+const openItem=i=>items[i][0]=='Game'?go('game','p'):0;
+function tree(){return `<svg viewBox="0 0 740 350" role="img" aria-label="Sơ đồ nhánh">`+E.map(([a,b])=>{let x=N[a][2]+120,y=N[a][3]+H(a)/2,X=N[b][2],Y=N[b][3]+H(b)/2;return`<path d="M${x} ${y}C${x+16} ${y} ${X-16} ${Y} ${X} ${Y}" fill="none" stroke="#777"/>`}).join('')+
+Object.keys(N).map(k=>{let[t,s,x,y,z]=N[k],e=z=='x';return`<g class="n" onclick="pick('${k}')"><rect x="${x}" y="${y}" width="120" height="${H(k)}" rx="4" fill="#fff" stroke="${sel==k?'#1d5fd1':e?'#b3151b':'#555'}" stroke-width="${sel==k?2.5:1}" ${e?'stroke-dasharray="4 3"':''}/>${z=='s'?`<rect x="${x+6}" y="${y+5}" width="108" height="18" fill="#ddd"/>`:''}<text x="${x+8}" y="${y+H(k)-26}" font-weight="600">${t}</text><text x="${x+8}" y="${y+H(k)-10}" fill="${e?'#b3151b':'#666'}">${s}</text></g>`}).join('')+'</svg>'}
+function list(){if(view=='lesson')return'<b>Nội dung bài</b>'+items.map((x,i)=>insert(i)+B(`<span class="mut">${x[0]}</span><br>${x[1]}`,`openItem(${i})`,'item')).join('')+insert(items.length);
+return'<b>Các cảnh</b><br><br>'+['s1','s2'].map(k=>B(N[k][0],`sel='${k}';go('scene')`,'item'+(sel==k?' on':''))).join('<br>')+'<br>'+B('+ Thêm cảnh','','item')}
+function insert(i){return B('+ chèn',`ins=ins==${i}?-1:${i};draw()`,'ins')+(ins==i?'<div class="menu">'+['Slide','Video','Game','Quiz','Chương'].map(t=>B(t,`add('${t}',${i})`)).join('')+'</div>':'')}
+function mid(){if(view=='lesson')return'<b>Sơ đồ bài học</b> <span class="mut">Bấm vào Game để mở cây nhánh</span><div class="flow">'+items.map((x,i)=>B(`<b>${x[0]}</b><br>${x[1]}`,`openItem(${i})`)).map((h,i)=>h+B('+',`list_=true;ins=${i+1};draw()`,'plus')).join('')+'</div>';
+if(view=='game')return'<span class="mut">Bấm một ô để mở nhánh. Bấm đúp vào cảnh để soạn. Kéo từ mép ô để nối.</span>'+tree()+'<div class="map" aria-hidden="true"><svg viewBox="-10 -10 760 370">'+Object.keys(N).map(k=>`<rect x="${N[k][2]}" y="${N[k][3]}" width="120" height="${H(k)}" fill="#999"/>`).join('')+'<rect x="-4" y="-4" width="748" height="358" fill="none" stroke="#1d5fd1" stroke-width="6"/></svg></div>';
+let one=sel!='s2';return B('← Về sơ đồ',"go('game')")+`<div class="stage"><div class="ph">Nhân vật + bối cảnh</div><div><div class="box">“${one?'Giá này cao hơn bên kia nhiều quá.':'Tôi cần máy dùng bền, ít hỏng.'}”</div><br>${(one?['a','b','c']:['d','e','f']).map(k=>`<div class="box">${N[k][0]}</div>`).join('<br>')}</div></div>`}
+function side(){let n=N[sel],z=n[4],h='<div class="tabs"><b class="sp">'+(right=='ai'?'AI':right=='p'?'Thuộc tính':right)+'</b>'+B('×',"right='"+''+"';draw()")+'</div>';
+let name=view=='lesson'?'Cả bài học':n[0];
+if(right=='ai')return h+`<div class="box mut">Đang sửa: <b>${name}</b></div><div class="box">Đề xuất: khi khách đòi giảm giá, thêm cảnh “Khách so sánh giá”.<br><br>${B('Áp dụng','','main')} ${B('Bỏ','')}</div><div class="sp"></div><textarea rows="3" aria-label="Chat với AI" placeholder="Nhập yêu cầu cho AI…"></textarea>${B('Gửi','','main')}`;
+if(right=='Kiểm tra')return h+B('⚠ “B. Giảm giá” chưa nối cảnh',"sel='b';go('game','p')",'err');if(right!='p')return h+`<div class="box mut">${RT[right]}</div>`;
+if(view=='lesson')return h+'<label>Tên bài<input value="Xử lý khi khách chê đắt"></label><label>Điểm đạt<input value="70"></label>';
+let f=z=='s'?'<label>Nhân vật<select><option>Khách nam, khó tính</select></label><label>Bối cảnh<select><option>Cửa hàng điện máy</select></label><label>Thái độ<select><option>Khó chịu</select></label><label>Lời thoại<textarea rows="3"></textarea></label>'+B('+ Thêm lựa chọn',''):z=='k'?'<label>Kết quả<select><option>'+(sel=='w'?'Đạt':'Chưa đạt')+'</select></label><label>Lời nhận xét<textarea rows="3"></textarea></label>':'<label>Điểm cộng/trừ<input value="'+(z=='x'?'0':n[1].replace(' điểm',''))+'"></label><label>Nối tới<select><option>'+(z=='x'?'⚠ Chọn cảnh tiếp theo':N[E.find(e=>e[0]==sel)[1]][0])+'</select></label>';
+return h+`<b>${name}</b>`+f}
+function draw(){app.innerHTML=`<div class="top">${B('⌂',"go('lesson','')")}${['Tệp','Sửa','Chèn','Lớp','Câu hỏi','AI','Xem','Cửa sổ'].map(t=>B(t,t=='AI'?"right='ai';draw()":'','menuitem')).join('')}<span class="sp"></span><b>Khách chê đắt</b><span class="sp"></span><span class="mut">A · B</span>${B('Xem thử','')}${B('Xuất bản',"sel='b';go('game','p')",'main')}</div>
+<div class="body"><div class="rail">${LT.map(t=>B(t,`useTool('${t}')`,(t=='Trang'?list_:t=='AI'?right=='ai':tool==t)?'on':'')).join('')}</div>${list_?'<div class="list">'+list()+'</div>':''}<div class="mid">${view=='lesson'?'':B(list_?'‹':'›','list_=!list_;draw()','hd')}${mid()}</div>${right?'<div class="right">'+side()+'</div>':''}${right=='ai'?'':'<div class="rail r">'+Object.keys(RT).map(k=>B(k=='p'?RT.p:k,`panel('${k}')`,right==k?'on':'')).join('')+'</div>'}</div>
+<div class="foot"><span>66% · 1920 × 1080 · Đã lưu</span><span class="sp"></span>${B('⚠ 1 lựa chọn chưa nối cảnh',"sel='b';go('game','p')",'link err')}</div>`}
+document.addEventListener('click',e=>{if(e.detail==2&&view=='game'&&Date.now()-last<500){e.stopPropagation();open_(sel)}},true);
+const app=document.getElementById('app');draw();
+</script></body></html>
